@@ -1,0 +1,118 @@
+import type { Catalog } from "../data/catalog.ts";
+import { MAX_SETS, MIN_SETS } from "../model/program.ts";
+import type {
+  AppState,
+  DayCount,
+  EquipmentChoice,
+  Level,
+  Program,
+  ProgramItem,
+  Settings,
+} from "../types.ts";
+
+export const STORAGE_KEY = "pb-state-v2";
+export const STATE_VERSION = 2;
+
+/** The lowest and highest weekly target the controls accept. */
+export const MIN_TARGET = 1;
+export const MAX_TARGET = 60;
+
+export const DEFAULT_SETTINGS: Settings = {
+  days: 3,
+  equipment: "full",
+  level: 2,
+  min: 10,
+  max: 20,
+};
+
+function isDayCount(value: unknown): value is DayCount {
+  return value === 1 || value === 2 || value === 3 || value === 4;
+}
+
+function isLevel(value: unknown): value is Level {
+  return value === 1 || value === 2 || value === 3;
+}
+
+function isEquipment(value: unknown): value is EquipmentChoice {
+  return value === "full" || value === "db" || value === "bw";
+}
+
+function isTarget(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value)
+    && value >= MIN_TARGET && value <= MAX_TARGET;
+}
+
+/**
+ * The only path from raw storage to app state. Settings must all be in range or
+ * the whole state is rejected; individual program entries naming data that is no
+ * longer there are dropped instead, so one stale exercise cannot cost a program.
+ */
+export function sanitizeState(raw: unknown, catalog: Catalog): AppState | null {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
+  const stored = raw as Record<string, unknown>;
+
+  if (stored.version !== STATE_VERSION) return null;
+  const { days, equipment, level, min, max } = stored;
+  if (!isDayCount(days) || !isEquipment(equipment) || !isLevel(level)) return null;
+  if (!isTarget(min) || !isTarget(max) || min > max) return null;
+  if (!Array.isArray(stored.program) || stored.program.length !== days) return null;
+
+  const program: Program = [];
+  for (const rawDay of stored.program) {
+    if (!Array.isArray(rawDay)) return null;
+    const day: ProgramItem[] = [];
+    for (const rawEntry of rawDay) {
+      if (typeof rawEntry !== "object" || rawEntry === null) continue;
+      const entry = rawEntry as Record<string, unknown>;
+      if (typeof entry.family !== "string" || typeof entry.variation !== "string") continue;
+      if (!catalog.variationById(entry.family, entry.variation)) continue;
+      const sets = typeof entry.sets === "number" && Number.isFinite(entry.sets)
+        ? Math.max(MIN_SETS, Math.min(MAX_SETS, Math.round(entry.sets)))
+        : MIN_SETS;
+      day.push({ family: entry.family, variation: entry.variation, sets });
+    }
+    program.push(day);
+  }
+
+  return { version: STATE_VERSION, days, equipment, level, min, max, program };
+}
+
+/** Stored state, or null when there is none, it is unreadable, or it is invalid. */
+export function loadState(catalog: Catalog): AppState | null {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return null;
+    return sanitizeState(JSON.parse(raw), catalog);
+  } catch {
+    return null;
+  }
+}
+
+/** Best effort. Private windows and blocked storage must not break the app. */
+export function saveState(state: AppState): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Nothing to do: the program still lives in memory and in the page.
+  }
+}
+
+/**
+ * Apply one end of the weekly target, held between 1 and 60. When the edit would
+ * invert the range, the other end follows it, as the prototype does.
+ */
+export function clampTarget(
+  settings: Settings,
+  edited: "min" | "max",
+  value: number,
+): Settings {
+  const n = Math.max(MIN_TARGET, Math.min(MAX_TARGET, Math.round(value) || MIN_TARGET));
+  const next: Settings = { ...settings };
+  if (edited === "min") next.min = n;
+  else next.max = n;
+  if (next.min > next.max) {
+    if (edited === "min") next.max = n;
+    else next.min = n;
+  }
+  return next;
+}
