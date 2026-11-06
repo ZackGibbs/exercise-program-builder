@@ -1,0 +1,67 @@
+export type EquipmentCode = "bw" | "band" | "db" | "bb" | "machine" | "cable";
+export type EquipmentChoice = "full" | "db" | "bw";
+export type Level = 1 | 2 | 3;
+export type DayCount = 1 | 2 | 3 | 4;
+export type View = "front" | "back";
+export type Status = "none" | "low" | "good" | "high";
+
+export interface Group {
+  id: string;
+  name: string;
+  major: boolean;
+}
+
+export interface Region {
+  id: string;
+  name: string;
+  group: string;
+  views: View[];
+}
+
+export interface Link {
+  title: string;
+  url: string;
+  source: string;
+  type: "video" | "article";
+  verified_on: string;
+}
+
+export interface Variation {
+  id: string;
+  name: string;
+  equipment: EquipmentCode;
+  links: Link[];
+}
+
+export interface Family {
+  id: string;
+  group: string;
+  reps: string;
+  primary_regions: string[];
+  secondary_regions: string[];
+  citations: string[];
+  mapping_status: string;
+  variations: Variation[];
+}
+
+/** `variation` holds a variation id, not an index into `Family.variations`. */
+export interface ProgramItem {
+  family: string;
+  variation: string;
+  sets: number;
+}
+
+export type Program = ProgramItem[][];
+
+export interface Settings {
+  days: DayCount;
+  equipment: EquipmentChoice;
+  level: Level;
+  min: number;
+  max: number;
+}
+
+export interface AppState extends Settings {
+  version: number;
+  program: Program;
+}
