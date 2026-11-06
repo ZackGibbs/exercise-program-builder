@@ -1,2 +1,264 @@
-const root = document.getElementById("app");
-if (root) root.innerHTML = "<h1>Build your week</h1>";
+import "./styles.css";
+import { loadCatalog } from "./data/catalog.ts";
+import { remapProgram, stepVariation } from "./model/ladder.ts";
+import {
+  addExercise,
+  buildFromTemplate,
+  changeSets,
+  emptyProgram,
+  fewestDay,
+  programText,
+  removeExercise,
+} from "./model/program.ts";
+import { computeVolumes } from "./model/volume.ts";
+import {
+  clampTarget,
+  DEFAULT_SETTINGS,
+  loadState,
+  saveState,
+  STATE_VERSION,
+} from "./state/store.ts";
+import { controlsMarkup } from "./ui/controls.ts";
+import { dayColumnsMarkup } from "./ui/days.ts";
+import { renderFigures } from "./ui/map.ts";
+import { detailMarkup, gapsMarkup, legendMarkup, summaryMarkup } from "./ui/panel.ts";
+import type { AppState, DayCount, EquipmentChoice, Level } from "./types.ts";
+
+const COPY_LABEL = "Copy program as text";
+
+function shellMarkup(): string {
+  return `<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Build your week</h1>
+      <p>Put together a strength program and see, set by set, which muscles it trains and which it misses.</p>
+    </div>
+  </header>
+  <div id="controls"></div>
+  <div class="layout">
+    <section class="days" id="days" aria-label="Workout days"></section>
+    <aside class="panel" aria-label="Muscle map">
+      <div class="figures" id="figures"></div>
+      <div class="legend" id="legend"></div>
+      <p class="summary" id="summary"></p>
+      <div class="block" id="detail"></div>
+      <div class="block" id="gaps"></div>
+      <div class="block">
+        <button class="btn primary" data-action="copy" id="copyBtn">${COPY_LABEL}</button>
+        <textarea id="copyText" hidden readonly aria-label="Program as plain text"></textarea>
+      </div>
+      <div class="block">
+        <details>
+          <summary>How the map counts sets</summary>
+          <p>Each exercise adds a full set to the muscle groups it trains directly and half a set to the groups it trains indirectly, a fractional-counting approach used in recent training-volume research. An exercise counts once per muscle group, however many regions of that group it works.</p>
+          <p>The default target of 10 to 20 weekly sets per muscle reflects the dose-response findings summarized by Schoenfeld, Ogborn and Krieger (2017). Newer lifters often grow well on less, so adjust the target to fit you.</p>
+          <p>Muscle mappings are hand-curated from general exercise science and still need per-exercise citations.</p>
+        </details>
+        <p class="note">General education, not medical advice.</p>
+      </div>
+    </aside>
+  </div>
+</div>`;
+}
+
+export function mount(root: HTMLElement): void {
+  const catalog = loadCatalog();
+  const state: AppState = loadState(catalog) ?? {
+    version: STATE_VERSION,
+    ...DEFAULT_SETTINGS,
+    program: buildFromTemplate(catalog, DEFAULT_SETTINGS),
+  };
+
+  let selectedRegion: string | null = null;
+  let hoveredFamily: string | null = null;
+
+  root.innerHTML = shellMarkup();
+  const part = (id: string): HTMLElement => {
+    const el = root.querySelector<HTMLElement>(`#${id}`);
+    if (!el) throw new Error(`missing shell element #${id}`);
+    return el;
+  };
+
+  const figures = part("figures");
+  const days = part("days");
+
+  function renderPanel(): void {
+    const volumes = computeVolumes(state.program, catalog);
+    renderFigures(figures, catalog, volumes, state, {
+      view: "front",
+      selectedRegion,
+      hoveredFamily,
+    });
+    part("legend").innerHTML = legendMarkup();
+    part("summary").textContent = summaryMarkup(volumes, catalog, state);
+    part("detail").innerHTML = detailMarkup(selectedRegion, volumes, catalog, state, state.program);
+    part("gaps").innerHTML = gapsMarkup(volumes, catalog, state, state.program);
+  }
+
+  function render(): void {
+    part("controls").innerHTML = controlsMarkup(state);
+    days.innerHTML = dayColumnsMarkup(state.program, catalog, state);
+    renderPanel();
+    saveState(state);
+  }
+
+  function toggleRegion(regionId: string | null): void {
+    selectedRegion = selectedRegion === regionId ? null : regionId;
+    renderPanel();
+  }
+
+  function copyProgram(): void {
+    const text = programText(state.program, catalog, state);
+    const area = root.querySelector<HTMLTextAreaElement>("#copyText");
+    const button = root.querySelector<HTMLButtonElement>("#copyBtn");
+    const fallback = (): void => {
+      if (!area) return;
+      area.hidden = false;
+      area.value = text;
+      area.focus();
+      area.select();
+      if (button) button.textContent = "Select the text below to copy";
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (!button) return;
+        button.textContent = "Copied";
+        setTimeout(() => {
+          button.textContent = COPY_LABEL;
+        }, 1800);
+      }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  root.addEventListener("click", (event) => {
+    const target = event.target as Element | null;
+    if (!target?.closest) return;
+
+    const region = target.closest("[data-region]");
+    if (region) {
+      toggleRegion(region.getAttribute("data-region"));
+      return;
+    }
+
+    const button = target.closest("[data-action]");
+    if (!button) return;
+    const day = Number(button.getAttribute("data-d"));
+    const index = Number(button.getAttribute("data-i"));
+
+    switch (button.getAttribute("data-action")) {
+      case "days":
+        state.days = Number(button.getAttribute("data-n")) as DayCount;
+        state.program = buildFromTemplate(catalog, state);
+        break;
+      case "template":
+        state.program = buildFromTemplate(catalog, state);
+        break;
+      case "clear":
+        state.program = emptyProgram(state.days);
+        break;
+      case "remove":
+        state.program = removeExercise(state.program, day, index);
+        hoveredFamily = null;
+        break;
+      case "sets":
+        state.program = changeSets(
+          state.program,
+          day,
+          index,
+          Number(button.getAttribute("data-delta")),
+        );
+        break;
+      case "step": {
+        const entry = state.program[day]?.[index];
+        const family = entry ? catalog.familyById.get(entry.family) : undefined;
+        if (!entry || !family) return;
+        const dir = Number(button.getAttribute("data-dir")) as -1 | 1;
+        const variation = stepVariation(family, state.equipment, entry.variation, dir);
+        state.program = state.program.map((entries, d) =>
+          d === day
+            ? entries.map((e, i) => (i === index ? { ...e, variation } : e))
+            : entries,
+        );
+        break;
+      }
+      case "add": {
+        const select = root.querySelector<HTMLSelectElement>(`#add-${day}`);
+        if (!select) return;
+        state.program = addExercise(state.program, day, select.value, catalog, state);
+        break;
+      }
+      case "suggest": {
+        const familyId = button.getAttribute("data-f");
+        if (!familyId) return;
+        state.program = addExercise(
+          state.program,
+          fewestDay(state.program),
+          familyId,
+          catalog,
+          state,
+        );
+        break;
+      }
+      case "copy":
+        copyProgram();
+        return;
+      default:
+        return;
+    }
+    render();
+  });
+
+  root.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const region = (event.target as Element | null)?.closest?.("[data-region]");
+    if (!region) return;
+    event.preventDefault();
+    const regionId = region.getAttribute("data-region");
+    toggleRegion(regionId);
+    const again = root.querySelector<SVGElement & HTMLElement>(`[data-region="${regionId}"]`);
+    again?.focus?.();
+  });
+
+  root.addEventListener("change", (event) => {
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+    if (target.id === "equip") {
+      state.equipment = (target as HTMLSelectElement).value as EquipmentChoice;
+      state.program = remapProgram(state.program, catalog, state.equipment);
+    } else if (target.id === "level") {
+      state.level = Number((target as HTMLSelectElement).value) as Level;
+    } else if (target.id === "min" || target.id === "max") {
+      const next = clampTarget(state, target.id, Number((target as HTMLInputElement).value));
+      state.min = next.min;
+      state.max = next.max;
+    } else {
+      return;
+    }
+    render();
+  });
+
+  days.addEventListener("mouseover", (event) => {
+    const row = (event.target as Element | null)?.closest?.(".item");
+    const familyId = row?.getAttribute("data-f") ?? null;
+    if (familyId !== hoveredFamily) {
+      hoveredFamily = familyId;
+      renderPanel();
+    }
+  });
+
+  days.addEventListener("mouseleave", () => {
+    if (hoveredFamily !== null) {
+      hoveredFamily = null;
+      renderPanel();
+    }
+  });
+
+  render();
+}
+
+if (!import.meta.env.VITEST) {
+  const root = document.getElementById("app");
+  if (root) mount(root);
+}
