@@ -113,3 +113,22 @@ textarea{width:100%;min-height:200px;margin-top:8px;background:var(--bg);color:v
   .actions{margin-left:0}
 }
 @media (prefers-reduced-motion: reduce){.m{transition:none}}
+
+/* Content pages. The builder never imports contentPage.ts, so it has no ad slot. */
+.content h2{font-size:1.4rem;margin:18px 0 4px}
+.content-body{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;max-width:70ch}
+.content-body p{margin:6px 0}
+.content-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+.content-side{display:grid;gap:18px}
+.content-footer{margin-top:18px;font-size:.9rem;color:var(--muted)}
+.content-footer a{color:var(--accent)}
+.ad-slot{background:var(--body);border:1px dashed var(--line);border-radius:10px}
+.affiliate{margin-top:14px}
+.affiliate ul{margin:6px 0;padding-left:18px}
+.email-capture{display:grid;gap:6px;margin-top:12px}
+.email-capture input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:38px}
+.email-status:empty{display:none}
+.cookie-banner{position:sticky;top:0;z-index:5;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.92rem}
+.cookie-actions{display:flex;gap:8px;margin-top:8px}
+@media (max-width:960px){.content-layout{grid-template-columns:1fr}}
