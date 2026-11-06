@@ -1,0 +1,864 @@
+{
+  "_note": "Variations are ordered easiest to hardest (the progression ladder). links: [{title, url, source, type: video|article, verified_on}] and must be verified live and approved by Zack; never invent URLs. Equipment codes: bw, band, db, bb, machine, cable.",
+  "families": [
+    {
+      "id": "squat",
+      "group": "Squat and lunge",
+      "reps": "6–10",
+      "primary_regions": [
+        "rectus_femoris",
+        "vastus_lateralis",
+        "vastus_medialis",
+        "glute_max"
+      ],
+      "secondary_regions": [
+        "adductors",
+        "erectors"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "bodyweight-squat",
+          "name": "Bodyweight squat",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "goblet-squat",
+          "name": "Goblet squat",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "leg-press",
+          "name": "Leg press",
+          "equipment": "machine",
+          "links": []
+        },
+        {
+          "id": "barbell-back-squat",
+          "name": "Barbell back squat",
+          "equipment": "bb",
+          "links": []
+        },
+        {
+          "id": "barbell-front-squat",
+          "name": "Barbell front squat",
+          "equipment": "bb",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "lunge",
+      "group": "Squat and lunge",
+      "reps": "8–12 per leg",
+      "primary_regions": [
+        "rectus_femoris",
+        "vastus_lateralis",
+        "vastus_medialis",
+        "glute_max"
+      ],
+      "secondary_regions": [
+        "adductors",
+        "glute_med"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "split-squat",
+          "name": "Split squat",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "dumbbell-reverse-lunge",
+          "name": "Dumbbell reverse lunge",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "bulgarian-split-squat",
+          "name": "Bulgarian split squat",
+          "equipment": "db",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "hinge",
+      "group": "Hinge",
+      "reps": "6–10",
+      "primary_regions": [
+        "hams_lateral",
+        "hams_medial",
+        "glute_max"
+      ],
+      "secondary_regions": [
+        "erectors",
+        "mid_traps_rhomboids",
+        "upper_traps",
+        "forearm_flexors"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "single-leg-hip-hinge",
+          "name": "Single-leg hip hinge",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "dumbbell-romanian-deadlift",
+          "name": "Dumbbell Romanian deadlift",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "barbell-romanian-deadlift",
+          "name": "Barbell Romanian deadlift",
+          "equipment": "bb",
+          "links": []
+        },
+        {
+          "id": "conventional-deadlift",
+          "name": "Conventional deadlift",
+          "equipment": "bb",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "hipthrust",
+      "group": "Hinge",
+      "reps": "8–12",
+      "primary_regions": [
+        "glute_max"
+      ],
+      "secondary_regions": [
+        "hams_lateral",
+        "hams_medial",
+        "glute_med"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "glute-bridge",
+          "name": "Glute bridge",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "single-leg-glute-bridge",
+          "name": "Single-leg glute bridge",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "dumbbell-hip-thrust",
+          "name": "Dumbbell hip thrust",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "barbell-hip-thrust",
+          "name": "Barbell hip thrust",
+          "equipment": "bb",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "backext",
+      "group": "Hinge",
+      "reps": "10–15",
+      "primary_regions": [
+        "erectors"
+      ],
+      "secondary_regions": [
+        "glute_max",
+        "hams_lateral",
+        "hams_medial"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "bird-dog",
+          "name": "Bird dog",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "45-degree-back-extension",
+          "name": "45-degree back extension",
+          "equipment": "machine",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "hpush",
+      "group": "Push",
+      "reps": "6–12",
+      "primary_regions": [
+        "chest_mid"
+      ],
+      "secondary_regions": [
+        "chest_upper",
+        "front_delts",
+        "triceps"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "incline-push-up",
+          "name": "Incline push-up",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "push-up",
+          "name": "Push-up",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "dumbbell-bench-press",
+          "name": "Dumbbell bench press",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "barbell-bench-press",
+          "name": "Barbell bench press",
+          "equipment": "bb",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "incline",
+      "group": "Push",
+      "reps": "8–12",
+      "primary_regions": [
+        "chest_upper",
+        "front_delts"
+      ],
+      "secondary_regions": [
+        "chest_mid",
+        "triceps"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "decline-push-up",
+          "name": "Decline push-up",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "incline-dumbbell-press",
+          "name": "Incline dumbbell press",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "incline-barbell-press",
+          "name": "Incline barbell press",
+          "equipment": "bb",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "dip",
+      "group": "Push",
+      "reps": "6–12",
+      "primary_regions": [
+        "chest_mid",
+        "triceps"
+      ],
+      "secondary_regions": [
+        "front_delts"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "band-assisted-dip",
+          "name": "Band-assisted dip",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "parallel-bar-dip",
+          "name": "Parallel bar dip",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "weighted-dip",
+          "name": "Weighted dip",
+          "equipment": "db",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "fly",
+      "group": "Push",
+      "reps": "10–15",
+      "primary_regions": [
+        "chest_mid",
+        "chest_upper"
+      ],
+      "secondary_regions": [
+        "front_delts"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "dumbbell-fly",
+          "name": "Dumbbell fly",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "cable-fly",
+          "name": "Cable fly",
+          "equipment": "cable",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "vpush",
+      "group": "Push",
+      "reps": "6–10",
+      "primary_regions": [
+        "front_delts"
+      ],
+      "secondary_regions": [
+        "side_delts",
+        "triceps",
+        "upper_traps",
+        "serratus"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "pike-push-up",
+          "name": "Pike push-up",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "dumbbell-overhead-press",
+          "name": "Dumbbell overhead press",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "barbell-overhead-press",
+          "name": "Barbell overhead press",
+          "equipment": "bb",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "vpull",
+      "group": "Pull",
+      "reps": "5–10",
+      "primary_regions": [
+        "lats"
+      ],
+      "secondary_regions": [
+        "biceps",
+        "brachialis",
+        "lower_traps",
+        "teres_infraspinatus",
+        "rear_delts",
+        "forearm_flexors"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "band-assisted-pull-up",
+          "name": "Band-assisted pull-up",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "lat-pulldown",
+          "name": "Lat pulldown",
+          "equipment": "machine",
+          "links": []
+        },
+        {
+          "id": "eccentric-pull-up",
+          "name": "Eccentric pull-up",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "pull-up",
+          "name": "Pull-up",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "weighted-pull-up",
+          "name": "Weighted pull-up",
+          "equipment": "db",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "hpull",
+      "group": "Pull",
+      "reps": "8–12",
+      "primary_regions": [
+        "mid_traps_rhomboids",
+        "lats"
+      ],
+      "secondary_regions": [
+        "rear_delts",
+        "biceps",
+        "brachialis",
+        "forearm_flexors",
+        "teres_infraspinatus"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "inverted-row-high-bar",
+          "name": "Inverted row, high bar",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "inverted-row-low-bar",
+          "name": "Inverted row, low bar",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "one-arm-dumbbell-row",
+          "name": "One-arm dumbbell row",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "seated-cable-row",
+          "name": "Seated cable row",
+          "equipment": "cable",
+          "links": []
+        },
+        {
+          "id": "barbell-row",
+          "name": "Barbell row",
+          "equipment": "bb",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "latraise",
+      "group": "Shoulders",
+      "reps": "12–20",
+      "primary_regions": [
+        "side_delts"
+      ],
+      "secondary_regions": [
+        "upper_traps"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "band-lateral-raise",
+          "name": "Band lateral raise",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "dumbbell-lateral-raise",
+          "name": "Dumbbell lateral raise",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "cable-lateral-raise",
+          "name": "Cable lateral raise",
+          "equipment": "cable",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "reardelt",
+      "group": "Shoulders",
+      "reps": "12–20",
+      "primary_regions": [
+        "rear_delts"
+      ],
+      "secondary_regions": [
+        "mid_traps_rhomboids",
+        "teres_infraspinatus"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "band-pull-apart",
+          "name": "Band pull-apart",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "reverse-dumbbell-fly",
+          "name": "Reverse dumbbell fly",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "cable-face-pull",
+          "name": "Cable face pull",
+          "equipment": "cable",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "curl",
+      "group": "Arms",
+      "reps": "8–15",
+      "primary_regions": [
+        "biceps",
+        "brachialis"
+      ],
+      "secondary_regions": [
+        "forearm_flexors"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "band-curl",
+          "name": "Band curl",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "dumbbell-curl",
+          "name": "Dumbbell curl",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "incline-dumbbell-curl",
+          "name": "Incline dumbbell curl",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "barbell-curl",
+          "name": "Barbell curl",
+          "equipment": "bb",
+          "links": []
+        },
+        {
+          "id": "cable-curl",
+          "name": "Cable curl",
+          "equipment": "cable",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "triext",
+      "group": "Arms",
+      "reps": "8–15",
+      "primary_regions": [
+        "triceps"
+      ],
+      "secondary_regions": [],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "bench-dip",
+          "name": "Bench dip",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "band-pushdown",
+          "name": "Band pushdown",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "overhead-dumbbell-extension",
+          "name": "Overhead dumbbell extension",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "cable-pushdown",
+          "name": "Cable pushdown",
+          "equipment": "cable",
+          "links": []
+        },
+        {
+          "id": "skull-crusher",
+          "name": "Skull crusher",
+          "equipment": "bb",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "legcurl",
+      "group": "Leg accessories",
+      "reps": "8–12",
+      "primary_regions": [
+        "hams_lateral",
+        "hams_medial"
+      ],
+      "secondary_regions": [
+        "gastrocnemius"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "slider-leg-curl",
+          "name": "Slider leg curl",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "lying-leg-curl",
+          "name": "Lying leg curl",
+          "equipment": "machine",
+          "links": []
+        },
+        {
+          "id": "nordic-curl",
+          "name": "Nordic curl",
+          "equipment": "bw",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "legext",
+      "group": "Leg accessories",
+      "reps": "10–15",
+      "primary_regions": [
+        "rectus_femoris",
+        "vastus_lateralis",
+        "vastus_medialis"
+      ],
+      "secondary_regions": [],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "leg-extension",
+          "name": "Leg extension",
+          "equipment": "machine",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "calf",
+      "group": "Leg accessories",
+      "reps": "10–15",
+      "primary_regions": [
+        "gastrocnemius"
+      ],
+      "secondary_regions": [
+        "soleus"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "bodyweight-calf-raise",
+          "name": "Bodyweight calf raise",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "single-leg-calf-raise",
+          "name": "Single-leg calf raise",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "dumbbell-calf-raise",
+          "name": "Dumbbell calf raise",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "machine-calf-raise",
+          "name": "Machine calf raise",
+          "equipment": "machine",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "adductor",
+      "group": "Leg accessories",
+      "reps": "8–12",
+      "primary_regions": [
+        "adductors"
+      ],
+      "secondary_regions": [],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "short-lever-copenhagen-plank",
+          "name": "Short-lever Copenhagen plank",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "copenhagen-plank",
+          "name": "Copenhagen plank",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "adductor-machine",
+          "name": "Adductor machine",
+          "equipment": "machine",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "antiext",
+      "group": "Core and carries",
+      "reps": "30–45 s or 8–12",
+      "primary_regions": [
+        "rectus_abdominis"
+      ],
+      "secondary_regions": [
+        "obliques",
+        "serratus"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "dead-bug",
+          "name": "Dead bug",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "plank",
+          "name": "Plank",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "hollow-hold",
+          "name": "Hollow hold",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "ab-wheel-rollout",
+          "name": "Ab wheel rollout",
+          "equipment": "bw",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "antirot",
+      "group": "Core and carries",
+      "reps": "8–12 per side",
+      "primary_regions": [
+        "obliques"
+      ],
+      "secondary_regions": [
+        "rectus_abdominis",
+        "glute_med"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "side-plank",
+          "name": "Side plank",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "band-pallof-press",
+          "name": "Band Pallof press",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "cable-pallof-press",
+          "name": "Cable Pallof press",
+          "equipment": "cable",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "group": "Core and carries",
+      "reps": "30–40 m",
+      "primary_regions": [
+        "forearm_flexors",
+        "upper_traps"
+      ],
+      "secondary_regions": [
+        "obliques",
+        "rectus_abdominis",
+        "glute_med"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "farmer-carry",
+          "name": "Farmer carry",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "suitcase-carry",
+          "name": "Suitcase carry",
+          "equipment": "db",
+          "links": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build your week: strength program builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6F7; --surface:#FFFFFF; --ink:#18202B; --muted:#5B6573; --line:#DCE0E5;
+  --accent:#2D4FD6; --accent-ink:#FFFFFF;
+  --body:#E3E6EA; --none:#C7CDD4; --low:#F2C14E; --good:#2A9D74; --high:#D94F3D;
+  --focus:#18202B;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161B; --surface:#1B2129; --ink:#E7EAEE; --muted:#9AA4B1; --line:#2C343F;
+    --accent:#7C95FF; --accent-ink:#0E1220;
+    --body:#262D36; --none:#3B4450; --low:#C99A2E; --good:#34B386; --high:#E0614F;
+    --focus:#E7EAEE; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161B; --surface:#1B2129; --ink:#E7EAEE; --muted:#9AA4B1; --line:#2C343F;
+  --accent:#7C95FF; --accent-ink:#0E1220;
+  --body:#262D36; --none:#3B4450; --low:#C99A2E; --good:#34B386; --high:#E0614F;
+  --focus:#E7EAEE; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow, "Helvetica Neue", Arial, sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed", "Arial Narrow", Arial, sans-serif;font-weight:700;line-height:1.1;margin:0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:20px}
+.top h1{font-size:clamp(2.2rem,4vw,3.2rem);letter-spacing:-.01em}
+.top p{margin:4px 0 0;color:var(--muted);max-width:52ch}
+.controls{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--muted)}
+.field select,.field input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);min-height:40px}
+.field input{width:64px}
+.range{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:var(--bg);border:0;padding:8px 14px;min-height:40px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn:hover{border-color:var(--muted)}
+.actions{display:flex;gap:8px;margin-left:auto}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.day h2{font-size:1.6rem;display:flex;justify-content:space-between;align-items:baseline}
+.day h2 span{font-family:Barlow, sans-serif;font-size:.85rem;font-weight:500;color:var(--muted)}
+.items{list-style:none;margin:10px 0;padding:0}
+.item{border-top:1px solid var(--line);padding:10px 0}
+.item:first-child{border-top:0}
+.item .row{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.item .name{font-weight:600}
+.item .meta{font-size:.85rem;color:var(--muted)}
+.item .ctrl{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 9px;min-height:30px;cursor:pointer;font-size:.85rem}
+.mini:disabled{opacity:.4;cursor:default}
+.sets{display:inline-flex;align-items:center;gap:6px;margin-right:6px}
+.sets b{min-width:2ch;text-align:center}
+.remove{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.2rem;line-height:1;padding:2px 6px;min-height:30px}
+.remove:hover{color:var(--high)}
+.add{display:flex;gap:8px;margin-top:6px}
+.add select{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px}
+.empty{color:var(--muted);font-size:.9rem;padding:8px 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+@media (min-width:961px){.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);max-height:calc(100vh - 32px);overflow:auto}}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fig{text-align:center;font-size:.85rem;color:var(--muted)}
+.fig svg{width:100%;height:auto;max-height:380px;display:block}
+.sil{fill:var(--body)}
+.m{cursor:pointer;transition:fill .2s ease}
+.m.st-none{fill:var(--none)} .m.st-low{fill:var(--low)} .m.st-good{fill:var(--good)} .m.st-high{fill:var(--high)}
+.m:hover,.m.sel{stroke:var(--focus);stroke-width:1.6}
+.m.hl-p{stroke:var(--accent);stroke-width:2.4}
+.m.hl-s{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 2}
+.m:focus{outline:none}
+.m:focus-visible{stroke:var(--focus);stroke-width:2.4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted);margin:10px 0 4px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.summary{font-size:.95rem;margin:8px 0 0}
+.block{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.block h3{font-size:1.25rem;margin-bottom:6px}
+.block p{margin:4px 0}
+.contrib{list-style:none;padding:0;margin:6px 0;font-size:.9rem}
+.contrib li{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.contrib span{color:var(--muted)}
+.gap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;font-size:.92rem;flex-wrap:wrap}
+.gap .suggest{font-size:.82rem}
+details{font-size:.9rem;color:var(--muted)}
+details summary{cursor:pointer;color:var(--ink);font-weight:500}
+textarea{width:100%;min-height:200px;margin-top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:14px/1.45 Barlow, sans-serif}
+.note{font-size:.82rem;color:var(--muted);margin-top:14px}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .panel{order:-1}
+  .fig svg{max-height:300px}
+  .actions{margin-left:0}
+}
+@media (prefers-reduced-motion: reduce){.m{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Build your week</h1>
+      <p>Put together a strength program and see, set by set, which muscles it trains and which it misses.</p>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Program settings">
+    <div class="field">Days per week
+      <div class="seg" id="daysSeg" role="group" aria-label="Days per week"></div>
+    </div>
+    <label class="field">Equipment
+      <select id="equip">
+        <option value="full">Full gym</option>
+        <option value="db">Dumbbells and bands</option>
+        <option value="bw">Bodyweight and bands</option>
+      </select>
+    </label>
+    <label class="field">Starting level
+      <select id="level">
+        <option value="1">New to lifting</option>
+        <option value="2">Some experience</option>
+        <option value="3">Experienced</option>
+      </select>
+    </label>
+    <div class="field">Weekly target per muscle
+      <div class="range"><input id="min" type="number" min="1" max="40" aria-label="Minimum weekly sets"> to <input id="max" type="number" min="1" max="60" aria-label="Maximum weekly sets"> sets</div>
+    </div>
+    <div class="actions">
+      <button class="btn" data-action="template">Load a starter template</button>
+      <button class="btn" data-action="clear">Clear</button>
+    </div>
+  </section>
+
+  <div class="layout">
+    <section class="days" id="days" aria-label="Workout days"></section>
+    <aside class="panel" aria-label="Muscle map">
+      <div class="figures" id="figures"></div>
+      <div class="legend" id="legend"></div>
+      <p class="summary" id="summary"></p>
+      <div class="block" id="detail"></div>
+      <div class="block" id="gaps"></div>
+      <div class="block">
+        <button class="btn primary" data-action="copy" id="copyBtn">Copy program as text</button>
+        <textarea id="copyText" hidden readonly aria-label="Program as plain text"></textarea>
+      </div>
+      <div class="block">
+        <details>
+          <summary>How the map counts sets</summary>
+          <p>Each exercise adds a full set to the muscles it trains directly and half a set to muscles it trains indirectly, a fractional-counting approach used in recent training-volume research.</p>
+          <p>The default target of 10 to 20 weekly sets per muscle reflects the dose-response findings summarized by Schoenfeld, Ogborn and Krieger (2017). Newer lifters often grow well on less, so adjust the target to fit you.</p>
+          <p>Muscle mappings in this prototype are hand-curated from general exercise science and still need per-exercise citations.</p>
+        </details>
+        <p class="note">General education, not medical advice.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const MUSCLES = {
+  chest:{name:"Chest",major:true}, frontdelts:{name:"Front delts",major:true}, sidedelts:{name:"Side delts",major:true},
+  reardelts:{name:"Rear delts",major:true}, biceps:{name:"Biceps",major:true}, triceps:{name:"Triceps",major:true},
+  forearms:{name:"Forearms",major:false}, abs:{name:"Abs",major:true}, obliques:{name:"Obliques",major:false},
+  upperback:{name:"Upper back and traps",major:true}, lats:{name:"Lats",major:true}, lowerback:{name:"Lower back",major:false},
+  glutes:{name:"Glutes",major:true}, quads:{name:"Quads",major:true}, hamstrings:{name:"Hamstrings",major:true},
+  adductors:{name:"Adductors",major:false}, calves:{name:"Calves",major:true}
+};
+const EQ = {full:["bw","band","db","bb","machine","cable"], db:["bw","band","db"], bw:["bw","band"]};
+const EQ_NAME = {full:"full gym", db:"dumbbells and bands", bw:"bodyweight and bands"};
+const v = (name, eq) => ({name, eq});
+const FAMILIES = [
+  {id:"squat", group:"Squat and lunge", reps:"6–10", primary:["quads","glutes"], secondary:["adductors","lowerback"],
+   variations:[v("Bodyweight squat","bw"),v("Goblet squat","db"),v("Leg press","machine"),v("Barbell back squat","bb"),v("Barbell front squat","bb")]},
+  {id:"lunge", group:"Squat and lunge", reps:"8–12 per leg", primary:["quads","glutes"], secondary:["adductors"],
+   variations:[v("Split squat","bw"),v("Dumbbell reverse lunge","db"),v("Bulgarian split squat","db")]},
+  {id:"hinge", group:"Hinge", reps:"6–10", primary:["hamstrings","glutes"], secondary:["lowerback","upperback","forearms"],
+   variations:[v("Single-leg hip hinge","bw"),v("Dumbbell Romanian deadlift","db"),v("Barbell Romanian deadlift","bb"),v("Conventional deadlift","bb")]},
+  {id:"hipthrust", group:"Hinge", reps:"8–12", primary:["glutes"], secondary:["hamstrings"],
+   variations:[v("Glute bridge","bw"),v("Single-leg glute bridge","bw"),v("Dumbbell hip thrust","db"),v("Barbell hip thrust","bb")]},
+  {id:"backext", group:"Hinge", reps:"10–15", primary:["lowerback"], secondary:["glutes","hamstrings"],
+   variations:[v("Bird dog","bw"),v("45-degree back extension","machine")]},
+  {id:"hpush", group:"Push", reps:"6–12", primary:["chest"], secondary:["frontdelts","triceps"],
+   variations:[v("Incline push-up","bw"),v("Push-up","bw"),v("Dumbbell bench press","db"),v("Barbell bench press","bb")]},
+  {id:"incline", group:"Push", reps:"8–12", primary:["chest","frontdelts"], secondary:["triceps"],
+   variations:[v("Decline push-up","bw"),v("Incline dumbbell press","db"),v("Incline barbell press","bb")]},
+  {id:"dip", group:"Push", reps:"6–12", primary:["chest","triceps"], secondary:["frontdelts"],
+   variations:[v("Band-assisted dip","band"),v("Parallel bar dip","bw"),v("Weighted dip","db")]},
+  {id:"fly", group:"Push", reps:"10–15", primary:["chest"], secondary:["frontdelts"],
+   variations:[v("Dumbbell fly","db"),v("Cable fly","cable")]},
+  {id:"vpush", group:"Push", reps:"6–10", primary:["frontdelts"], secondary:["sidedelts","triceps","upperback"],
+   variations:[v("Pike push-up","bw"),v("Dumbbell overhead press","db"),v("Barbell overhead press","bb")]},
+  {id:"vpull", group:"Pull", reps:"5–10", primary:["lats"], secondary:["biceps","upperback","reardelts","forearms"],
+   variations:[v("Band-assisted pull-up","band"),v("Lat pulldown","machine"),v("Eccentric pull-up","bw"),v("Pull-up","bw"),v("Weighted pull-up","db")]},
+  {id:"hpull", group:"Pull", reps:"8–12", primary:["upperback","lats"], secondary:["reardelts","biceps","forearms"],
+   variations:[v("Inverted row, high bar","bw"),v("Inverted row, low bar","bw"),v("One-arm dumbbell row","db"),v("Seated cable row","cable"),v("Barbell row","bb")]},
+  {id:"latraise", group:"Shoulders", reps:"12–20", primary:["sidedelts"], secondary:[],
+   variations:[v("Band lateral raise","band"),v("Dumbbell lateral raise","db"),v("Cable lateral raise","cable")]},
+  {id:"reardelt", group:"Shoulders", reps:"12–20", primary:["reardelts"], secondary:["upperback"],
+   variations:[v("Band pull-apart","band"),v("Reverse dumbbell fly","db"),v("Cable face pull","cable")]},
+  {id:"curl", group:"Arms", reps:"8–15", primary:["biceps"], secondary:["forearms"],
+   variations:[v("Band curl","band"),v("Dumbbell curl","db"),v("Incline dumbbell curl","db"),v("Barbell curl","bb"),v("Cable curl","cable")]},
+  {id:"triext", group:"Arms", reps:"8–15", primary:["triceps"], secondary:[],
+   variations:[v("Bench dip","bw"),v("Band pushdown","band"),v("Overhead dumbbell extension","db"),v("Cable pushdown","cable"),v("Skull crusher","bb")]},
+  {id:"legcurl", group:"Leg accessories", reps:"8–12", primary:["hamstrings"], secondary:["calves"],
+   variations:[v("Slider leg curl","bw"),v("Lying leg curl","machine"),v("Nordic curl","bw")]},
+  {id:"legext", group:"Leg accessories", reps:"10–15", primary:["quads"], secondary:[],
+   variations:[v("Leg extension","machine")]},
+  {id:"calf", group:"Leg accessories", reps:"10–15", primary:["calves"], secondary:[],
+   variations:[v("Bodyweight calf raise","bw"),v("Single-leg calf raise","bw"),v("Dumbbell calf raise","db"),v("Machine calf raise","machine")]},
+  {id:"adductor", group:"Leg accessories", reps:"8–12", primary:["adductors"], secondary:[],
+   variations:[v("Short-lever Copenhagen plank","bw"),v("Copenhagen plank","bw"),v("Adductor machine","machine")]},
+  {id:"antiext", group:"Core and carries", reps:"30–45 s or 8–12", primary:["abs"], secondary:["obliques"],
+   variations:[v("Dead bug","bw"),v("Plank","bw"),v("Hollow hold","bw"),v("Ab wheel rollout","bw")]},
+  {id:"antirot", group:"Core and carries", reps:"8–12 per side", primary:["obliques"], secondary:["abs"],
+   variations:[v("Side plank","bw"),v("Band Pallof press","band"),v("Cable Pallof press","cable")]},
+  {id:"carry", group:"Core and carries", reps:"30–40 m", primary:["forearms","upperback"], secondary:["obliques","abs"],
+   variations:[v("Farmer carry","db"),v("Suitcase carry","db")]}
+];
+const FAM = Object.fromEntries(FAMILIES.map(f => [f.id, f]));
+const GROUPS = [...new Set(FAMILIES.map(f => f.group))];
+const TEMPLATES = {
+  1:[[["squat",3],["hpush",3],["hpull",3],["hinge",3],["vpush",2],["vpull",2],["antiext",2]]],
+  2:[[["squat",3],["hpush",3],["vpull",3],["latraise",2],["curl",2],["antiext",2]],
+     [["hinge",3],["vpush",3],["hpull",3],["lunge",2],["triext",2],["calf",2]]],
+  3:[[["squat",3],["hpush",3],["hpull",3],["latraise",3],["antiext",2]],
+     [["hinge",3],["vpush",3],["vpull",3],["reardelt",2],["curl",2],["calf",3]],
+     [["lunge",3],["incline",3],["vpull",3],["legcurl",3],["triext",2],["antirot",2]]],
+  4:[[["hpush",3],["hpull",3],["vpush",3],["vpull",3],["latraise",2],["curl",2]],
+     [["squat",3],["hinge",3],["legcurl",2],["calf",3],["antiext",2]],
+     [["incline",3],["vpull",3],["hpull",3],["fly",2],["triext",3],["reardelt",2]],
+     [["hipthrust",3],["lunge",3],["legext",2],["adductor",2],["calf",3],["antirot",2]]]
+};
+const STATUS_TEXT = {none:"Not trained", low:"Below target", good:"In target range", high:"Above target"};
+const KEY = "pb-state-v1";
+let sel = null, hover = null;
+
+function load(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.program) return s; }catch(e){} return null; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function avail(f){ return f.variations.map((x,i)=>({...x,i})).filter(x => EQ[state.equip].includes(x.eq)); }
+function pick(f){
+  const a = avail(f); if(!a.length) return null;
+  return a[Math.min(a.length-1, Math.round((a.length-1)*(state.level-1)/2))].i;
+}
+function buildTemplate(){
+  state.program = TEMPLATES[state.days].map(day => day.map(([id,s]) => {
+    const vi = pick(FAM[id]); return vi == null ? null : {f:id, v:vi, s};
+  }).filter(Boolean));
+}
+function remap(){
+  state.program = state.program.map(day => day.map(it => {
+    const a = avail(FAM[it.f]); if(!a.length) return null;
+    if(a.some(x => x.i === it.v)) return it;
+    const best = a.reduce((b,x) => Math.abs(x.i-it.v) < Math.abs(b.i-it.v) ? x : b);
+    return {...it, v:best.i};
+  }).filter(Boolean));
+}
+function step(it, dir){
+  const a = avail(FAM[it.f]); const p = a.findIndex(x => x.i === it.v);
+  if(p+dir >= 0 && p+dir < a.length) it.v = a[p+dir].i;
+}
+function volumes(){
+  const vol = {}, src = {};
+  for(const k in MUSCLES){ vol[k] = 0; src[k] = []; }
+  state.program.forEach((day,d) => day.forEach(it => {
+    const f = FAM[it.f], name = f.variations[it.v].name;
+    f.primary.forEach(m => { vol[m] += it.s; src[m].push({name, s:it.s, direct:true, d}); });
+    f.secondary.forEach(m => { vol[m] += it.s*0.5; src[m].push({name, s:it.s, direct:false, d}); });
+  }));
+  return {vol, src};
+}
+function status(x){ if(x === 0) return "none"; if(x < state.min) return "low"; if(x <= state.max) return "good"; return "high"; }
+function fmt(x){ return Number.isInteger(x) ? String(x) : x.toFixed(1); }
+function fewestDay(){ let d = 0; state.program.forEach((day,i) => { if(day.length < state.program[d].length) d = i; }); return d; }
+
+// Original anatomy figure. Left-side shapes are mirrored across x = 100.
+const SIL_L = `<ellipse cx="58" cy="74" rx="14" ry="15"/><rect x="41" y="82" width="18" height="60" rx="9"/><rect x="36" y="138" width="18" height="62" rx="9"/><ellipse cx="45" cy="208" rx="8" ry="10"/><rect x="72" y="192" width="28" height="98" rx="13"/><rect x="76" y="286" width="20" height="82" rx="10"/><ellipse cx="86" cy="372" rx="11" ry="6"/>`;
+const SIL_C = `<ellipse cx="100" cy="30" rx="16" ry="19"/><rect x="92" y="44" width="16" height="16"/><path d="M70,56 L130,56 Q144,60 144,78 L134,168 Q132,190 130,204 L70,204 Q68,190 66,168 L56,78 Q56,60 70,56 Z"/>`;
+const SHAPES = {
+  front:{
+    chest:{l:`<path d="M73,70 Q87,64 99,68 L99,98 Q86,104 73,95 Q67,84 73,70 Z"/>`},
+    frontdelts:{l:`<ellipse cx="62" cy="75" rx="9" ry="11"/>`},
+    sidedelts:{l:`<ellipse cx="50" cy="80" rx="5" ry="11"/>`},
+    biceps:{l:`<rect x="44" y="90" width="13" height="44" rx="6"/>`},
+    forearms:{l:`<rect x="39" y="146" width="13" height="48" rx="6"/>`},
+    abs:{c:`<rect x="89" y="104" width="22" height="74" rx="5"/>`},
+    obliques:{l:`<path d="M73,104 L86,106 L86,172 Q78,168 75,158 L71,122 Z"/>`},
+    quads:{l:`<rect x="74" y="206" width="15" height="78" rx="7"/>`},
+    adductors:{l:`<path d="M90,208 L99,208 L99,254 Q93,248 90,232 Z"/>`}
+  },
+  back:{
+    upperback:{c:`<path d="M80,56 L120,56 L118,68 Q110,98 100,104 Q90,98 82,68 Z"/>`},
+    reardelts:{l:`<ellipse cx="62" cy="75" rx="9" ry="11"/>`},
+    sidedelts:{l:`<ellipse cx="50" cy="80" rx="5" ry="11"/>`},
+    triceps:{l:`<rect x="44" y="90" width="13" height="44" rx="6"/>`},
+    forearms:{l:`<rect x="39" y="146" width="13" height="48" rx="6"/>`},
+    lats:{l:`<path d="M72,84 Q82,92 89,106 L89,150 Q82,142 76,128 Q70,106 72,84 Z"/>`},
+    lowerback:{c:`<rect x="91" y="138" width="18" height="42" rx="5"/>`},
+    glutes:{l:`<path d="M72,184 Q86,176 99,184 L99,214 Q86,222 72,214 Z"/>`},
+    hamstrings:{l:`<rect x="75" y="220" width="22" height="64" rx="10"/>`},
+    calves:{l:`<ellipse cx="86" cy="314" rx="9" ry="22"/>`}
+  }
+};
+const MIRROR = `transform="translate(200,0) scale(-1,1)"`;
+
+function figure(view, vol){
+  let out = `<svg viewBox="0 0 200 384" role="img" aria-label="${view === "front" ? "Front" : "Back"} view of the body">`;
+  out += `<g class="sil">${SIL_C}${SIL_L}<g ${MIRROR}>${SIL_L}</g></g>`;
+  for(const [m, sh] of Object.entries(SHAPES[view])){
+    const st = status(vol[m]);
+    const cls = ["m", "st-"+st];
+    if(sel === m) cls.push("sel");
+    if(hover){ const f = FAM[hover]; if(f.primary.includes(m)) cls.push("hl-p"); else if(f.secondary.includes(m)) cls.push("hl-s"); }
+    const inner = sh.c ? sh.c : `${sh.l}<g ${MIRROR}>${sh.l}</g>`;
+    out += `<g class="${cls.join(" ")}" data-m="${m}" tabindex="0" role="button" aria-label="${MUSCLES[m].name}: ${fmt(vol[m])} weekly sets, ${STATUS_TEXT[st].toLowerCase()}">${inner}</g>`;
+  }
+  return out + `</svg>`;
+}
+
+function renderControls(){
+  document.getElementById("daysSeg").innerHTML = [1,2,3,4].map(n =>
+    `<button data-action="days" data-n="${n}" aria-pressed="${state.days === n}">${n}</button>`).join("");
+  document.getElementById("equip").value = state.equip;
+  document.getElementById("level").value = String(state.level);
+  document.getElementById("min").value = state.min;
+  document.getElementById("max").value = state.max;
+}
+
+function addOptions(){
+  return GROUPS.map(g => {
+    const opts = FAMILIES.filter(f => f.group === g).map(f => {
+      const vi = pick(f); return vi == null ? "" : `<option value="${f.id}">${f.variations[vi].name}</option>`;
+    }).join("");
+    return opts ? `<optgroup label="${g}">${opts}</optgroup>` : "";
+  }).join("");
+}
+
+function renderDays(){
+  const opts = addOptions();
+  document.getElementById("days").innerHTML = state.program.map((day, d) => {
+    const sets = day.reduce((a,it) => a + it.s, 0);
+    const items = day.length ? day.map((it, i) => {
+      const f = FAM[it.f], a = avail(f), p = a.findIndex(x => x.i === it.v);
+      return `<li class="item" data-f="${it.f}">
+        <div class="row"><div><div class="name">${f.variations[it.v].name}</div><div class="meta">${it.s} sets of ${f.reps}</div></div>
+        <button class="remove" data-action="remove" data-d="${d}" data-i="${i}" aria-label="Remove ${f.variations[it.v].name}">×</button></div>
+        <div class="ctrl">
+          <span class="sets"><button class="mini" data-action="sets" data-d="${d}" data-i="${i}" data-delta="-1" aria-label="One fewer set" ${it.s <= 1 ? "disabled" : ""}>−</button><b>${it.s}</b><button class="mini" data-action="sets" data-d="${d}" data-i="${i}" data-delta="1" aria-label="One more set" ${it.s >= 8 ? "disabled" : ""}>+</button></span>
+          <button class="mini" data-action="step" data-d="${d}" data-i="${i}" data-dir="-1" ${p <= 0 ? "disabled" : ""}>Easier</button>
+          <button class="mini" data-action="step" data-d="${d}" data-i="${i}" data-dir="1" ${p >= a.length-1 ? "disabled" : ""}>Harder</button>
+        </div></li>`;
+    }).join("") : `<li class="empty">Add exercises below, or load a starter template.</li>`;
+    return `<article class="day"><h2>Day ${d+1}<span>${day.length} exercises, ${sets} sets</span></h2>
+      <ul class="items">${items}</ul>
+      <div class="add"><select id="add-${d}" aria-label="Exercise to add to day ${d+1}">${opts}</select>
+      <button class="btn" data-action="add" data-d="${d}">Add</button></div></article>`;
+  }).join("");
+}
+
+function renderPanel(){
+  const {vol, src} = volumes();
+  document.getElementById("figures").innerHTML =
+    `<div class="fig">${figure("front", vol)}Front</div><div class="fig">${figure("back", vol)}Back</div>`;
+  document.getElementById("legend").innerHTML = ["none","low","good","high"].map(s =>
+    `<span><i style="background:var(--${s})"></i>${STATUS_TEXT[s]}</span>`).join("");
+  const majors = Object.keys(MUSCLES).filter(m => MUSCLES[m].major);
+  const inRange = majors.filter(m => status(vol[m]) === "good").length;
+  document.getElementById("summary").textContent =
+    `${inRange} of ${majors.length} major muscle groups are in your ${state.min} to ${state.max} weekly set range.`;
+
+  const det = document.getElementById("detail");
+  if(!sel){
+    det.innerHTML = `<h3>Muscle detail</h3><p class="meta">Select a muscle on the map to see what trains it. Hover an exercise to see the muscles it works.</p>`;
+  } else {
+    const st = status(vol[sel]);
+    const rows = src[sel].map(s => `<li>${s.name} (day ${s.d+1})<span>${s.s} ${s.direct ? "direct" : "indirect"} sets</span></li>`).join("");
+    const sugg = suggestFor(sel).map(f =>
+      `<button class="mini suggest" data-action="suggest" data-f="${f.id}">Add ${f.variations[pick(f)].name.toLowerCase()} to day ${fewestDay()+1}</button>`).join(" ");
+    det.innerHTML = `<h3>${MUSCLES[sel].name}</h3>
+      <p>${fmt(vol[sel])} weekly sets, ${STATUS_TEXT[st].toLowerCase()}.</p>
+      ${rows ? `<ul class="contrib">${rows}</ul>` : `<p class="meta">Nothing in this program trains it yet.</p>`}
+      ${sugg ? `<p>${sugg}</p>` : ""}`;
+  }
+
+  const gaps = majors.filter(m => vol[m] < state.min).sort((a,b) => vol[a] - vol[b]).slice(0,5);
+  const gEl = document.getElementById("gaps");
+  if(!state.program.some(d => d.length)){
+    gEl.innerHTML = `<h3>Gaps</h3><p class="meta">Your program is empty.</p>`;
+  } else if(!gaps.length){
+    gEl.innerHTML = `<h3>Gaps</h3><p>Every major muscle group reaches at least ${state.min} weekly sets.</p>`;
+  } else {
+    gEl.innerHTML = `<h3>Gaps</h3>` + gaps.map(m => {
+      const f = suggestFor(m)[0];
+      const btn = f ? `<button class="mini suggest" data-action="suggest" data-f="${f.id}">Add ${f.variations[pick(f)].name.toLowerCase()} to day ${fewestDay()+1}</button>` : "";
+      return `<div class="gap"><span><strong>${MUSCLES[m].name}</strong>: ${fmt(vol[m])} of ${state.min} sets</span>${btn}</div>`;
+    }).join("");
+  }
+}
+
+function suggestFor(m){
+  const used = new Set(state.program.flat().map(it => it.f));
+  const cands = FAMILIES.filter(f => f.primary.includes(m) && pick(f) != null);
+  return [...cands.filter(f => !used.has(f.id)), ...cands.filter(f => used.has(f.id))].slice(0,2);
+}
+
+function programText(){
+  const lines = [`${state.days}-day strength program (${EQ_NAME[state.equip]})`, ""];
+  state.program.forEach((day, d) => {
+    lines.push(`Day ${d+1}`);
+    day.forEach(it => { const f = FAM[it.f]; lines.push(`${f.variations[it.v].name}: ${it.s} sets of ${f.reps}`); });
+    lines.push("");
+  });
+  lines.push("Progression: when you hit the top of the rep range on every set, add a little weight or move to the harder variation.");
+  return lines.join("\n");
+}
+
+function render(){ renderControls(); renderDays(); renderPanel(); save(); }
+function renderLight(){ renderPanel(); }
+
+const state = load() || {days:3, equip:"full", level:2, min:10, max:20, program:[]};
+if(!state.program.length && !load()) buildTemplate();
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-action]");
+  const mEl = e.target.closest(".m");
+  if(mEl){ sel = sel === mEl.dataset.m ? null : mEl.dataset.m; renderPanel(); return; }
+  if(!b) return;
+  const a = b.dataset.action, d = +b.dataset.d, i = +b.dataset.i;
+  if(a === "days"){ state.days = +b.dataset.n; buildTemplate(); }
+  else if(a === "template"){ buildTemplate(); }
+  else if(a === "clear"){ state.program = Array.from({length:state.days}, () => []); }
+  else if(a === "remove"){ state.program[d].splice(i,1); hover = null; }
+  else if(a === "sets"){ const it = state.program[d][i]; it.s = Math.max(1, Math.min(8, it.s + +b.dataset.delta)); }
+  else if(a === "step"){ step(state.program[d][i], +b.dataset.dir); }
+  else if(a === "add"){ const id = document.getElementById("add-"+d).value; const vi = pick(FAM[id]); if(vi != null) state.program[d].push({f:id, v:vi, s:3}); }
+  else if(a === "suggest"){ const f = FAM[b.dataset.f]; state.program[fewestDay()].push({f:f.id, v:pick(f), s:3}); }
+  else if(a === "copy"){ copyProgram(); return; }
+  render();
+});
+document.addEventListener("keydown", e => {
+  const mEl = e.target.closest && e.target.closest(".m");
+  if(mEl && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); sel = sel === mEl.dataset.m ? null : mEl.dataset.m; renderPanel();
+    const again = document.querySelector(`.m[data-m="${mEl.dataset.m}"]`); if(again) again.focus(); }
+});
+document.getElementById("days").addEventListener("mouseover", e => {
+  const li = e.target.closest(".item"); const f = li ? li.dataset.f : null;
+  if(f !== hover){ hover = f; renderLight(); }
+});
+document.getElementById("days").addEventListener("mouseleave", () => { if(hover){ hover = null; renderLight(); } });
+document.getElementById("equip").addEventListener("change", e => { state.equip = e.target.value; remap(); render(); });
+document.getElementById("level").addEventListener("change", e => { state.level = +e.target.value; render(); });
+["min","max"].forEach(id => document.getElementById(id).addEventListener("change", e => {
+  const n = Math.max(1, Math.min(60, Math.round(+e.target.value || 1)));
+  state[id] = n; if(state.min > state.max){ if(id === "min") state.max = n; else state.min = n; } render();
+}));
+
+function copyProgram(){
+  const text = programText(), ta = document.getElementById("copyText"), btn = document.getElementById("copyBtn");
+  const fallback = () => { ta.hidden = false; ta.value = text; ta.focus(); ta.select(); btn.textContent = "Select the text below to copy"; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(() => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy program as text", 1800); }, fallback);
+  } else fallback();
+}
+
+render();
+</script>
+</body>
+</html>

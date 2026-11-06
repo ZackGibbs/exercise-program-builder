@@ -1,0 +1,45 @@
+# Program builder: v1 spec
+
+## What it is
+A free, no-login web app where someone builds a 1 to 4 day per week strength program from a curated library of movements, sees a detailed front and back muscle map shade by weekly training volume, gets one-click fixes for gaps, follows links to vetted form explainers for every movement, and copies the finished program as plain text.
+
+## Who it is for
+People who lift or want to start, who want a sensible program without paying a coach, and who want to understand why it is built the way it is.
+
+## Core experience (approved in reference/prototype.html)
+- Settings: days per week (1 to 4), equipment (full gym, dumbbells and bands, bodyweight and bands), starting level, weekly target sets per muscle (default 10 to 20).
+- Starter templates per day count (data/templates.json); changing equipment remaps each exercise to the nearest available rung.
+- Each exercise row: sets stepper, rep range, Easier and Harder buttons that walk the progression ladder, remove.
+- Hovering or focusing an exercise outlines its primary regions solid and secondary regions dashed on the map.
+- Clicking a muscle shows weekly sets, status, every contributing exercise, and suggestions.
+- Gap list for major groups below target, each with a one-click add to the lightest day.
+- Copy program as plain text.
+
+## New in v1 (beyond the prototype)
+
+### Detailed anatomy illustration
+Replace the prototype's blocky figure with an original, anatomically shaped front and back illustration at roughly the detail of a good strength-training app's muscle chart: organic muscle shapes, visible separation between heads (three quad heads, two hamstring regions, upper and mid chest, three delt heads), neutral silhouette, flat fills, thin separating lines. Draw every region listed in data/muscles.json for its listed views, with each region's SVG element id equal to its region id. Deliver as data/body-front.svg and data/body-back.svg. Each region shades by its parent group's weekly status, and gets the hover and selection states from the prototype. Build it iteratively: draft, render with a headless browser, screenshot, critique proportions and shapes, revise, then show Zack.
+
+### Form explainer links
+Each variation (not just each family) gets one or two links to a reputable form video or written explainer, shown as "How to do it" in the exercise row and in a small exercise detail drawer. Candidate allowlist for Zack to approve: NSCA exercise technique videos, ExRx.net, Stronger By Science, Squat University, Alan Thrall, Jeff Nippard. Process: search, fetch to confirm the page is live and actually demonstrates that exact variation, record title, source, type, and verified_on, then present the full list to Zack for approval. Rows without an approved link show nothing rather than a guess.
+
+### Placement questions
+Replace the single level dropdown with one question per major pattern (for example, "How many strict pull-ups can you do?"), mapping answers to a rung on that family's ladder. Keep the dropdown as a quick default.
+
+### Shareable link
+Encode the program in the URL hash (plain #name fragments only, no secrets) so a program can be sent to someone.
+
+## Data model
+- data/muscles.json: groups (carry volume targets, major or minor) and regions (what the SVG draws, each mapped to one group).
+- data/exercises.json: families (movement pattern, rep range, primary and secondary regions, citations, mapping status) with variations ordered easiest to hardest, each with equipment and links.
+- data/templates.json: starter programs per day count.
+Minor groups shade on the map but never trigger gap warnings.
+
+## Evidence layer
+A "How this works" page explaining fractional set counting, the default weekly target range and its sources (Schoenfeld, Ogborn and Krieger 2017 on weekly volume; Schoenfeld, Ogborn and Krieger 2016 on frequency; newer fractional-counting work), how mappings were curated, and their limits. Each family's citations render in its detail drawer.
+
+## Out of scope for v1
+Logins and accounts, workout logging, more than 4 days per week, cardio, mobility, injury or rehab guidance, embedded video, monetization.
+
+## Tech
+Static site. Vite with TypeScript and vanilla components (or Preact if state gets unwieldy). Unit tests for the volume math, ladder stepping, and equipment remapping. Deploy to Cloudflare Pages.

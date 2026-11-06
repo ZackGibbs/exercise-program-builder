@@ -1,0 +1,346 @@
+{
+  "_note": "Groups carry weekly volume targets; regions are what the anatomy SVG draws. Region ids must match element ids in body-front.svg and body-back.svg.",
+  "groups": [
+    {
+      "id": "chest",
+      "name": "Chest",
+      "major": true
+    },
+    {
+      "id": "frontdelts",
+      "name": "Front delts",
+      "major": true
+    },
+    {
+      "id": "sidedelts",
+      "name": "Side delts",
+      "major": true
+    },
+    {
+      "id": "reardelts",
+      "name": "Rear delts",
+      "major": true
+    },
+    {
+      "id": "biceps",
+      "name": "Biceps",
+      "major": true
+    },
+    {
+      "id": "triceps",
+      "name": "Triceps",
+      "major": true
+    },
+    {
+      "id": "forearms",
+      "name": "Forearms",
+      "major": false
+    },
+    {
+      "id": "abs",
+      "name": "Abs",
+      "major": true
+    },
+    {
+      "id": "obliques",
+      "name": "Obliques",
+      "major": false
+    },
+    {
+      "id": "serratus",
+      "name": "Serratus",
+      "major": false
+    },
+    {
+      "id": "upperback",
+      "name": "Upper back and traps",
+      "major": true
+    },
+    {
+      "id": "lats",
+      "name": "Lats",
+      "major": true
+    },
+    {
+      "id": "lowerback",
+      "name": "Lower back",
+      "major": false
+    },
+    {
+      "id": "glutes",
+      "name": "Glutes",
+      "major": true
+    },
+    {
+      "id": "quads",
+      "name": "Quads",
+      "major": true
+    },
+    {
+      "id": "hamstrings",
+      "name": "Hamstrings",
+      "major": true
+    },
+    {
+      "id": "adductors",
+      "name": "Adductors",
+      "major": false
+    },
+    {
+      "id": "calves",
+      "name": "Calves",
+      "major": true
+    },
+    {
+      "id": "shins",
+      "name": "Shins",
+      "major": false
+    }
+  ],
+  "regions": [
+    {
+      "id": "chest_upper",
+      "name": "Upper chest",
+      "group": "chest",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "chest_mid",
+      "name": "Mid and lower chest",
+      "group": "chest",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "front_delts",
+      "name": "Front delts",
+      "group": "frontdelts",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "side_delts",
+      "name": "Side delts",
+      "group": "sidedelts",
+      "views": [
+        "front",
+        "back"
+      ]
+    },
+    {
+      "id": "rear_delts",
+      "name": "Rear delts",
+      "group": "reardelts",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "biceps",
+      "name": "Biceps",
+      "group": "biceps",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "brachialis",
+      "name": "Brachialis",
+      "group": "biceps",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "triceps",
+      "name": "Triceps",
+      "group": "triceps",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "forearm_flexors",
+      "name": "Forearm flexors",
+      "group": "forearms",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "forearm_extensors",
+      "name": "Forearm extensors",
+      "group": "forearms",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "rectus_abdominis",
+      "name": "Rectus abdominis",
+      "group": "abs",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "obliques",
+      "name": "Obliques",
+      "group": "obliques",
+      "views": [
+        "front",
+        "back"
+      ]
+    },
+    {
+      "id": "serratus",
+      "name": "Serratus anterior",
+      "group": "serratus",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "upper_traps",
+      "name": "Upper traps",
+      "group": "upperback",
+      "views": [
+        "front",
+        "back"
+      ]
+    },
+    {
+      "id": "mid_traps_rhomboids",
+      "name": "Mid traps and rhomboids",
+      "group": "upperback",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "lower_traps",
+      "name": "Lower traps",
+      "group": "upperback",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "teres_infraspinatus",
+      "name": "Teres and infraspinatus",
+      "group": "upperback",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "lats",
+      "name": "Lats",
+      "group": "lats",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "erectors",
+      "name": "Spinal erectors",
+      "group": "lowerback",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "glute_max",
+      "name": "Glute max",
+      "group": "glutes",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "glute_med",
+      "name": "Glute med",
+      "group": "glutes",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "rectus_femoris",
+      "name": "Rectus femoris",
+      "group": "quads",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "vastus_lateralis",
+      "name": "Vastus lateralis",
+      "group": "quads",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "vastus_medialis",
+      "name": "Vastus medialis",
+      "group": "quads",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "adductors",
+      "name": "Adductors",
+      "group": "adductors",
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "hams_lateral",
+      "name": "Lateral hamstring",
+      "group": "hamstrings",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "hams_medial",
+      "name": "Medial hamstrings",
+      "group": "hamstrings",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "gastrocnemius",
+      "name": "Gastrocnemius",
+      "group": "calves",
+      "views": [
+        "back",
+        "front"
+      ]
+    },
+    {
+      "id": "soleus",
+      "name": "Soleus",
+      "group": "calves",
+      "views": [
+        "back"
+      ]
+    },
+    {
+      "id": "tibialis",
+      "name": "Tibialis anterior",
+      "group": "shins",
+      "views": [
+        "front"
+      ]
+    }
+  ]
+}
