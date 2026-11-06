@@ -23,6 +23,7 @@ import { controlsMarkup } from "./ui/controls.ts";
 import { dayColumnsMarkup } from "./ui/days.ts";
 import { renderFigures } from "./ui/map.ts";
 import { detailMarkup, gapsMarkup, legendMarkup, summaryMarkup } from "./ui/panel.ts";
+import { emailCaptureMarkup, submitEmail } from "./ui/emailCapture.ts";
 import type { AppState, DayCount, EquipmentChoice, Level } from "./types.ts";
 
 const COPY_LABEL = "Copy program as text";
@@ -47,6 +48,7 @@ function shellMarkup(): string {
       <div class="block">
         <button class="btn primary" data-action="copy" id="copyBtn">${COPY_LABEL}</button>
         <textarea id="copyText" hidden readonly aria-label="Program as plain text"></textarea>
+        <div id="emailCapture"></div>
       </div>
       <div class="block">
         <details>
@@ -101,6 +103,7 @@ export function mount(root: HTMLElement): void {
   function render(): void {
     part("controls").innerHTML = controlsMarkup(state);
     days.innerHTML = dayColumnsMarkup(state.program, catalog, state);
+    part("emailCapture").innerHTML = emailCaptureMarkup();
     renderPanel();
     saveState(state);
   }
@@ -218,6 +221,26 @@ export function mount(root: HTMLElement): void {
         return;
     }
     render();
+  });
+
+  root.addEventListener("submit", (event) => {
+    const form = (event.target as Element | null)?.closest?.('[data-action="email-form"]');
+    if (!form) return;
+    event.preventDefault();
+    const input = form.querySelector<HTMLInputElement>("#emailAddress");
+    const status = form.querySelector<HTMLElement>(".email-status");
+    if (!input) return;
+    void submitEmail(input.value, programText(state.program, catalog, state)).then((result) => {
+      if (!status) return;
+      if (result === "sent") {
+        status.textContent = "Sent. Check your inbox.";
+        input.value = "";
+      } else if (result === "invalid") {
+        status.textContent = "That does not look like an email address.";
+      } else {
+        status.textContent = "Email is not available right now.";
+      }
+    });
   });
 
   root.addEventListener("keydown", (event) => {
