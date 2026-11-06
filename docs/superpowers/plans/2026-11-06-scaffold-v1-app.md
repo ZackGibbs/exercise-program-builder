@@ -1061,3 +1061,474 @@ Not blockers. The plan takes the prototype's behavior in each case.
 1. **Changing days per week discards the program.** The prototype rebuilds from the template. Should an edited program carry over instead, keeping the first N days when the count drops?
 2. **"Each family counts once per group"** is implemented per program entry, so squat on day 1 and day 3 contributes twice. That is what the prototype does and what the volume literature means, but the wording in `CLAUDE.md` could be read as once per family per week.
 3. **Remapping ties break toward the easier rung.** Dropping from a full gym to dumbbells turns a skull crusher into an overhead dumbbell extension rather than a cable pushdown that is also unavailable. Worth confirming the direction.
+
+---
+
+# Part 2: monetization hooks
+
+**Added 2026-11-06 at Zack's request.** Source: `MONETIZATION.md`, final section, "Build these hooks in v1 (no paywall yet)".
+
+**Goal:** make the seven hooks real so monetization can be switched on later without a rewrite, while shipping no paywall, no Pro gate, and no ads anywhere in the builder.
+
+**Binding constraints, on top of the global ones above:**
+- No paywall, no Pro feature, no trial, no price anywhere in the product.
+- No ads inside the builder. Ad slots exist only in the content page template, and only when a flag turns them on.
+- Never invent URLs. Every affiliate field ships empty; the renderer is proved with a test fixture, not with a made-up link.
+- Analytics carry no personal data, set no cookies, and reach no third party in v1.
+- No medical, injury, or rehab claims.
+
+**Hook 6 is already satisfied.** `AppState` from task 5 is one serializable object holding settings and program, read and written through `sanitizeState`, so adding accounts and sync later is a storage change. Task 16 pins it with a test rather than rebuilding it.
+
+**Mapping from MONETIZATION.md to tasks:** hook 2 and the cookie half of hook 7 in task 10; hook 3 in tasks 11 and 12; hook 5 in task 13; hook 4 in task 14; hook 1 and the pages half of hook 7 in task 15; hook 6 and the CLAUDE.md change in task 16.
+
+---
+
+### Task 10: Feature flags and the consent gate
+
+**Files:**
+- Create: `src/config/flags.ts`, `src/config/consent.ts`
+- Test: `tests/flags.test.ts`
+
+**Interfaces:**
+- Consumes: nothing.
+- Produces:
+
+```ts
+// src/config/flags.ts
+export type FlagName = "ads" | "pro" | "analytics" | "emailCapture" | "affiliate";
+export const DEFAULT_FLAGS: Record<FlagName, boolean>;   // ads false, pro false, analytics true, emailCapture false, affiliate true
+export function isEnabled(flag: FlagName): boolean;
+export function setFlags(overrides: Partial<Record<FlagName, boolean>>): void;
+export function resetFlags(): void;
+export function currentFlags(): Record<FlagName, boolean>;
+
+// src/config/consent.ts
+export type Consent = "declined" | "granted";
+export const CONSENT_KEY = "pb-consent-v1";
+export function consentNeeded(): boolean;      // only when the ads flag is on
+export function readConsent(): Consent;        // "declined" unless storage says otherwise
+export function writeConsent(value: Consent): void;
+export function nonEssentialAllowed(): boolean;
+```
+
+- [ ] **Step 1: Write the failing tests**
+
+```ts
+// tests/flags.test.ts
+test("ads and pro are off by default, so v1 ships no paywall and no ads", () => {
+  expect(DEFAULT_FLAGS.ads).toBe(false);
+  expect(DEFAULT_FLAGS.pro).toBe(false);
+});
+test("setFlags overrides one flag and leaves the rest", () => { /* ... */ });
+test("resetFlags restores the defaults", () => { /* ... */ });
+test("consent is not needed while ads are off", () => {
+  expect(consentNeeded()).toBe(false);
+});
+test("consent is needed once ads are on", () => { /* setFlags({ads:true}) */ });
+test("consent defaults to declined, the privacy-preserving choice", () => {
+  expect(readConsent()).toBe("declined");
+  expect(nonEssentialAllowed()).toBe(false);
+});
+test("a granted choice round-trips through storage", () => { /* ... */ });
+test("storage that throws leaves consent declined", () => { /* ... */ });
+test("nonEssentialAllowed stays false while ads are off, whatever is stored", () => { /* ... */ });
+```
+
+- [ ] **Step 2: Run the tests to verify they fail**
+
+Run: `npx vitest run tests/flags.test.ts`
+Expected: FAIL, modules not found.
+
+- [ ] **Step 3: Implement both modules**
+
+Flags live in a module-level object seeded from `DEFAULT_FLAGS`. All storage access in `consent.ts` is wrapped in try/catch, as the global constraints require.
+
+- [ ] **Step 4: Run the tests to verify they pass**
+
+Run: `npx vitest run tests/flags.test.ts`
+Expected: PASS
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add -A && git commit -m "Add the feature flag layer and a declined-by-default consent gate"
+```
+
+---
+
+### Task 11: Privacy-friendly analytics events
+
+**Files:**
+- Create: `src/analytics/events.ts`
+- Test: `tests/analytics.test.ts`
+
+**Interfaces:**
+- Consumes: `isEnabled` from task 10.
+- Produces:
+
+```ts
+export type EventName =
+  | "program_created" | "template_loaded" | "exercise_swapped" | "gap_fixed"
+  | "program_copied" | "program_shared" | "email_captured" | "outbound_link_clicked";
+export const EVENT_NAMES: EventName[];
+export type EventProps = Record<string, string | number | boolean>;
+export interface AnalyticsEvent { name: EventName; props: EventProps }
+export function track(name: EventName, props?: EventProps): void;
+export function setSink(sink: ((event: AnalyticsEvent) => void) | null): void;
+export function recentEvents(): AnalyticsEvent[];
+export function clearEvents(): void;
+```
+
+All eight names from MONETIZATION.md are present. `track` drops any prop whose key looks like personal data (`email`, `name`, `address`, `phone`, `user`, `id` as a whole word) or whose value is not a primitive, so an event can never carry an address even by mistake. With the `analytics` flag off, `track` records nothing. There is no default sink and no network call in v1.
+
+- [ ] **Step 1: Write the failing tests**
+
+```ts
+// tests/analytics.test.ts
+test("every event name MONETIZATION.md lists exists", () => {
+  expect(EVENT_NAMES).toEqual([
+    "program_created", "template_loaded", "exercise_swapped", "gap_fixed",
+    "program_copied", "program_shared", "email_captured", "outbound_link_clicked",
+  ]);
+});
+test("a tracked event reaches the sink", () => { /* setSink(spy) */ });
+test("nothing is tracked while the analytics flag is off", () => { /* ... */ });
+test("personal-looking props are dropped, the event still goes", () => {
+  track("email_captured", { email: "a@b.com", source: "panel" });
+  expect(recentEvents()[0]?.props).toEqual({ source: "panel" });
+});
+test("non-primitive props are dropped", () => { /* object, array, null */ });
+test("there is no sink by default, so nothing leaves the page", () => {
+  expect(() => track("program_copied")).not.toThrow();
+});
+test("a throwing sink cannot break the caller", () => { /* ... */ });
+test("recentEvents is capped so it cannot grow without bound", () => { /* ... */ });
+```
+
+- [ ] **Step 2: Run the tests to verify they fail**
+
+Run: `npx vitest run tests/analytics.test.ts`
+Expected: FAIL, module not found.
+
+- [ ] **Step 3: Implement `src/analytics/events.ts`**
+
+Keep a ring buffer of at most 50 events for debugging. `track` wraps the sink call in try/catch.
+
+- [ ] **Step 4: Run the tests to verify they pass**
+
+Run: `npx vitest run tests/analytics.test.ts`
+Expected: PASS
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add -A && git commit -m "Add privacy-friendly analytics events with no sink and no personal data"
+```
+
+---
+
+### Task 12: Emit the builder's analytics events
+
+**Files:**
+- Modify: `src/main.ts`
+- Test: `tests/analytics-wiring.test.ts`
+
+**Interfaces:**
+- Consumes: `track` from task 11, the app from task 9.
+- Produces: no new exports. Five of the eight events fire from the builder: `program_created` once when a visit has no stored program, `template_loaded` on the template and day-count buttons, `exercise_swapped` on Easier and Harder, `gap_fixed` on a suggestion button, `program_copied` on copy. `program_shared` and `outbound_link_clicked` belong to the share link and the form explainer links, which are later prompts; `email_captured` fires in task 14.
+
+- [ ] **Step 1: Write the failing tests**
+
+```ts
+// tests/analytics-wiring.test.ts
+test("a first visit records program_created once", () => { /* mount, assert names */ });
+test("a returning visit does not record program_created", () => { /* save state, mount */ });
+test("the template button records template_loaded", () => { /* ... */ });
+test("changing the day count records template_loaded with the new count", () => {
+  expect(last().props).toMatchObject({ days: 2 });
+});
+test("Harder records exercise_swapped with the direction", () => {
+  expect(last()).toMatchObject({ name: "exercise_swapped", props: { direction: "harder" } });
+});
+test("a gap suggestion records gap_fixed with the group", () => { /* ... */ });
+test("copy records program_copied with the day count", () => { /* ... */ });
+test("no event carries an exercise name or anything free-text from the user", () => { /* ... */ });
+```
+
+- [ ] **Step 2: Run the tests to verify they fail**
+
+Run: `npx vitest run tests/analytics-wiring.test.ts`
+Expected: FAIL on the missing events.
+
+- [ ] **Step 3: Add the `track` calls to `src/main.ts`**
+
+Props stay to counts and ids from the data (`days`, `direction`, `group`, `equipment`), never a user-typed string.
+
+- [ ] **Step 4: Run the tests to verify they pass**
+
+Run: `npx vitest run tests/analytics-wiring.test.ts`
+Expected: PASS
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add -A && git commit -m "Record the builder's analytics events"
+```
+
+---
+
+### Task 13: Equipment data with an optional affiliate field
+
+**Files:**
+- Create: `data/equipment.json`, `src/ui/affiliate.ts`
+- Modify: `src/data/catalog.ts`
+- Test: `tests/affiliate.test.ts`
+
+**Interfaces:**
+- Consumes: `Catalog`, `isEnabled("affiliate")`.
+- Produces:
+
+```ts
+// src/types.ts additions
+export interface Affiliate { url: string; merchant: string }
+export interface Equipment { id: EquipmentCode; name: string; affiliate: Affiliate | null }
+
+// src/data/catalog.ts additions
+// Catalog gains: equipment: Equipment[]; equipmentById: Map<EquipmentCode, Equipment>
+// buildCatalog gains an optional `equipment` input, defaulting to an empty list.
+
+// src/ui/affiliate.ts
+export const DISCLOSURE = "Links marked with a star are affiliate links. We may earn a commission, at no cost to you.";
+export function affiliateMarkup(codes: EquipmentCode[], catalog: Catalog): string;
+```
+
+`data/equipment.json` lists all six codes with display names and `"affiliate": null` on every one. No URL is invented; the renderer is proved against a fixture.
+
+- [ ] **Step 1: Write the failing tests**
+
+```ts
+// tests/affiliate.test.ts
+test("the shipped data names every equipment code with no affiliate link", () => {
+  expect(catalog.equipment.map(e => e.id).sort()).toEqual(["band","bb","bw","cable","db","machine"]);
+  for (const e of catalog.equipment) expect(e.affiliate).toBeNull();
+});
+test("nothing renders when no equipment in the list has a link", () => {
+  expect(affiliateMarkup(["db","band"], catalog)).toBe("");
+});
+test("a populated link renders, with the disclosure line", () => { /* fixture catalog */ });
+test("only populated entries render", () => { /* one of two */ });
+test("nothing renders while the affiliate flag is off", () => { /* ... */ });
+test("the link opens safely and is marked as sponsored", () => {
+  expect(markup).toContain('rel="sponsored noopener noreferrer"');
+  expect(markup).toContain('target="_blank"');
+});
+test("clicking a rendered link is attributable to outbound_link_clicked", () => {
+  expect(markup).toContain('data-action="outbound"');
+});
+test("the merchant name is escaped", () => { /* ... */ });
+test("catalog still builds when the equipment file is absent", () => { /* buildCatalog without it */ });
+```
+
+- [ ] **Step 2: Run the tests to verify they fail**
+
+Run: `npx vitest run tests/affiliate.test.ts`
+Expected: FAIL, module and data not found.
+
+- [ ] **Step 3: Implement the data file, the catalog addition, and the renderer**
+
+- [ ] **Step 4: Run the tests to verify they pass**
+
+Run: `npx vitest run tests/affiliate.test.ts`
+Expected: PASS
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add -A && git commit -m "Add equipment data with an optional affiliate field and a disclosure line"
+```
+
+---
+
+### Task 14: Optional email capture
+
+**Files:**
+- Create: `src/ui/emailCapture.ts`
+- Modify: `src/main.ts`
+- Test: `tests/email-capture.test.ts`
+
+**Interfaces:**
+- Consumes: `isEnabled("emailCapture")`, `track`, `programText`.
+- Produces:
+
+```ts
+export const EMAIL_ENDPOINT: string | null;   // null in v1: nothing is collected
+export function emailCaptureMarkup(): string; // "" while the flag is off or no endpoint is set
+export function submitEmail(address: string, programAsText: string): Promise<"sent" | "invalid" | "unavailable">;
+```
+
+The flag ships **off** because v1 has no endpoint to receive an address, so the form does not render and nothing is collected. With an endpoint configured and the flag on, the form posts the address and the program text, stores nothing locally, and fires `email_captured` with no props carrying the address.
+
+- [ ] **Step 1: Write the failing tests**
+
+```ts
+// tests/email-capture.test.ts
+test("nothing renders in v1, because the flag is off and no endpoint is set", () => {
+  expect(emailCaptureMarkup()).toBe("");
+});
+test("the builder shows no email field by default", () => { /* mount, assert no input[type=email] */ });
+test("the form renders once the flag and an endpoint are set", () => { /* ... */ });
+test("the form is labelled and the field is a real email input", () => { /* ... */ });
+test("an address that is not an address is rejected without a request", () => {
+  await expect(submitEmail("nope", "x")).resolves.toBe("invalid");
+});
+test("with no endpoint configured, submitting reports unavailable and sends nothing", () => { /* fetch spy not called */ });
+test("a successful send fires email_captured carrying no address", () => { /* ... */ });
+test("nothing about the address is written to localStorage", () => { /* ... */ });
+test("a failed request reports unavailable rather than throwing", () => { /* ... */ });
+```
+
+- [ ] **Step 2: Run the tests to verify they fail**
+
+Run: `npx vitest run tests/email-capture.test.ts`
+Expected: FAIL, module not found.
+
+- [ ] **Step 3: Implement the module and render it in the panel behind the flag**
+
+- [ ] **Step 4: Run the tests to verify they pass**
+
+Run: `npx vitest run tests/email-capture.test.ts`
+Expected: PASS
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add -A && git commit -m "Add optional email capture, off in v1 with no endpoint"
+```
+
+---
+
+### Task 15: Content page template, ad slots, cookie banner, privacy and terms
+
+**Files:**
+- Create: `src/ui/contentPage.ts`, `src/ui/cookieBanner.ts`, `privacy.html`, `terms.html`, `src/legal.ts`
+- Modify: `vite.config.ts` (multi-page build)
+- Test: `tests/content-page.test.ts`
+
+**Interfaces:**
+- Consumes: `isEnabled("ads")`, consent from task 10.
+- Produces:
+
+```ts
+// src/ui/contentPage.ts
+export interface AdSlot { id: string; width: number; height: number; label: string }
+export const AD_SLOTS: AdSlot[];   // leaderboard 728x90, mrec 300x250, halfpage 300x600
+export interface ContentPageOptions { title: string; body: string; adSlots?: boolean }
+export function contentPageMarkup(options: ContentPageOptions): string;
+
+// src/ui/cookieBanner.ts
+export function cookieBannerMarkup(): string;        // "" unless consent is needed
+export function wireCookieBanner(root: HTMLElement): void;
+```
+
+Ad slot containers reserve their exact pixel height from the first render so enabling ads later shifts nothing, and carry `hidden` plus `aria-hidden="true"` while the `ads` flag is off. **No ad slot is ever rendered in the builder**: `contentPageMarkup` is a separate template, and the builder shell does not import it. Privacy and terms are content pages with `adSlots: false`, since MONETIZATION.md puts ads on exercise, muscle and progression pages only.
+
+- [ ] **Step 1: Write the failing tests**
+
+```ts
+// tests/content-page.test.ts
+test("a content page reserves each ad slot at its exact size", () => {
+  const doc = parse(contentPageMarkup({ title: "T", body: "<p>b</p>", adSlots: true }));
+  for (const slot of AD_SLOTS) {
+    const el = doc.querySelector(`#${slot.id}`);
+    expect(el?.getAttribute("style")).toContain(`min-height:${slot.height}px`);
+  }
+});
+test("slots are hidden from sight and from assistive tech while ads are off", () => { /* hidden, aria-hidden */ });
+test("slots become visible once the ads flag is on", () => { /* ... */ });
+test("a page can opt out of ad slots entirely", () => { /* adSlots: false -> none */ });
+test("the builder page contains no ad slot at all", () => {
+  mount(root);
+  for (const slot of AD_SLOTS) expect(root.querySelector(`#${slot.id}`)).toBeNull();
+  expect(root.innerHTML).not.toContain("ad-slot");
+});
+test("the cookie banner stays away while ads are off", () => {
+  expect(cookieBannerMarkup()).toBe("");
+});
+test("the banner appears once ads are on, and declining is the plain first option", () => { /* ... */ });
+test("declining records declined and leaves non-essential storage disallowed", () => { /* ... */ });
+test("the privacy and terms pages exist, and say what v1 actually does", () => {
+  expect(readFileSync("privacy.html", "utf8")).toContain("local");
+});
+test("both legal pages link back to the builder", () => { /* ... */ });
+test("neither legal page carries an ad slot", () => { /* ... */ });
+```
+
+- [ ] **Step 2: Run the tests to verify they fail**
+
+Run: `npx vitest run tests/content-page.test.ts`
+Expected: FAIL, modules not found.
+
+- [ ] **Step 3: Implement the template, the banner, the two pages, and the multi-page build**
+
+Privacy copy states the truth about v1: no accounts, no login, the program is kept in the browser's own storage, no cookies are set, analytics carry no personal data and go nowhere, and the only data that ever leaves the page is an email address the person types into the optional form. Terms state that the content is general education and not medical advice.
+
+- [ ] **Step 4: Run the tests and the build to verify they pass**
+
+Run: `npx vitest run tests/content-page.test.ts && npm run build`
+Expected: PASS, and `dist/privacy.html` and `dist/terms.html` are emitted.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add -A && git commit -m "Add the content page template with reserved ad slots, a cookie banner, and the legal pages"
+```
+
+---
+
+### Task 16: Pin hook 6, and reference MONETIZATION.md
+
+**Files:**
+- Create: `MONETIZATION.md` (copied into the repo from `MONETIZATION.md`)
+- Modify: `CLAUDE.md`
+- Test: `tests/serializable-state.test.ts`
+
+**Interfaces:**
+- Consumes: the store from task 5.
+- Produces: no new exports.
+
+- [ ] **Step 1: Write the failing tests**
+
+```ts
+// tests/serializable-state.test.ts
+test("the whole of a program and its settings round-trips through JSON", () => {
+  expect(sanitizeState(JSON.parse(JSON.stringify(state)), catalog)).toEqual(state);
+});
+test("state carries no function, no class instance, and no undefined", () => { /* deep walk */ });
+test("every field a future sync would need is on the one object", () => {
+  expect(Object.keys(state).sort()).toEqual(["days","equipment","level","max","min","program","version"]);
+});
+test("the repo carries MONETIZATION.md and CLAUDE.md points at it", () => {
+  expect(readFileSync("CLAUDE.md", "utf8")).toContain("MONETIZATION.md");
+});
+test("CLAUDE.md records that v1 ships no paywall and no ads in the builder", () => { /* ... */ });
+```
+
+- [ ] **Step 2: Run the tests to verify they fail**
+
+Run: `npx vitest run tests/serializable-state.test.ts`
+Expected: FAIL on the missing file and the missing CLAUDE.md line.
+
+- [ ] **Step 3: Copy the doc in and add the CLAUDE.md rule**
+
+Add `MONETIZATION.md` to the docs CLAUDE.md tells a reader to read, and add one standing rule: v1 ships no paywall, no Pro gate and no ads in the builder; monetization exists as hooks only.
+
+- [ ] **Step 4: Run everything**
+
+Run: `npm run verify && npm run build`
+Expected: PASS
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add -A && git commit -m "Pin the single serializable state and reference the monetization doc"
+```
