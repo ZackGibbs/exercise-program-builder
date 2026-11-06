@@ -1,7 +1,10 @@
+import equipmentJson from "../../data/equipment.json";
 import musclesJson from "../../data/muscles.json";
 import exercisesJson from "../../data/exercises.json";
 import templatesJson from "../../data/templates.json";
 import type {
+  Affiliate,
+  Equipment,
   EquipmentCode,
   Family,
   Group,
@@ -29,6 +32,8 @@ export interface Catalog {
   /** Distinct `Family.group` values, in the order they first appear in the data. */
   patternGroups: string[];
   templates: Record<string, Array<Array<[string, number]>>>;
+  equipment: Equipment[];
+  equipmentById: Map<string, Equipment>;
   groupOfRegion(regionId: string): Group;
   regionsOfGroup(groupId: string): Region[];
   variationById(familyId: string, variationId: string): Variation | undefined;
@@ -159,6 +164,29 @@ function parseTemplates(raw: unknown): Record<string, Array<Array<[string, numbe
   return out;
 }
 
+function parseAffiliate(raw: unknown, what: string): Affiliate | null {
+  if (raw === null || raw === undefined) return null;
+  const o = asRecord(raw, what);
+  const url = asString(o.url, `${what}.url`);
+  if (!url.startsWith("https://")) {
+    throw new CatalogError(`${what}.url must be an https url, got "${url}"`);
+  }
+  return { url, merchant: asString(o.merchant, `${what}.merchant`) };
+}
+
+function parseEquipment(raw: unknown, what: string): Equipment {
+  const o = asRecord(raw, what);
+  const id = asString(o.id, `${what}.id`);
+  if (!EQUIPMENT_CODES.includes(id)) {
+    throw new CatalogError(`${what}.id has unknown equipment code "${id}"`);
+  }
+  return {
+    id: id as EquipmentCode,
+    name: asString(o.name, `${what}.name`),
+    affiliate: parseAffiliate(o.affiliate, `${what}.affiliate`),
+  };
+}
+
 function requireUnique(ids: string[], what: string): void {
   const seen = new Set<string>();
   for (const id of ids) {
@@ -171,6 +199,7 @@ export function buildCatalog(raw: {
   muscles: unknown;
   exercises: unknown;
   templates: unknown;
+  equipment?: unknown;
 }): Catalog {
   const muscles = asRecord(raw.muscles, "muscles file");
   const groups = asArray(muscles.groups, "muscles.groups").map((g, i) =>
@@ -220,6 +249,15 @@ export function buildCatalog(raw: {
     }
   }
 
+  const equipment =
+    raw.equipment === undefined
+      ? []
+      : asArray(asRecord(raw.equipment, "equipment file").equipment, "equipment").map((e, i) =>
+          parseEquipment(e, `equipment[${i}]`),
+        );
+  requireUnique(equipment.map((e) => e.id), "equipment");
+  const equipmentById = new Map(equipment.map((e) => [e.id as string, e]));
+
   const patternGroups: string[] = [];
   for (const family of families) {
     if (!patternGroups.includes(family.group)) patternGroups.push(family.group);
@@ -241,6 +279,8 @@ export function buildCatalog(raw: {
     familyById,
     patternGroups,
     templates,
+    equipment,
+    equipmentById,
     groupOfRegion(regionId) {
       const region = regionById.get(regionId);
       if (!region) throw new CatalogError(`unknown region "${regionId}"`);
@@ -265,6 +305,7 @@ export function loadCatalog(): Catalog {
     muscles: musclesJson,
     exercises: exercisesJson,
     templates: templatesJson,
+    equipment: equipmentJson,
   });
   return cached;
 }

@@ -1,0 +1,11 @@
+{
+  "_note": "Equipment codes used by data/exercises.json. affiliate is optional and ships null everywhere; a link is only added once it has been fetched, confirmed live, and approved. url must be https. Rendered with a disclosure line, never inside the builder's own controls.",
+  "equipment": [
+    { "id": "bw", "name": "No equipment", "affiliate": null },
+    { "id": "band", "name": "Resistance bands", "affiliate": null },
+    { "id": "db", "name": "Dumbbells", "affiliate": null },
+    { "id": "bb", "name": "Barbell and plates", "affiliate": null },
+    { "id": "machine", "name": "Gym machines", "affiliate": null },
+    { "id": "cable", "name": "Cable machine", "affiliate": null }
+  ]
+}
