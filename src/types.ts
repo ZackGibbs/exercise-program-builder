@@ -65,3 +65,15 @@ export interface AppState extends Settings {
   version: number;
   program: Program;
 }
+
+/** Optional, from MONETIZATION.md hook 5. Ships null on every entry in v1. */
+export interface Affiliate {
+  url: string;
+  merchant: string;
+}
+
+export interface Equipment {
+  id: EquipmentCode;
+  name: string;
+  affiliate: Affiliate | null;
+}
