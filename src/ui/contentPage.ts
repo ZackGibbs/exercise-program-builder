@@ -24,7 +24,10 @@ export const AD_SLOTS: AdSlot[] = [
 
 function slotMarkup(slot: AdSlot): string {
   const shown = isEnabled("ads");
-  return `<div class="ad-slot" id="${slot.id}" data-ad-slot="${slot.label}" style="min-width:${slot.width}px;min-height:${slot.height}px"${shown ? "" : ' hidden aria-hidden="true"'}></div>`;
+  // The box is reserved whether or not an ad fills it: `visibility:hidden` keeps the
+  // space, where `hidden` would collapse it and shift the page when ads arrive.
+  const style = `min-width:${slot.width}px;min-height:${slot.height}px${shown ? "" : ";visibility:hidden"}`;
+  return `<div class="ad-slot" id="${slot.id}" data-ad-slot="${slot.label}" style="${style}"${shown ? "" : ' aria-hidden="true"'}></div>`;
 }
 
 export interface ContentPageOptions {

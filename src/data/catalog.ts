@@ -168,8 +168,14 @@ function parseAffiliate(raw: unknown, what: string): Affiliate | null {
   if (raw === null || raw === undefined) return null;
   const o = asRecord(raw, what);
   const url = asString(o.url, `${what}.url`);
-  if (!url.startsWith("https://")) {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
     throw new CatalogError(`${what}.url must be an https url, got "${url}"`);
+  }
+  if (parsed.protocol !== "https:" || parsed.host === "") {
+    throw new CatalogError(`${what}.url must be an https url with a host, got "${url}"`);
   }
   return { url, merchant: asString(o.merchant, `${what}.merchant`) };
 }

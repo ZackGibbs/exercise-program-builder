@@ -37,6 +37,7 @@ function shellMarkup(): string {
     </div>
   </header>
   <div id="controls"></div>
+  <p class="notice" id="equipNotice" role="status" aria-live="polite"></p>
   <div class="layout">
     <section class="days" id="days" aria-label="Workout days"></section>
     <aside class="panel" aria-label="Muscle map">
@@ -87,6 +88,33 @@ export function mount(root: HTMLElement): void {
   const figures = part("figures");
   const days = part("days");
 
+  /**
+   * A re-render replaces whole subtrees, which would drop the keyboard user's place.
+   * These two rebuild a selector for the focused control and put focus back on its
+   * replacement, so stepping a ladder twice does not cost two tab traversals.
+   */
+  const FOCUS_ATTRS = ["data-d", "data-i", "data-delta", "data-dir", "data-n", "data-f"];
+
+  function focusedSelector(): string | null {
+    const el = document.activeElement as HTMLElement | null;
+    if (!el || el === document.body || !root.contains(el)) return null;
+    if (el.id) return `#${el.id}`;
+    const action = el.getAttribute("data-action");
+    if (!action) return null;
+    const parts = [`[data-action="${action}"]`];
+    for (const attr of FOCUS_ATTRS) {
+      const value = el.getAttribute(attr);
+      if (value !== null) parts.push(`[${attr}="${value}"]`);
+    }
+    return parts.join("");
+  }
+
+  function restoreFocus(selector: string | null): void {
+    if (!selector) return;
+    const target = root.querySelector<HTMLElement>(selector);
+    if (target && !target.hasAttribute("disabled")) target.focus?.();
+  }
+
   function renderPanel(): void {
     const volumes = computeVolumes(state.program, catalog);
     renderFigures(figures, catalog, volumes, state, {
@@ -101,11 +129,13 @@ export function mount(root: HTMLElement): void {
   }
 
   function render(): void {
+    const focus = focusedSelector();
     part("controls").innerHTML = controlsMarkup(state);
     days.innerHTML = dayColumnsMarkup(state.program, catalog, state);
     part("emailCapture").innerHTML = emailCaptureMarkup();
     renderPanel();
     saveState(state);
+    restoreFocus(focus);
   }
 
   function toggleRegion(regionId: string | null): void {
@@ -258,8 +288,14 @@ export function mount(root: HTMLElement): void {
     const target = event.target as HTMLElement | null;
     if (!target) return;
     if (target.id === "equip") {
+      const before = state.program.flat().length;
       state.equipment = (target as HTMLSelectElement).value as EquipmentChoice;
       state.program = remapProgram(state.program, catalog, state.equipment);
+      const removed = before - state.program.flat().length;
+      part("equipNotice").textContent =
+        removed > 0
+          ? `${removed} ${removed === 1 ? "exercise was" : "exercises were"} removed because your equipment does not reach them.`
+          : "";
     } else if (target.id === "level") {
       state.level = Number((target as HTMLSelectElement).value) as Level;
     } else if (target.id === "min" || target.id === "max") {

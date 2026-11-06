@@ -68,7 +68,7 @@ describe("computeVolumes", () => {
     const program = [[], [item("squat", "goblet-squat", 3)]];
     const { contributions } = computeVolumes(program, catalog);
     expect(contributions.quads).toEqual([
-      { familyId: "squat", variationName: "Goblet squat", sets: 3, direct: true, day: 1 },
+      { familyId: "squat", variationName: "Goblet squat", sets: 3, counted: 3, direct: true, day: 1 },
     ]);
     expect(contributions.adductors?.[0]?.direct).toBe(false);
   });
