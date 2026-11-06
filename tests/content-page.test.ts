@@ -33,12 +33,14 @@ describe("ad slots", () => {
     }
   });
 
-  test("are hidden from sight and from assistive tech while ads are off", () => {
+  test("are hidden from sight and from assistive tech, but keep their box", () => {
     const doc = page(true);
     for (const slot of AD_SLOTS) {
-      const el = doc.querySelector(`#${slot.id}`);
-      expect(el?.hasAttribute("hidden")).toBe(true);
+      const el = doc.querySelector<HTMLElement>(`#${slot.id}`);
+      expect(el?.style.visibility).toBe("hidden");
       expect(el?.getAttribute("aria-hidden")).toBe("true");
+      // `hidden` would collapse the box and shift the page when ads arrive.
+      expect(el?.hasAttribute("hidden")).toBe(false);
     }
   });
 
@@ -46,8 +48,8 @@ describe("ad slots", () => {
     setFlags({ ads: true });
     const doc = page(true);
     for (const slot of AD_SLOTS) {
-      const el = doc.querySelector(`#${slot.id}`);
-      expect(el?.hasAttribute("hidden")).toBe(false);
+      const el = doc.querySelector<HTMLElement>(`#${slot.id}`);
+      expect(el?.style.visibility).toBe("");
       expect(el?.getAttribute("style")).toContain(`min-height:${slot.height}px`);
     }
   });

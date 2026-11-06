@@ -11,7 +11,10 @@ export const STATUS_TEXT: Record<Status, string> = {
 export interface Contribution {
   familyId: string;
   variationName: string;
+  /** The exercise's own set count, as programmed. */
   sets: number;
+  /** What this entry actually adds to the group: `sets` when direct, half when not. */
+  counted: number;
   /** True when the family trains this group through a primary region. */
   direct: boolean;
   /** Zero-based day index. */
@@ -71,6 +74,7 @@ export function computeVolumes(program: Program, catalog: Catalog): VolumeResult
           familyId: family.id,
           variationName,
           sets: entry.sets,
+          counted: sets,
           direct,
           day: dayIndex,
         });

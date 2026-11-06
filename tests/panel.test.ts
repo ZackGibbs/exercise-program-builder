@@ -59,7 +59,7 @@ describe("muscle detail", () => {
     expect(quads.textContent).toContain("Goblet squat (day 2)");
     expect(quads.textContent).toContain("3 direct sets");
     const adductors = parse(detailMarkup("adductors", volumes, catalog, settings, program));
-    expect(adductors.textContent).toContain("3 indirect sets");
+    expect(adductors.textContent).toContain("3 sets, counted as 1.5");
   });
 
   test("says when nothing trains it, and still offers a way to fix that", () => {

@@ -2,7 +2,7 @@
   --bg:#F5F6F7; --surface:#FFFFFF; --ink:#18202B; --muted:#5B6573; --line:#DCE0E5;
   --accent:#2D4FD6; --accent-ink:#FFFFFF;
   --body:#E3E6EA; --none:#C7CDD4; --low:#F2C14E; --good:#2A9D74; --high:#D94F3D;
-  --focus:#18202B;
+  --focus:#18202B; --texture:rgba(24,32,43,.55);
   color-scheme: light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -13,14 +13,14 @@
     --bg:#12161B; --surface:#1B2129; --ink:#E7EAEE; --muted:#9AA4B1; --line:#2C343F;
     --accent:#7C95FF; --accent-ink:#0E1220;
     --body:#262D36; --none:#3B4450; --low:#C99A2E; --good:#34B386; --high:#E0614F;
-    --focus:#E7EAEE; color-scheme: dark;
+    --focus:#E7EAEE; --texture:rgba(231,234,238,.55); color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#12161B; --surface:#1B2129; --ink:#E7EAEE; --muted:#9AA4B1; --line:#2C343F;
   --accent:#7C95FF; --accent-ink:#0E1220;
   --body:#262D36; --none:#3B4450; --low:#C99A2E; --good:#34B386; --high:#E0614F;
-  --focus:#E7EAEE; color-scheme: dark;
+  --focus:#E7EAEE; --texture:rgba(231,234,238,.55); color-scheme: dark;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -79,19 +79,22 @@ button,select,input,textarea{font:inherit;color:inherit}
 
 /* Region groups come from data/body-*.svg; src/ui/map.ts puts these classes on them. */
 .sil{fill:var(--body)}
-.m{cursor:pointer;transition:fill .2s ease;fill:var(--none)}
-.m.st-none{fill:var(--none)}
-.m.st-low{fill:var(--low)}
-.m.st-good{fill:var(--good)}
-.m.st-high{fill:var(--high)}
-.m:hover,.m.sel{stroke:var(--focus);stroke-width:1.6}
+.m{cursor:pointer}
+/* Fill is a per-status pattern set by src/ui/map.ts, so status is never colour alone. */
+.m:hover{stroke:var(--focus);stroke-width:1.6}
+.m.sel{stroke:var(--focus);stroke-width:3;stroke-dasharray:none}
 .m.hl-p{stroke:var(--accent);stroke-width:2.4}
 .m.hl-s{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 2}
 .m:focus{outline:none}
 .m:focus-visible{stroke:var(--focus);stroke-width:2.4}
 
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted);margin:10px 0 4px}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid var(--line)}
+/* Legend swatches repeat the map's textures, so the pairing is learnable. */
+.sw-none{background:var(--none)}
+.sw-low{background:var(--low);background-image:repeating-linear-gradient(45deg,var(--texture) 0 1.5px,transparent 1.5px 5px)}
+.sw-good{background:var(--good);background-image:radial-gradient(var(--texture) 1.2px,transparent 1.3px);background-size:6px 6px}
+.sw-high{background:var(--high);background-image:repeating-linear-gradient(45deg,var(--texture) 0 1.2px,transparent 1.2px 5px),repeating-linear-gradient(-45deg,var(--texture) 0 1.2px,transparent 1.2px 5px)}
 .summary{font-size:.95rem;margin:8px 0 0}
 .block{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .block h3{font-size:1.25rem;margin-bottom:6px}

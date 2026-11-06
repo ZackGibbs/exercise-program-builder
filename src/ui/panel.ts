@@ -1,15 +1,30 @@
 import type { Catalog } from "../data/catalog.ts";
 import { pickVariation } from "../model/ladder.ts";
 import { fewestDay, gapsFor, suggestFor } from "../model/program.ts";
-import { formatSets, statusFor, STATUS_TEXT, type VolumeResult } from "../model/volume.ts";
+import {
+  formatSets,
+  statusFor,
+  STATUS_TEXT,
+  type Contribution,
+  type VolumeResult,
+} from "../model/volume.ts";
 import type { Family, Program, Settings, Status } from "../types.ts";
 import { escapeHtml } from "./html.ts";
 
 const STATUSES: Status[] = ["none", "low", "good", "high"];
 
+/**
+ * A direct row adds its full set count, so it reads plainly. An indirect row adds
+ * half, so it says both numbers: the list has to add up to the headline above it.
+ */
+function contributionText(c: Contribution): string {
+  const sets = `${c.sets} ${c.sets === 1 ? "set" : "sets"}`;
+  return c.direct ? `${c.sets} direct ${c.sets === 1 ? "set" : "sets"}` : `${sets}, counted as ${formatSets(c.counted)}`;
+}
+
 export function legendMarkup(): string {
   return STATUSES.map(
-    (status) => `<span><i style="background:var(--${status})"></i>${STATUS_TEXT[status]}</span>`,
+    (status) => `<span><i class="sw sw-${status}"></i>${STATUS_TEXT[status]}</span>`,
   ).join("");
 }
 
@@ -64,7 +79,7 @@ export function detailMarkup(
   const rows = (volumes.contributions[group.id] ?? [])
     .map(
       (c) =>
-        `<li>${escapeHtml(c.variationName)} (day ${c.day + 1})<span>${c.sets} ${c.direct ? "direct" : "indirect"} ${c.sets === 1 ? "set" : "sets"}</span></li>`,
+        `<li>${escapeHtml(c.variationName)} (day ${c.day + 1})<span>${contributionText(c)}</span></li>`,
     )
     .join("");
   const suggestions = suggestFor(group.id, program, catalog, settings)

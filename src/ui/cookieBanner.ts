@@ -3,8 +3,8 @@ import { consentNeeded, writeConsent, type Consent } from "../config/consent.ts"
 /**
  * The cookie approach, MONETIZATION.md hook 7.
  *
- * v1 sets no cookies and loads no third party, so this renders nothing. Once the
- * ads flag is on it asks once. Declining and accepting are the same kind of
+ * v1 sets no cookies and loads no advertising script, so this renders nothing.
+ * Once the ads flag is on it asks once. Declining and accepting are the same kind of
  * button, in that order: MONETIZATION.md rules out dark patterns.
  */
 export function cookieBannerMarkup(): string {

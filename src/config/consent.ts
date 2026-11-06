@@ -3,8 +3,9 @@ import { isEnabled } from "./flags.ts";
 /**
  * The cookie approach from MONETIZATION.md hook 7.
  *
- * v1 sets no cookies and loads no third party, so there is nothing to consent to
- * and no banner appears. Once the `ads` flag is on, a choice is asked for once and
+ * v1 sets no cookies and loads no advertising or tracking script, so there is
+ * nothing to consent to and no banner appears. The pages do fetch two typefaces
+ * from Google Fonts, which privacy.html states plainly. Once the `ads` flag is on, a choice is asked for once and
  * kept in the browser's own storage. The default is always to decline.
  */
 export type Consent = "declined" | "granted";
