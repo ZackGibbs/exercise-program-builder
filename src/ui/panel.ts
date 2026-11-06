@@ -26,11 +26,16 @@ export function summaryMarkup(
   return `${inRange} of ${majors.length} major muscle groups are in your ${settings.min} to ${settings.max} weekly set range.`;
 }
 
-function suggestButton(family: Family, program: Program, settings: Settings): string {
+function suggestButton(
+  family: Family,
+  program: Program,
+  settings: Settings,
+  groupId: string,
+): string {
   const variation = pickVariation(family, settings.equipment, settings.level);
   if (!variation) return "";
   const day = fewestDay(program) + 1;
-  return `<button class="mini suggest" data-action="suggest" data-f="${escapeHtml(family.id)}">Add ${escapeHtml(variation.name.toLowerCase())} to day ${day}</button>`;
+  return `<button class="mini suggest" data-action="suggest" data-f="${escapeHtml(family.id)}" data-group="${escapeHtml(groupId)}">Add ${escapeHtml(variation.name.toLowerCase())} to day ${day}</button>`;
 }
 
 /**
@@ -63,7 +68,7 @@ export function detailMarkup(
     )
     .join("");
   const suggestions = suggestFor(group.id, program, catalog, settings)
-    .map((family) => suggestButton(family, program, settings))
+    .map((family) => suggestButton(family, program, settings, group.id))
     .filter(Boolean)
     .join(" ");
 
@@ -93,7 +98,7 @@ export function gapsMarkup(
       const group = catalog.groupById.get(groupId);
       if (!group) return "";
       const [first] = suggestFor(groupId, program, catalog, settings);
-      const button = first ? suggestButton(first, program, settings) : "";
+      const button = first ? suggestButton(first, program, settings, groupId) : "";
       const sets = formatSets(volumes.byGroup[groupId] ?? 0);
       return `<div class="gap"><span><strong>${escapeHtml(group.name)}</strong>: ${sets} of ${settings.min} sets</span>${button}</div>`;
     })

@@ -11,6 +11,7 @@ import {
   removeExercise,
 } from "./model/program.ts";
 import { computeVolumes } from "./model/volume.ts";
+import { track } from "./analytics/events.ts";
 import {
   clampTarget,
   DEFAULT_SETTINGS,
@@ -63,11 +64,13 @@ function shellMarkup(): string {
 
 export function mount(root: HTMLElement): void {
   const catalog = loadCatalog();
-  const state: AppState = loadState(catalog) ?? {
+  const stored = loadState(catalog);
+  const state: AppState = stored ?? {
     version: STATE_VERSION,
     ...DEFAULT_SETTINGS,
     program: buildFromTemplate(catalog, DEFAULT_SETTINGS),
   };
+  if (!stored) track("program_created", { days: state.days, equipment: state.equipment });
 
   let selectedRegion: string | null = null;
   let hoveredFamily: string | null = null;
@@ -109,6 +112,7 @@ export function mount(root: HTMLElement): void {
 
   function copyProgram(): void {
     const text = programText(state.program, catalog, state);
+    track("program_copied", { days: state.days, equipment: state.equipment });
     const area = root.querySelector<HTMLTextAreaElement>("#copyText");
     const button = root.querySelector<HTMLButtonElement>("#copyBtn");
     const fallback = (): void => {
@@ -151,9 +155,11 @@ export function mount(root: HTMLElement): void {
       case "days":
         state.days = Number(button.getAttribute("data-n")) as DayCount;
         state.program = buildFromTemplate(catalog, state);
+        track("template_loaded", { days: state.days, equipment: state.equipment });
         break;
       case "template":
         state.program = buildFromTemplate(catalog, state);
+        track("template_loaded", { days: state.days, equipment: state.equipment });
         break;
       case "clear":
         state.program = emptyProgram(state.days);
@@ -176,6 +182,9 @@ export function mount(root: HTMLElement): void {
         if (!entry || !family) return;
         const dir = Number(button.getAttribute("data-dir")) as -1 | 1;
         const variation = stepVariation(family, state.equipment, entry.variation, dir);
+        if (variation !== entry.variation) {
+          track("exercise_swapped", { direction: dir === 1 ? "harder" : "easier" });
+        }
         state.program = state.program.map((entries, d) =>
           d === day
             ? entries.map((e, i) => (i === index ? { ...e, variation } : e))
@@ -199,6 +208,7 @@ export function mount(root: HTMLElement): void {
           catalog,
           state,
         );
+        track("gap_fixed", { group: button.getAttribute("data-group") ?? "" });
         break;
       }
       case "copy":
