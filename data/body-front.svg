@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PLACEHOLDER. Temporary blocky stand-in for the front view, kept only so the app
+  has something to shade while the original anatomy illustration is drawn.
+  Contract for the real artwork: exactly one element whose id is a region id from
+  data/muscles.json, for every region listing "front" in its views, and no other
+  ids. Fill, stroke and class are supplied by src/ui/map.ts, never set here.
+  Original work. Nothing here is traced from or modelled on any existing app.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 384" aria-label="Front view of the body">
+  <g class="sil"><ellipse cx="100" cy="30" rx="16" ry="19"/><rect x="92" y="44" width="16" height="16"/><path d="M70,56 L130,56 Q144,60 144,78 L134,168 Q132,190 130,204 L70,204 Q68,190 66,168 L56,78 Q56,60 70,56 Z"/><ellipse cx="58" cy="74" rx="14" ry="15"/><rect x="41" y="82" width="18" height="60" rx="9"/><rect x="36" y="138" width="18" height="62" rx="9"/><ellipse cx="45" cy="208" rx="8" ry="10"/><rect x="72" y="192" width="28" height="98" rx="13"/><rect x="76" y="286" width="20" height="82" rx="10"/><ellipse cx="86" cy="372" rx="11" ry="6"/><g transform="translate(200,0) scale(-1,1)"><ellipse cx="58" cy="74" rx="14" ry="15"/><rect x="41" y="82" width="18" height="60" rx="9"/><rect x="36" y="138" width="18" height="62" rx="9"/><ellipse cx="45" cy="208" rx="8" ry="10"/><rect x="72" y="192" width="28" height="98" rx="13"/><rect x="76" y="286" width="20" height="82" rx="10"/><ellipse cx="86" cy="372" rx="11" ry="6"/></g></g>
+  <g id="upper_traps"><path d="M78,58 L99,60 L99,70 L74,68 Z"/><g transform="translate(200,0) scale(-1,1)"><path d="M78,58 L99,60 L99,70 L74,68 Z"/></g></g>
+  <g id="front_delts"><ellipse cx="62" cy="76" rx="10" ry="12"/><g transform="translate(200,0) scale(-1,1)"><ellipse cx="62" cy="76" rx="10" ry="12"/></g></g>
+  <g id="side_delts"><ellipse cx="50" cy="80" rx="5" ry="11"/><g transform="translate(200,0) scale(-1,1)"><ellipse cx="50" cy="80" rx="5" ry="11"/></g></g>
+  <g id="chest_upper"><path d="M72,68 L98,70 L98,82 L70,80 Z"/><g transform="translate(200,0) scale(-1,1)"><path d="M72,68 L98,70 L98,82 L70,80 Z"/></g></g>
+  <g id="chest_mid"><path d="M70,82 L98,84 L98,102 Q82,106 72,98 Z"/><g transform="translate(200,0) scale(-1,1)"><path d="M70,82 L98,84 L98,102 Q82,106 72,98 Z"/></g></g>
+  <g id="serratus"><path d="M65,98 L72,100 L72,122 L66,117 Z"/><g transform="translate(200,0) scale(-1,1)"><path d="M65,98 L72,100 L72,122 L66,117 Z"/></g></g>
+  <g id="biceps"><rect x="44" y="88" width="14" height="32" rx="7"/><g transform="translate(200,0) scale(-1,1)"><rect x="44" y="88" width="14" height="32" rx="7"/></g></g>
+  <g id="brachialis"><rect x="43" y="119" width="13" height="19" rx="6"/><g transform="translate(200,0) scale(-1,1)"><rect x="43" y="119" width="13" height="19" rx="6"/></g></g>
+  <g id="forearm_flexors"><rect x="37" y="142" width="15" height="52" rx="7"/><g transform="translate(200,0) scale(-1,1)"><rect x="37" y="142" width="15" height="52" rx="7"/></g></g>
+  <g id="rectus_abdominis"><rect x="89" y="104" width="22" height="74" rx="5"/></g>
+  <g id="obliques"><path d="M75,104 L87,106 L87,170 Q79,166 76,154 Z"/><g transform="translate(200,0) scale(-1,1)"><path d="M75,104 L87,106 L87,170 Q79,166 76,154 Z"/></g></g>
+  <g id="vastus_lateralis"><path d="M73,200 L83,200 L83,282 Q76,274 73,250 Z"/><g transform="translate(200,0) scale(-1,1)"><path d="M73,200 L83,200 L83,282 Q76,274 73,250 Z"/></g></g>
+  <g id="rectus_femoris"><rect x="84" y="200" width="10" height="84" rx="5"/><g transform="translate(200,0) scale(-1,1)"><rect x="84" y="200" width="10" height="84" rx="5"/></g></g>
+  <g id="adductors"><path d="M90,196 L99,196 L99,242 Q93,236 90,222 Z"/><g transform="translate(200,0) scale(-1,1)"><path d="M90,196 L99,196 L99,242 Q93,236 90,222 Z"/></g></g>
+  <g id="vastus_medialis"><ellipse cx="94" cy="266" rx="6" ry="17"/><g transform="translate(200,0) scale(-1,1)"><ellipse cx="94" cy="266" rx="6" ry="17"/></g></g>
+  <g id="gastrocnemius"><ellipse cx="79" cy="310" rx="4" ry="20"/><g transform="translate(200,0) scale(-1,1)"><ellipse cx="79" cy="310" rx="4" ry="20"/></g></g>
+  <g id="tibialis"><rect x="85" y="296" width="8" height="54" rx="4"/><g transform="translate(200,0) scale(-1,1)"><rect x="85" y="296" width="8" height="54" rx="4"/></g></g>
+</svg>
