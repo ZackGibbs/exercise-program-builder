@@ -1,8 +1,10 @@
-import backSvg from "../../data/body-back.svg?raw";
-import frontSvg from "../../data/body-front.svg?raw";
+import femaleBackSvg from "../../data/body-female-back.svg?raw";
+import femaleFrontSvg from "../../data/body-female-front.svg?raw";
+import maleBackSvg from "../../data/body-male-back.svg?raw";
+import maleFrontSvg from "../../data/body-male-front.svg?raw";
 import type { Catalog } from "../data/catalog.ts";
 import { formatSets, statusOfRegion, STATUS_TEXT, type VolumeResult } from "../model/volume.ts";
-import type { Settings, Status, View } from "../types.ts";
+import type { Figure, Settings, Status, View } from "../types.ts";
 
 export interface MapView {
   view: View;
@@ -45,16 +47,20 @@ function defsMarkup(view: View): string {
 
 const VIEWS: View[] = ["front", "back"];
 const CAPTIONS: Record<View, string> = { front: "Front", back: "Back" };
-const SOURCE: Record<View, string> = { front: frontSvg, back: backSvg };
+const SOURCE: Record<Figure, Record<View, string>> = {
+  male: { front: maleFrontSvg, back: maleBackSvg },
+  female: { front: femaleFrontSvg, back: femaleBackSvg },
+};
 
-const templates: Partial<Record<View, Element>> = {};
+const templates = new Map<string, Element>();
 
-/** The parsed figure for a view, parsed once and never mutated. */
-function template(view: View): Element {
-  let parsed = templates[view];
+/** The artwork for one figure and view, parsed once and never mutated. */
+function template(figure: Figure, view: View): Element {
+  const key = `${figure}-${view}`;
+  let parsed = templates.get(key);
   if (!parsed) {
-    parsed = new DOMParser().parseFromString(SOURCE[view], "image/svg+xml").documentElement;
-    templates[view] = parsed;
+    parsed = new DOMParser().parseFromString(SOURCE[figure][view], "image/svg+xml").documentElement;
+    templates.set(key, parsed);
   }
   return parsed;
 }
@@ -74,7 +80,7 @@ export function figureMarkup(
   settings: Settings,
   viewState: MapView,
 ): string {
-  const svg = template(view).cloneNode(true) as Element;
+  const svg = template(settings.figure, view).cloneNode(true) as Element;
   svg.insertAdjacentHTML("afterbegin", defsMarkup(view));
   const hovered = viewState.hoveredFamily
     ? catalog.familyById.get(viewState.hoveredFamily)

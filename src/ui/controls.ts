@@ -4,6 +4,11 @@ import { MAX_TARGET, MIN_TARGET } from "../state/store.ts";
 
 const DAY_COUNTS = [1, 2, 3, 4] as const;
 
+const FIGURE_OPTIONS: Array<[Settings["figure"], string]> = [
+  ["male", "Male"],
+  ["female", "Female"],
+];
+
 const EQUIPMENT_OPTIONS: Array<[Settings["equipment"], string]> = [
   ["full", "Full gym"],
   ["db", "Dumbbells and bands"],
@@ -34,6 +39,11 @@ export function controlsMarkup(settings: Settings): string {
     option(String(value), label, settings.level === value),
   ).join("");
 
+  const figure = FIGURE_OPTIONS.map(
+    ([value, label]) =>
+      `<button data-action="figure" data-figure="${value}" aria-pressed="${settings.figure === value}">${label}</button>`,
+  ).join("");
+
   return `<section class="controls" aria-label="Program settings">
   <div class="field">Days per week
     <div class="seg" role="group" aria-label="Days per week">${days}</div>
@@ -44,6 +54,9 @@ export function controlsMarkup(settings: Settings): string {
   <label class="field">Starting level
     <select id="level">${level}</select>
   </label>
+  <div class="field">Figure
+    <div class="seg" role="group" aria-label="Figure">${figure}</div>
+  </div>
   <div class="field">Weekly target per muscle
     <div class="range"><input id="min" type="number" min="${MIN_TARGET}" max="${MAX_TARGET}" value="${settings.min}" aria-label="Minimum weekly sets"> to <input id="max" type="number" min="${MIN_TARGET}" max="${MAX_TARGET}" value="${settings.max}" aria-label="Maximum weekly sets"> sets</div>
   </div>

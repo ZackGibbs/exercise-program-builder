@@ -3,6 +3,8 @@ export type EquipmentChoice = "full" | "db" | "bw";
 export type Level = 1 | 2 | 3;
 export type DayCount = 1 | 2 | 3 | 4;
 export type View = "front" | "back";
+/** Which body the map draws. Both figures carry exactly the same regions. */
+export type Figure = "male" | "female";
 export type Status = "none" | "low" | "good" | "high";
 
 export interface Group {
@@ -59,6 +61,7 @@ export interface Settings {
   level: Level;
   min: number;
   max: number;
+  figure: Figure;
 }
 
 export interface AppState extends Settings {
