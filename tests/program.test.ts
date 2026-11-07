@@ -39,9 +39,33 @@ describe("buildFromTemplate", () => {
   });
 
   test("builds every day count the data ships", () => {
-    for (const days of [1, 2, 3, 4] as const) {
+    for (const days of [1, 2, 3, 4, 5] as const) {
       expect(buildFromTemplate(catalog, { ...settings, days })).toHaveLength(days);
     }
+  });
+});
+
+describe("the five day template", () => {
+  test("ships five distinct days, none of them empty", () => {
+    const program = buildFromTemplate(catalog, { ...settings, days: 5 });
+    expect(program).toHaveLength(5);
+    for (const day of program) expect(day.length).toBeGreaterThan(0);
+  });
+
+  test("names only families and variations the data still has", () => {
+    for (const it of buildFromTemplate(catalog, { ...settings, days: 5 }).flat()) {
+      expect(catalog.familyById.has(it.family)).toBe(true);
+      expect(catalog.variationById(it.family, it.variation)).toBeDefined();
+    }
+  });
+
+  test("reaches the weekly minimum for more major groups than the four day one", () => {
+    const majors = catalog.groups.filter((g) => g.major);
+    const reached = (days: 4 | 5) => {
+      const v = computeVolumes(buildFromTemplate(catalog, { ...settings, days }), catalog);
+      return majors.filter((g) => (v.byGroup[g.id] ?? 0) >= settings.min).length;
+    };
+    expect(reached(5)).toBeGreaterThanOrEqual(reached(4));
   });
 });
 

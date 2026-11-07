@@ -2,7 +2,7 @@ import type { Settings } from "../types.ts";
 import { escapeHtml } from "./html.ts";
 import { MAX_TARGET, MIN_TARGET } from "../state/store.ts";
 
-const DAY_COUNTS = [1, 2, 3, 4] as const;
+const DAY_COUNTS = [1, 2, 3, 4, 5] as const;
 
 const FIGURE_OPTIONS: Array<[Settings["figure"], string]> = [
   ["male", "Male"],

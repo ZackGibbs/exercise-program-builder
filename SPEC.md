@@ -39,7 +39,7 @@ Minor groups shade on the map but never trigger gap warnings.
 A "How this works" page explaining fractional set counting, the default weekly target range and its sources (Schoenfeld, Ogborn and Krieger 2017 on weekly volume; Schoenfeld, Ogborn and Krieger 2016 on frequency; newer fractional-counting work), how mappings were curated, and their limits. Each family's citations render in its detail drawer.
 
 ## Out of scope for v1
-Logins and accounts, workout logging, more than 4 days per week, cardio, mobility, injury or rehab guidance, embedded video, monetization.
+Logins and accounts, workout logging, more than 5 days per week, cardio, mobility, injury or rehab guidance, embedded video, monetization.
 
 ## Tech
 Static site. Vite with TypeScript and vanilla components (or Preact if state gets unwieldy). Unit tests for the volume math, ladder stepping, and equipment remapping. Deploy to Cloudflare Pages.
