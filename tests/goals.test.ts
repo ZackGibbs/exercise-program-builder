@@ -125,6 +125,22 @@ describe("what each goal emphasises", () => {
     }
   });
 
+  test("the supported goal leaves out the lifts that demand the most balance", () => {
+    const freeStanding = ["lunge", "dip", "carry", "hinge"];
+    for (const days of DAY_COUNTS) {
+      const used = new Set(at("supported", days).flat().map((entry) => entry.family));
+      for (const familyId of freeStanding) expect(used.has(familyId)).toBe(false);
+    }
+  });
+
+  test("the supported goal still reaches every major group it replaces them with", () => {
+    for (const days of [2, 3, 4, 5] as DayCount[]) {
+      expect(sets("supported", days, "hamstrings")).toBeGreaterThan(0);
+      expect(sets("supported", days, "glutes")).toBeGreaterThan(0);
+      expect(sets("supported", days, "quads")).toBeGreaterThan(0);
+    }
+  });
+
   test("the short session goal uses fewer exercises per day than the balanced one", () => {
     for (const days of [3, 4, 5] as DayCount[]) {
       const longest = Math.max(...at("compound", days).map((day) => day.length));
