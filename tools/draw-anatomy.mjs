@@ -1,150 +1,180 @@
 // Generator for the original anatomy illustration.
 // Emits data/body-front.svg and data/body-back.svg.
 //
-// Original work. Every curve here was authored from anatomical landmarks on a
-// 200x384 canvas. Nothing is traced from or modelled on any existing app.
+// Original work. Every curve here was authored by hand against anatomical
+// landmarks on this 200x384 canvas. Nothing is traced, copied or pulled from
+// any other project's artwork; open source muscle maps were looked at only to
+// learn what a readable chart does, which is a matter of composition and of
+// anatomy, not of anyone's drawing.
 //
-// The figure is bilaterally symmetric about x = 100, so paired shapes are drawn
-// on the LEFT half only and mirrored. Centred shapes are drawn once and mirrored
-// too, which leaves the midline seam (the linea alba, the spine) visible.
+// What that study changed, in round 3:
+//   - the arms are abducted about 25 degrees, which opens the armpit and lets
+//     the taper from shoulder to waist read as a V
+//   - the muscles tile the body instead of floating on it. Each shape is drawn
+//     to within about a unit of its neighbours and of the body outline, so the
+//     silhouette shows through only as the thin dark seams between them
+//   - hands, feet and head are deliberate shapes rather than blobs
 //
-// Frame, in canvas units:
-//   crown 12 | chin 54 | neck base 70 | shoulders widest x=46 at y=96
-//   armpit y=114 x=63 | waist y=162 x=72 | hip widest y=197 x=63 | crotch y=208
-//   thigh y=240 spans 60..97 | knee y=284 spans 70..94 | ankle y=352 spans 79..91
-//   arm leaves the shoulder at y=106 | elbow y=166 | wrist y=220 | hand ends 246
+// The figure is bilaterally symmetric about x = 100, so every shape is drawn on
+// the LEFT half and mirrored. The midline seam that leaves is wanted: it is the
+// linea alba in front and the spine behind.
+//
+// Frame:
+//   crown 13 | chin 52 | neck base 66 | deltoid widest x=53 at y=97
+//   armpit y=122 x=64 | waist y=161 x=70 | hip widest y=191 x=65 | crotch 196
+//   elbow y=156 | wrist y=212 | knee y=274 | ankle y=346 | sole 372
 import { writeFileSync } from "node:fs";
 
 const MIRROR = 'transform="translate(200,0) scale(-1,1)"';
 
 // ---------------------------------------------------------------- silhouette
 
-// Cranium and jaw: wide at the temples, tapering to the chin.
 const SIL_HEAD =
-  '<path d="M100,12 C89,12 81,19 79,30 C78,38 80,46 85,51 C89,56 94,58 100,58 C106,58 111,56 115,51 C120,46 122,38 121,30 C119,19 111,12 100,12 Z"/>';
+  '<path d="M100,13 C90,13 83,20 82,30 C81,38 84,46 89,50 C92,52 96,53 100,53 C104,53 108,52 111,50 C116,46 119,38 118,30 C117,20 110,13 100,13 Z"/>';
 
-// Neck: narrow under the jaw, flaring into the shoulders. Overlaps the skull so
-// the head reads as joined to the body rather than floating above it.
-const SIL_NECK =
-  '<path d="M92,50 C91,59 89,65 85,71 L115,71 C111,65 109,59 108,50 Z"/>';
+const SIL_NECK = '<path d="M93,47 C92,55 90,61 86,66 L114,66 C110,61 108,55 107,47 Z"/>';
 
-// Torso, left half: centre of the clavicle line, out over the shoulder cap, into
-// the armpit, down the ribs, in at the waist, out at the hip, to the crotch.
+// Torso: clavicle, over the deltoid cap, into the armpit, down the ribs, in at
+// the waist, out over the hip, to the crotch.
 const SIL_TORSO =
-  '<path d="M100,64 L84,66 C72,69 60,76 53,86 C47,95 45,105 47,115 C50,123 56,126 63,123 C65,133 67,144 69,155 C71,166 70,175 67,184 C64,193 62,201 66,208 C72,214 86,217 100,217 Z"/>';
+  '<path d="M100,58 L84,61 C71,64 58,70 51,80 C45,89 43,100 44,111 C46,122 51,129 59,131 C62,142 66,152 67,163 C68,174 67,182 64,190 C61,197 61,203 66,207 C74,211 87,213 100,213 Z"/>';
 
-// Arm, left: leaves the shoulder below the deltoid cap and ends in a closed fist
-// level with the upper thigh.
+// Arm: leaves the shoulder below the deltoid and swings out to a closed fist.
 const SIL_ARM =
-  '<path d="M66,106 C56,108 49,117 47,130 C45,145 42,162 39,178 C36,194 33,206 32,216 C31,226 33,236 38,243 C42,248 47,248 50,243 C52,239 53,231 51,221 C49,211 50,201 53,189 C57,171 61,149 64,131 C66,118 67,113 66,106 Z"/>';
+  '<path d="M62,118 C52,121 45,130 41,143 C37,157 32,171 27,185 C22,199 17,211 14,221 C11,230 12,239 17,245 C21,250 28,251 32,247 C36,243 36,236 35,228 C34,220 36,212 39,202 C45,185 50,167 54,151 C58,137 61,127 62,118 Z"/>';
 
-// Leg, left: hip, thigh, knee, calf, ankle and foot in one outline.
+// Leg: hip, thigh, knee, calf, ankle, and a foot that splays outward.
 const SIL_LEG =
-  '<path d="M69,200 C62,212 59,230 59,248 C59,264 63,276 68,286 C71,295 72,305 72,317 C72,330 74,342 78,352 C80,360 80,367 84,371 C89,375 95,373 96,367 C97,360 96,352 95,343 C94,331 93,320 94,308 C95,294 97,280 98,266 C99,246 100,226 100,206 L100,200 Z"/>';
+  '<path d="M68,194 C60,206 56,224 56,243 C56,259 60,271 65,281 C69,291 71,301 71,313 C71,326 73,337 76,347 C77,354 74,361 69,366 C64,371 65,375 72,375 C82,375 91,373 94,367 C96,362 95,350 94,338 C93,324 92,312 93,300 C94,286 96,272 97,257 C98,239 100,219 100,201 L100,194 Z"/>';
 
 // ---------------------------------------------------------------- front view
 
-// Each entry: [regionId, [shapes drawn on the left half...]].
 const FRONT = [
   [
     "upper_traps",
-    // A sloping wedge from the base of the skull out to the point of the shoulder.
-    ['<path d="M97,57 C91,60 85,65 79,71 C72,77 66,82 62,89 C70,88 78,85 85,80 C92,75 96,67 97,60 Z"/>'],
+    // The slope from the base of the skull out to the point of the shoulder.
+    [
+      '<path d="M98,55 C91,58 84,62 77,68 C69,75 61,81 55,89 C64,88 74,85 82,79 C90,74 96,64 98,58 Z"/>',
+    ],
   ],
   [
     "side_delts",
-    // The lateral cap: outer border follows the shoulder, inner meets the front delt.
-    ['<path d="M62,78 C54,81 48,90 46,102 C44,114 46,125 51,131 C54,127 55,117 56,105 C57,92 59,83 62,78 Z"/>'],
+    // The lateral third of the cap: outer edge runs with the body outline.
+    [
+      '<path d="M56,81 C49,87 45,97 45,108 C45,118 48,126 53,130 C56,125 56,115 57,104 C58,93 58,85 58,80 Z"/>',
+    ],
   ],
   [
     "front_delts",
-    // The anterior cap, fuller than the lateral one, flat along its clavicular origin.
-    ['<path d="M62,78 C58,85 56,95 56,107 C56,118 58,126 61,131 C67,129 71,119 72,106 C73,93 72,82 71,75 C68,74 65,75 62,78 Z"/>'],
+    // The anterior cap, fuller and sitting medial to the lateral one.
+    [
+      '<path d="M60,78 C57,86 57,97 58,108 C59,119 62,127 66,130 C70,125 72,114 72,102 C72,90 70,81 67,74 C64,74 62,75 60,78 Z"/>',
+    ],
   ],
   [
     "chest_upper",
-    // Clavicular head: a band running up and out from the sternum.
-    ['<path d="M97,72 C88,73 79,76 72,81 C68,84 66,88 67,92 C75,95 86,97 95,97 C96,97 97,96 97,94 Z"/>'],
+    // Clavicular head: the band under the collarbone.
+    [
+      '<path d="M98,69 C89,70 79,73 72,78 C69,81 68,86 69,90 C77,93 88,95 98,95 Z"/>',
+    ],
   ],
   [
     "chest_mid",
-    // Sternocostal head: the larger mass, lower border sweeping up into the armpit.
-    ['<path d="M97,100 C87,100 76,98 68,94 C66,103 66,116 69,126 C73,135 81,140 91,140 C95,140 97,138 97,134 Z"/>'],
+    // Sternocostal head: the larger mass, lower border lifting to the armpit.
+    [
+      '<path d="M98,97 C88,97 78,95 69,92 C65,101 64,114 67,125 C71,137 81,144 93,144 C96,144 98,142 98,139 Z"/>',
+    ],
   ],
   [
     "serratus",
-    // Three slips interdigitating under the pec, stepping down the rib cage.
+    // Slips interdigitating under the pec, stepping down the rib cage.
     [
-      '<path d="M70,124 L83,129 L82,134 L70,130 Z"/>',
-      '<path d="M70,133 L84,138 L83,143 L70,139 Z"/>',
-      '<path d="M71,142 L84,147 L83,152 L71,148 Z"/>',
+      '<path d="M64,128 L77,134 L76,140 L64,135 Z"/>',
+      '<path d="M64,138 L78,144 L77,150 L64,145 Z"/>',
+      '<path d="M65,148 L79,154 L78,160 L65,155 Z"/>',
     ],
   ],
   [
     "biceps",
-    // Two heads: the long head lateral and slightly lower than the short head.
+    // Two heads filling the upper arm: short head medial, long head lateral.
     [
-      '<path d="M65,118 C60,124 56,135 54,148 C53,157 53,164 55,169 C58,168 60,161 61,152 C63,139 64,127 65,118 Z"/>',
-      '<path d="M58,121 C53,128 49,139 48,151 C47,159 48,165 50,169 C52,165 53,157 54,147 C56,134 57,126 58,121 Z"/>',
+      '<path d="M62,122 C58,129 54,141 52,154 C51,163 51,170 52,174 C55,173 58,165 60,155 C62,142 62,131 62,122 Z"/>',
+      '<path d="M53,127 C48,135 44,147 43,159 C42,167 42,174 44,177 C46,172 48,164 50,154 C52,141 53,132 53,127 Z"/>',
     ],
   ],
   [
     "brachialis",
     // The sliver that shows lateral to the biceps as the arm nears the elbow.
-    ['<path d="M49,145 C46,151 44,159 44,167 C44,172 45,175 47,176 C48,171 49,163 50,155 Z"/>'],
+    [
+      '<path d="M44,152 C40,159 38,167 38,175 C38,180 39,184 41,185 C42,179 43,171 45,163 Z"/>',
+    ],
   ],
   [
     "forearm_flexors",
-    // Thickest just below the elbow, tapering to the wrist. Two bellies.
+    // Thickest below the elbow, tapering to the wrist. Two bellies.
     [
-      '<path d="M57,170 C51,177 46,189 42,203 C38,215 35,224 33,232 C36,233 40,228 44,218 C49,205 54,186 57,174 Z"/>',
-      '<path d="M48,180 C43,190 39,202 36,214 C34,222 33,228 33,231 C36,225 40,215 44,203 C47,192 48,185 48,180 Z"/>',
+      '<path d="M51,174 C45,182 39,194 34,208 C29,221 24,232 21,241 C24,243 29,237 34,226 C40,212 47,192 51,179 Z"/>',
+      '<path d="M41,187 C35,198 30,211 26,223 C23,232 21,238 21,241 C25,235 29,224 34,211 C38,199 41,192 41,187 Z"/>',
     ],
   ],
   [
     "rectus_abdominis",
     // Three paired segments and the lower belly, split by the linea alba.
     [
-      '<path d="M88,137 C86,142 86,147 88,152 C92,153 95,153 97,152 L97,137 C94,136 91,136 88,137 Z"/>',
-      '<path d="M88,155 C86,160 86,165 88,170 C92,171 95,171 97,170 L97,155 C94,154 91,154 88,155 Z"/>',
-      '<path d="M89,173 C87,178 87,183 89,188 C92,189 95,189 97,188 L97,173 C94,172 92,172 89,173 Z"/>',
-      '<path d="M90,191 C88,198 89,205 92,210 C94,211 96,211 97,210 L97,191 C95,190 92,190 90,191 Z"/>',
+      '<path d="M88,132 C86,137 86,142 88,147 C92,148 95,148 98,147 L98,132 C94,131 91,131 88,132 Z"/>',
+      '<path d="M88,150 C86,155 86,160 88,165 C92,166 95,166 98,165 L98,150 C94,149 91,149 88,150 Z"/>',
+      '<path d="M89,168 C87,173 87,178 89,183 C92,184 95,184 98,183 L98,168 C94,167 92,167 89,168 Z"/>',
+      '<path d="M90,186 C88,192 89,199 92,204 C94,205 96,205 98,204 L98,186 C95,185 92,185 90,186 Z"/>',
     ],
   ],
   [
     "obliques",
-    // A long slab from the lower ribs to the crest of the hip, thicker low.
-    ['<path d="M71,138 C69,150 69,164 72,177 C75,188 80,195 86,199 C88,192 87,181 85,170 C82,156 77,145 73,138 Z"/>'],
+    // A long slab from the lower ribs to the crest of the hip.
+    [
+      '<path d="M67,139 C64,152 64,167 67,181 C70,192 76,200 83,204 C85,196 84,184 82,172 C79,157 73,147 69,139 Z"/>',
+    ],
   ],
   [
     "adductors",
-    // Inner thigh: a long wedge, widest where it leaves the pelvis.
-    ['<path d="M98,212 C93,218 89,229 87,243 C85,256 86,268 90,276 C94,269 97,256 98,241 Z"/>'],
+    // Inner thigh, widest where it leaves the pelvis.
+    [
+      '<path d="M98,202 C92,210 87,222 85,237 C83,251 84,263 88,271 C93,263 97,249 98,233 Z"/>',
+    ],
   ],
   [
     "rectus_femoris",
-    // The central head: a spindle down the front of the thigh.
-    ['<path d="M82,212 C77,220 74,234 74,250 C74,264 77,277 82,285 C87,277 89,262 89,246 C89,230 87,219 82,212 Z"/>'],
+    // The central head, a long spindle down the front of the thigh.
+    [
+      '<path d="M80,201 C74,211 71,226 71,243 C71,259 75,272 80,281 C86,272 89,256 89,239 C89,221 86,209 80,201 Z"/>',
+    ],
   ],
   [
     "vastus_lateralis",
-    // The outer head: bulging high and wide, tapering into the knee.
-    ['<path d="M74,210 C67,217 63,231 62,248 C61,262 64,274 69,281 C72,272 73,257 74,242 C75,227 75,216 74,210 Z"/>'],
+    // The outer head, bulging high and wide, tapering into the knee.
+    [
+      '<path d="M70,200 C62,209 57,224 57,243 C57,258 61,271 67,278 C70,268 71,251 71,235 C72,219 71,206 70,200 Z"/>',
+    ],
   ],
   [
     "vastus_medialis",
-    // The teardrop above the inside of the knee: short, low and round.
-    ['<path d="M93,254 C88,259 84,267 83,277 C82,286 84,292 88,293 C92,291 94,283 94,273 C94,264 94,258 93,254 Z"/>'],
+    // The teardrop above the inside of the knee.
+    [
+      '<path d="M94,248 C88,254 83,263 82,274 C81,284 84,291 88,292 C93,290 95,281 95,270 C95,260 95,253 94,248 Z"/>',
+    ],
   ],
   [
     "gastrocnemius",
     // From the front only the lateral head shows, along the outer calf.
-    ['<path d="M76,296 C72,303 70,315 70,327 C70,336 71,342 74,344 C76,337 77,325 78,313 C78,303 77,298 76,296 Z"/>'],
+    [
+      '<path d="M73,290 C68,298 66,311 66,324 C66,333 68,340 71,342 C74,334 75,321 76,308 C76,297 75,292 73,290 Z"/>',
+    ],
   ],
   [
     "tibialis",
-    // The shin strap, angling slightly inward as it descends.
-    ['<path d="M87,295 C83,302 81,314 80,326 C80,337 81,345 83,348 C86,343 88,331 89,317 C89,305 88,298 87,295 Z"/>'],
+    // The shin strap, angling inward as it descends.
+    [
+      '<path d="M87,289 C82,297 80,310 79,323 C79,334 80,343 83,346 C86,340 88,327 89,312 C89,299 88,292 87,289 Z"/>',
+    ],
   ],
 ];
 
@@ -153,96 +183,122 @@ const FRONT = [
 const BACK = [
   [
     "upper_traps",
-    // The upper half of the trapezius diamond: skull base, shoulder, spine.
-    ['<path d="M98,55 C90,58 82,64 75,71 C69,77 64,83 62,90 C71,90 81,95 89,102 C94,106 97,105 98,100 Z"/>'],
+    // The upper half of the trapezius diamond: skull, shoulder, spine.
+    [
+      '<path d="M98,54 C90,57 82,62 74,69 C66,76 59,83 55,90 C65,90 76,95 85,103 C92,108 98,107 98,101 Z"/>',
+    ],
   ],
   [
     "side_delts",
-    ['<path d="M62,78 C54,81 48,90 46,102 C44,114 46,125 51,131 C54,127 55,117 56,105 C57,92 59,83 62,78 Z"/>'],
+    [
+      '<path d="M56,81 C49,87 45,97 45,108 C45,118 48,126 53,130 C56,125 56,115 57,104 C58,93 58,85 58,80 Z"/>',
+    ],
   ],
   [
     "rear_delts",
     // Flatter and set a little lower than the anterior cap.
-    ['<path d="M70,76 C64,82 60,92 59,104 C58,115 59,124 62,129 C67,126 70,116 71,104 C72,91 71,81 70,76 Z"/>'],
+    [
+      '<path d="M60,78 C57,87 57,98 58,109 C59,119 62,127 66,130 C70,125 72,114 72,102 C72,90 70,81 67,74 C64,74 62,75 60,78 Z"/>',
+    ],
   ],
   [
     "teres_infraspinatus",
-    // The rounded mass over the shoulder blade, flat along its medial border.
-    ['<path d="M74,100 C69,106 67,116 68,127 C69,136 72,141 77,142 C81,136 83,125 83,114 C83,105 79,100 74,100 Z"/>'],
+    // The rounded mass over the shoulder blade.
+    [
+      '<path d="M70,104 C64,111 62,122 63,133 C64,142 68,148 73,149 C78,142 80,130 80,118 C80,109 76,104 70,104 Z"/>',
+    ],
   ],
   [
     "mid_traps_rhomboids",
     // The angled band between the shoulder blades.
-    ['<path d="M98,105 C90,106 84,111 81,118 C79,125 80,134 83,141 C89,139 94,139 98,140 Z"/>'],
+    [
+      '<path d="M98,106 C90,107 83,113 80,121 C78,129 79,139 82,146 C88,144 93,144 98,145 Z"/>',
+    ],
   ],
   [
     "lower_traps",
-    // The long lower point of the diamond, running down to the mid back.
-    ['<path d="M98,143 C93,143 89,144 86,146 C87,157 90,167 95,176 C97,178 98,177 98,174 Z"/>'],
+    // The long lower point of the diamond.
+    [
+      '<path d="M98,148 C93,148 88,149 85,152 C86,163 90,174 95,183 C97,185 98,184 98,181 Z"/>',
+    ],
   ],
   [
     "lats",
-    // The sweep that makes the V: wide at the armpit, narrowing to the waist.
-    ['<path d="M68,114 C64,128 64,145 67,160 C70,175 76,185 84,190 C90,193 95,191 98,186 C96,174 91,160 85,147 C79,133 73,122 68,114 Z"/>'],
+    // The sweep that makes the V: wide at the armpit, narrow at the waist.
+    [
+      '<path d="M64,116 C59,131 59,149 62,165 C66,181 73,192 82,197 C89,201 95,198 98,193 C96,180 90,165 83,151 C76,136 70,124 64,116 Z"/>',
+    ],
   ],
   [
     "triceps",
     // Long head medial, lateral head outside it, the tendon showing as the gap.
     [
-      '<path d="M66,112 C60,119 55,131 53,145 C51,156 50,165 51,172 C54,172 57,166 59,156 C62,142 64,124 66,112 Z"/>',
-      '<path d="M54,126 C49,134 46,146 45,158 C44,167 45,173 47,175 C49,168 50,156 51,144 C52,133 53,129 54,126 Z"/>',
+      '<path d="M63,120 C59,128 55,140 53,153 C52,162 52,169 53,174 C56,173 59,165 61,155 C63,141 63,129 63,120 Z"/>',
+      '<path d="M53,131 C49,139 45,151 44,163 C43,171 43,177 45,180 C47,175 49,166 51,156 C53,143 53,136 53,131 Z"/>',
     ],
   ],
   [
     "forearm_extensors",
     [
-      '<path d="M57,170 C51,177 46,189 42,203 C38,215 35,224 33,232 C36,233 40,228 44,218 C49,205 54,186 57,174 Z"/>',
-      '<path d="M48,180 C43,190 39,202 36,214 C34,222 33,228 33,231 C36,225 40,215 44,203 C47,192 48,185 48,180 Z"/>',
+      '<path d="M51,174 C45,182 39,194 34,208 C29,221 24,232 21,241 C24,243 29,237 34,226 C40,212 47,192 51,179 Z"/>',
+      '<path d="M41,187 C35,198 30,211 26,223 C23,232 21,238 21,241 C25,235 29,224 34,211 C38,199 41,192 41,187 Z"/>',
     ],
   ],
   [
     "erectors",
     // The column beside the spine, widening onto the sacrum.
-    ['<path d="M98,148 C94,151 92,159 91,169 C90,180 92,190 95,197 C97,198 98,197 98,194 Z"/>'],
+    [
+      '<path d="M98,152 C93,155 91,164 90,175 C89,187 91,197 94,204 C97,205 98,204 98,201 Z"/>',
+    ],
   ],
   [
     "obliques",
-    ['<path d="M72,158 C70,168 70,180 73,190 C76,198 80,202 85,203 C86,194 84,184 81,174 C78,165 75,160 72,158 Z"/>'],
+    [
+      '<path d="M68,162 C66,173 66,185 69,195 C72,203 77,208 83,209 C84,199 82,188 79,177 C76,168 72,164 68,162 Z"/>',
+    ],
   ],
   [
     "glute_med",
     // The fan on the upper outer hip, above and lateral to the buttock.
-    ['<path d="M72,176 C68,180 66,188 66,196 C66,202 68,206 71,207 C76,204 79,198 80,190 C80,182 77,176 72,176 Z"/>'],
+    [
+      '<path d="M69,178 C64,183 62,191 62,200 C62,206 65,211 68,212 C73,209 77,202 78,193 C78,185 75,178 69,178 Z"/>',
+    ],
   ],
   [
     "glute_max",
     // The buttock, its lower border cut square by the gluteal fold.
-    ['<path d="M98,190 C89,190 80,193 74,199 C69,205 68,215 71,223 C75,230 83,234 91,233 C96,232 98,229 98,223 Z"/>'],
+    [
+      '<path d="M98,189 C88,189 78,193 71,200 C66,207 65,217 68,226 C73,233 82,238 91,237 C96,236 98,232 98,226 Z"/>',
+    ],
   ],
   [
     "hams_lateral",
     // Biceps femoris: convex high on the outside, tapering behind the knee.
-    ['<path d="M76,230 C70,238 66,251 65,265 C64,276 67,286 71,292 C75,285 77,271 78,257 C79,243 78,234 76,230 Z"/>'],
+    [
+      '<path d="M73,230 C66,239 62,253 61,268 C60,280 64,290 68,296 C73,288 75,273 76,258 C77,243 76,234 73,230 Z"/>',
+    ],
   ],
   [
     "hams_medial",
-    // Semitendinosus and semimembranosus: straighter, running to the inner knee.
-    ['<path d="M96,228 C90,235 85,248 84,262 C83,274 86,284 90,290 C94,283 96,270 97,256 C98,242 98,233 96,228 Z"/>'],
+    // Semitendinosus and semimembranosus, running to the inner knee.
+    [
+      '<path d="M96,228 C89,236 84,250 83,264 C82,277 85,287 90,293 C94,286 96,272 97,257 C98,242 98,233 96,228 Z"/>',
+    ],
   ],
   [
     "gastrocnemius",
-    // Two heads, the medial one fuller and reaching lower than the lateral.
+    // Two heads, the medial fuller and reaching lower than the lateral.
     [
-      '<path d="M93,292 C89,299 86,311 86,323 C86,333 88,341 91,343 C94,338 95,325 95,311 C95,300 94,294 93,292 Z"/>',
-      '<path d="M78,293 C75,300 73,311 73,322 C73,331 75,338 78,340 C80,334 81,322 81,310 C81,300 79,295 78,293 Z"/>',
+      '<path d="M93,290 C88,298 85,311 85,324 C85,334 87,342 91,344 C94,338 96,324 96,310 C96,298 95,292 93,290 Z"/>',
+      '<path d="M76,291 C72,299 70,311 70,323 C70,332 72,340 76,342 C78,335 79,322 79,309 C79,298 78,293 76,291 Z"/>',
     ],
   ],
   [
     "soleus",
-    // The strips that show either side of the gastrocnemius, down to the Achilles.
+    // The strips showing either side of the gastrocnemius, down to the Achilles.
     [
-      '<path d="M74,330 C73,340 74,350 76,358 C79,356 80,346 80,336 Z"/>',
-      '<path d="M94,330 C95,340 94,350 92,358 C89,356 88,346 88,336 Z"/>',
+      '<path d="M71,330 C70,341 71,352 73,360 C77,358 78,347 78,336 Z"/>',
+      '<path d="M97,330 C98,341 97,352 95,360 C91,358 90,347 90,336 Z"/>',
     ],
   ],
 ];
@@ -271,8 +327,9 @@ function render(view, regions) {
 <!--
   ${title} view of the anatomy map.
 
-  Original work. Every curve was authored from anatomical landmarks on this
-  200x384 canvas. Nothing here is traced from or modelled on any existing app.
+  Original work. Every curve was authored by hand against anatomical landmarks
+  on this 200x384 canvas. Nothing here is traced, copied or derived from any
+  other project's artwork.
 
   Contract: exactly one element whose id is a region id from data/muscles.json,
   for every region listing "${view}" in its views, and no other ids. Fill, stroke
