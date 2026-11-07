@@ -4,14 +4,15 @@ import type {
   AppState,
   DayCount,
   EquipmentChoice,
+  Figure,
   Level,
   Program,
   ProgramItem,
   Settings,
 } from "../types.ts";
 
-export const STORAGE_KEY = "pb-state-v2";
-export const STATE_VERSION = 2;
+export const STORAGE_KEY = "pb-state-v3";
+export const STATE_VERSION = 3;
 
 /** The lowest and highest weekly target the controls accept. */
 export const MIN_TARGET = 1;
@@ -23,6 +24,7 @@ export const DEFAULT_SETTINGS: Settings = {
   level: 2,
   min: 10,
   max: 20,
+  figure: "male",
 };
 
 function isDayCount(value: unknown): value is DayCount {
@@ -35,6 +37,10 @@ function isLevel(value: unknown): value is Level {
 
 function isEquipment(value: unknown): value is EquipmentChoice {
   return value === "full" || value === "db" || value === "bw";
+}
+
+function isFigure(value: unknown): value is Figure {
+  return value === "male" || value === "female";
 }
 
 function isTarget(value: unknown): value is number {
@@ -52,8 +58,9 @@ export function sanitizeState(raw: unknown, catalog: Catalog): AppState | null {
   const stored = raw as Record<string, unknown>;
 
   if (stored.version !== STATE_VERSION) return null;
-  const { days, equipment, level, min, max } = stored;
+  const { days, equipment, level, min, max, figure } = stored;
   if (!isDayCount(days) || !isEquipment(equipment) || !isLevel(level)) return null;
+  if (!isFigure(figure)) return null;
   if (!isTarget(min) || !isTarget(max) || min > max) return null;
   if (!Array.isArray(stored.program) || stored.program.length !== days) return null;
 
@@ -74,7 +81,7 @@ export function sanitizeState(raw: unknown, catalog: Catalog): AppState | null {
     program.push(day);
   }
 
-  return { version: STATE_VERSION, days, equipment, level, min, max, program };
+  return { version: STATE_VERSION, days, equipment, level, min, max, figure, program };
 }
 
 /** Stored state, or null when there is none, it is unreadable, or it is invalid. */

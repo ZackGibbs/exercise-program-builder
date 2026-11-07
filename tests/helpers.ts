@@ -9,6 +9,7 @@ export const settings: Settings = {
   level: 2,
   min: 10,
   max: 20,
+  figure: "male",
 };
 
 export function family(id: string) {

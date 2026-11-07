@@ -190,6 +190,11 @@ export function mount(root: HTMLElement): void {
         state.program = buildFromTemplate(catalog, state);
         track("template_loaded", { days: state.days, equipment: state.equipment });
         break;
+      case "figure": {
+        const next = button.getAttribute("data-figure");
+        if (next === "male" || next === "female") state.figure = next;
+        break;
+      }
       case "template":
         state.program = buildFromTemplate(catalog, state);
         track("template_loaded", { days: state.days, equipment: state.equipment });
