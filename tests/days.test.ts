@@ -128,7 +128,7 @@ describe("the settings bar", () => {
   test("offers every day count the spec allows", () => {
     const doc = parse(controlsMarkup(settings));
     expect([...doc.querySelectorAll('[data-action="days"]')].map((b) => b.getAttribute("data-n")))
-      .toEqual(["1", "2", "3", "4"]);
+      .toEqual(["1", "2", "3", "4", "5"]);
   });
 
   test("reflects the stored equipment, level, and target range", () => {

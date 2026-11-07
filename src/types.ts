@@ -1,7 +1,7 @@
 export type EquipmentCode = "bw" | "band" | "db" | "bb" | "machine" | "cable";
 export type EquipmentChoice = "full" | "db" | "bw";
 export type Level = 1 | 2 | 3;
-export type DayCount = 1 | 2 | 3 | 4;
+export type DayCount = 1 | 2 | 3 | 4 | 5;
 export type View = "front" | "back";
 /** Which body the map draws. Both figures carry exactly the same regions. */
 export type Figure = "male" | "female";
