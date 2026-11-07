@@ -3,7 +3,7 @@ import { loadCatalog } from "./data/catalog.ts";
 import { remapProgram, stepVariation } from "./model/ladder.ts";
 import {
   addExercise,
-  buildFromTemplate,
+  buildFromGoal,
   changeSets,
   emptyProgram,
   fewestDay,
@@ -71,7 +71,7 @@ export function mount(root: HTMLElement): void {
   const state: AppState = stored ?? {
     version: STATE_VERSION,
     ...DEFAULT_SETTINGS,
-    program: buildFromTemplate(catalog, DEFAULT_SETTINGS),
+    program: buildFromGoal(catalog, DEFAULT_SETTINGS),
   };
   if (!stored) track("program_created", { days: state.days, equipment: state.equipment });
 
@@ -187,7 +187,7 @@ export function mount(root: HTMLElement): void {
     switch (button.getAttribute("data-action")) {
       case "days":
         state.days = Number(button.getAttribute("data-n")) as DayCount;
-        state.program = buildFromTemplate(catalog, state);
+        state.program = buildFromGoal(catalog, state);
         track("template_loaded", { days: state.days, equipment: state.equipment });
         break;
       case "figure": {
@@ -196,7 +196,7 @@ export function mount(root: HTMLElement): void {
         break;
       }
       case "template":
-        state.program = buildFromTemplate(catalog, state);
+        state.program = buildFromGoal(catalog, state);
         track("template_loaded", { days: state.days, equipment: state.equipment });
         break;
       case "clear":
@@ -301,6 +301,10 @@ export function mount(root: HTMLElement): void {
         removed > 0
           ? `${removed} ${removed === 1 ? "exercise was" : "exercises were"} removed because your equipment does not reach them.`
           : "";
+    } else if (target.id === "goal") {
+      state.goal = (target as HTMLSelectElement).value;
+      state.program = buildFromGoal(catalog, state);
+      track("template_loaded", { days: state.days, equipment: state.equipment });
     } else if (target.id === "level") {
       state.level = Number((target as HTMLSelectElement).value) as Level;
     } else if (target.id === "min" || target.id === "max") {

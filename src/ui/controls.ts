@@ -1,6 +1,7 @@
-import type { Settings } from "../types.ts";
+import type { Goal, Settings } from "../types.ts";
 import { escapeHtml } from "./html.ts";
 import { MAX_TARGET, MIN_TARGET } from "../state/store.ts";
+import { loadCatalog } from "../data/catalog.ts";
 
 const DAY_COUNTS = [1, 2, 3, 4, 5] as const;
 
@@ -25,7 +26,7 @@ function option(value: string, label: string, selected: boolean): string {
   return `<option value="${escapeHtml(value)}"${selected ? " selected" : ""}>${escapeHtml(label)}</option>`;
 }
 
-export function controlsMarkup(settings: Settings): string {
+export function controlsMarkup(settings: Settings, goals: Goal[] = loadCatalog().goals): string {
   const days = DAY_COUNTS.map(
     (n) =>
       `<button data-action="days" data-n="${n}" aria-pressed="${settings.days === n}">${n}</button>`,
@@ -39,6 +40,11 @@ export function controlsMarkup(settings: Settings): string {
     option(String(value), label, settings.level === value),
   ).join("");
 
+  const chosen = goals.find((goal) => goal.id === settings.goal) ?? goals[0];
+  const goalOptions = goals
+    .map((goal) => option(goal.id, goal.name, goal.id === chosen?.id))
+    .join("");
+
   const figure = FIGURE_OPTIONS.map(
     ([value, label]) =>
       `<button data-action="figure" data-figure="${value}" aria-pressed="${settings.figure === value}">${label}</button>`,
@@ -48,6 +54,10 @@ export function controlsMarkup(settings: Settings): string {
   <div class="field">Days per week
     <div class="seg" role="group" aria-label="Days per week">${days}</div>
   </div>
+  <label class="field">Goal
+    <select id="goal">${goalOptions}</select>
+    <span class="hint">${escapeHtml(chosen?.blurb ?? "")}</span>
+  </label>
   <label class="field">Equipment
     <select id="equip">${equipment}</select>
   </label>
@@ -61,7 +71,7 @@ export function controlsMarkup(settings: Settings): string {
     <div class="range"><input id="min" type="number" min="${MIN_TARGET}" max="${MAX_TARGET}" value="${settings.min}" aria-label="Minimum weekly sets"> to <input id="max" type="number" min="${MIN_TARGET}" max="${MAX_TARGET}" value="${settings.max}" aria-label="Maximum weekly sets"> sets</div>
   </div>
   <div class="actions">
-    <button class="btn" data-action="template">Load a starter template</button>
+    <button class="btn" data-action="template">Load starter program</button>
     <button class="btn" data-action="clear">Clear</button>
   </div>
 </section>`;

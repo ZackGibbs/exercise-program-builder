@@ -35,6 +35,7 @@ describe("defaults", () => {
       min: 10,
       max: 20,
       figure: "male",
+      goal: "general",
     });
   });
 });

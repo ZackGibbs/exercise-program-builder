@@ -11,8 +11,8 @@ import type {
   Settings,
 } from "../types.ts";
 
-export const STORAGE_KEY = "pb-state-v3";
-export const STATE_VERSION = 3;
+export const STORAGE_KEY = "pb-state-v4";
+export const STATE_VERSION = 4;
 
 /** The lowest and highest weekly target the controls accept. */
 export const MIN_TARGET = 1;
@@ -25,6 +25,7 @@ export const DEFAULT_SETTINGS: Settings = {
   min: 10,
   max: 20,
   figure: "male",
+  goal: "general",
 };
 
 function isDayCount(value: unknown): value is DayCount {
@@ -58,9 +59,10 @@ export function sanitizeState(raw: unknown, catalog: Catalog): AppState | null {
   const stored = raw as Record<string, unknown>;
 
   if (stored.version !== STATE_VERSION) return null;
-  const { days, equipment, level, min, max, figure } = stored;
+  const { days, equipment, level, min, max, figure, goal } = stored;
   if (!isDayCount(days) || !isEquipment(equipment) || !isLevel(level)) return null;
   if (!isFigure(figure)) return null;
+  if (typeof goal !== "string" || !catalog.goalById.has(goal)) return null;
   if (!isTarget(min) || !isTarget(max) || min > max) return null;
   if (!Array.isArray(stored.program) || stored.program.length !== days) return null;
 
@@ -81,7 +83,7 @@ export function sanitizeState(raw: unknown, catalog: Catalog): AppState | null {
     program.push(day);
   }
 
-  return { version: STATE_VERSION, days, equipment, level, min, max, figure, program };
+  return { version: STATE_VERSION, days, equipment, level, min, max, figure, goal, program };
 }
 
 /** Stored state, or null when there is none, it is unreadable, or it is invalid. */

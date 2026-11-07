@@ -35,6 +35,20 @@ export interface Variation {
   links: Link[];
 }
 
+/** A goal preset: a named week the builder can load in one click. */
+export interface Goal {
+  id: string;
+  name: string;
+  blurb: string;
+  citations: string[];
+  status: string;
+  /**
+   * `[family_id, sets]` per day, keyed by day count. Empty means this goal has no
+   * programs of its own and uses the starter templates.
+   */
+  programs: Record<string, Array<Array<[string, number]>>>;
+}
+
 export interface Family {
   id: string;
   group: string;
@@ -62,6 +76,8 @@ export interface Settings {
   min: number;
   max: number;
   figure: Figure;
+  /** A goal id from data/goals.json. */
+  goal: string;
 }
 
 export interface AppState extends Settings {

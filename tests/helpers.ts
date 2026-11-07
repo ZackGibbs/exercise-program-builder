@@ -10,6 +10,7 @@ export const settings: Settings = {
   min: 10,
   max: 20,
   figure: "male",
+  goal: "general",
 };
 
 export function family(id: string) {

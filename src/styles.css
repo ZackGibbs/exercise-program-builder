@@ -38,6 +38,7 @@ button,select,input,textarea{font:inherit;color:inherit}
   border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
 .field{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted)}
 .field select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:38px;color:var(--ink)}
+.field .hint{font-size:.78rem;line-height:1.35;color:var(--muted);max-width:34ch}
 .range{display:flex;align-items:center;gap:6px;color:var(--ink)}
 .range input{width:66px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:38px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
