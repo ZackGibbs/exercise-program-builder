@@ -19,7 +19,7 @@ describe("the program state is one serializable object", () => {
 
   test("carries every field a future account or sync would need, and nothing else", () => {
     expect(Object.keys(state).sort()).toEqual([
-      "days", "equipment", "figure", "level", "max", "min", "program", "version",
+      "days", "equipment", "figure", "goal", "level", "max", "min", "program", "version",
     ]);
   });
 

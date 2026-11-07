@@ -23,7 +23,27 @@ export function emptyProgram(days: DayCount): Program {
 export function buildFromTemplate(catalog: Catalog, settings: Settings): Program {
   const template = catalog.templates[String(settings.days)];
   if (!template) return emptyProgram(settings.days);
-  return template.map((day) =>
+  return materialise(template, catalog, settings);
+}
+
+/**
+ * The program for the chosen goal. A goal with no programs of its own, and a goal
+ * id we do not ship, both fall back to the balanced starter template, so the
+ * builder always has a week to show.
+ */
+export function buildFromGoal(catalog: Catalog, settings: Settings): Program {
+  const days = catalog.goalById.get(settings.goal)?.programs[String(settings.days)];
+  if (!days) return buildFromTemplate(catalog, settings);
+  return materialise(days, catalog, settings);
+}
+
+/** Turn `[family_id, sets]` days into real entries, dropping what the equipment misses. */
+function materialise(
+  days: Array<Array<[string, number]>>,
+  catalog: Catalog,
+  settings: Settings,
+): Program {
+  return days.map((day) =>
     day.flatMap(([familyId, sets]): ProgramItem[] => {
       const family = catalog.familyById.get(familyId);
       if (!family) return [];

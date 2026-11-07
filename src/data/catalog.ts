@@ -1,12 +1,14 @@
 import equipmentJson from "../../data/equipment.json";
 import musclesJson from "../../data/muscles.json";
 import exercisesJson from "../../data/exercises.json";
+import goalsJson from "../../data/goals.json";
 import templatesJson from "../../data/templates.json";
 import type {
   Affiliate,
   Equipment,
   EquipmentCode,
   Family,
+  Goal,
   Group,
   Link,
   Region,
@@ -32,6 +34,8 @@ export interface Catalog {
   /** Distinct `Family.group` values, in the order they first appear in the data. */
   patternGroups: string[];
   templates: Record<string, Array<Array<[string, number]>>>;
+  goals: Goal[];
+  goalById: Map<string, Goal>;
   equipment: Equipment[];
   equipmentById: Map<string, Equipment>;
   groupOfRegion(regionId: string): Group;
@@ -143,12 +147,16 @@ function parseFamily(raw: unknown, what: string): Family {
   };
 }
 
-function parseTemplates(raw: unknown): Record<string, Array<Array<[string, number]>>> {
-  const o = asRecord(asRecord(raw, "templates file").templates, "templates");
+/** `{ "3": [day, day, day] }`, each day a list of `[family_id, sets]` pairs. */
+function parseDayPrograms(
+  raw: unknown,
+  what: string,
+): Record<string, Array<Array<[string, number]>>> {
+  const o = asRecord(raw, what);
   const out: Record<string, Array<Array<[string, number]>>> = {};
   for (const [dayCount, rawDays] of Object.entries(o)) {
-    out[dayCount] = asArray(rawDays, `templates["${dayCount}"]`).map((rawDay, d) => {
-      const where = `templates["${dayCount}"][${d}]`;
+    out[dayCount] = asArray(rawDays, `${what}["${dayCount}"]`).map((rawDay, d) => {
+      const where = `${what}["${dayCount}"][${d}]`;
       return asArray(rawDay, where).map((rawEntry, i) => {
         const pair = asArray(rawEntry, `${where}[${i}]`);
         if (pair.length !== 2) {
@@ -162,6 +170,22 @@ function parseTemplates(raw: unknown): Record<string, Array<Array<[string, numbe
     });
   }
   return out;
+}
+
+function parseTemplates(raw: unknown): Record<string, Array<Array<[string, number]>>> {
+  return parseDayPrograms(asRecord(raw, "templates file").templates, "templates");
+}
+
+function parseGoal(raw: unknown, what: string): Goal {
+  const o = asRecord(raw, what);
+  return {
+    id: asString(o.id, `${what}.id`),
+    name: asString(o.name, `${what}.name`),
+    blurb: asString(o.blurb, `${what}.blurb`),
+    citations: asStringArray(o.citations, `${what}.citations`),
+    status: asString(o.status, `${what}.status`),
+    programs: parseDayPrograms(o.programs, `${what}.programs`),
+  };
 }
 
 function parseAffiliate(raw: unknown, what: string): Affiliate | null {
@@ -205,6 +229,7 @@ export function buildCatalog(raw: {
   muscles: unknown;
   exercises: unknown;
   templates: unknown;
+  goals?: unknown;
   equipment?: unknown;
 }): Catalog {
   const muscles = asRecord(raw.muscles, "muscles file");
@@ -255,6 +280,29 @@ export function buildCatalog(raw: {
     }
   }
 
+  const goals =
+    raw.goals === undefined
+      ? []
+      : asArray(asRecord(raw.goals, "goals file").goals, "goals").map((g, i) =>
+          parseGoal(g, `goals[${i}]`),
+        );
+  requireUnique(goals.map((g) => g.id), "goal");
+  const goalById = new Map(goals.map((g) => [g.id, g]));
+
+  for (const goal of goals) {
+    for (const [dayCount, days] of Object.entries(goal.programs)) {
+      for (const day of days) {
+        for (const [familyId] of day) {
+          if (!familyById.has(familyId)) {
+            throw new CatalogError(
+              `goal "${goal.id}" day count "${dayCount}" names unknown family "${familyId}"`,
+            );
+          }
+        }
+      }
+    }
+  }
+
   const equipment =
     raw.equipment === undefined
       ? []
@@ -285,6 +333,8 @@ export function buildCatalog(raw: {
     familyById,
     patternGroups,
     templates,
+    goals,
+    goalById,
     equipment,
     equipmentById,
     groupOfRegion(regionId) {
@@ -311,6 +361,7 @@ export function loadCatalog(): Catalog {
     muscles: musclesJson,
     exercises: exercisesJson,
     templates: templatesJson,
+    goals: goalsJson,
     equipment: equipmentJson,
   });
   return cached;

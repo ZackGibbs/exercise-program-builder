@@ -7,8 +7,9 @@ A free, no-login web app where someone builds a 1 to 4 day per week strength pro
 People who lift or want to start, who want a sensible program without paying a coach, and who want to understand why it is built the way it is.
 
 ## Core experience (approved in reference/prototype.html)
-- Settings: days per week (1 to 4), equipment (full gym, dumbbells and bands, bodyweight and bands), starting level, weekly target sets per muscle (default 10 to 20).
+- Settings: days per week (1 to 5), goal preset, equipment (full gym, dumbbells and bands, bodyweight and bands), starting level, weekly target sets per muscle (default 10 to 20).
 - Starter templates per day count (data/templates.json); changing equipment remaps each exercise to the nearest available rung.
+- Goal presets (data/goals.json): named weeks that load in one click, each with its own program per day count. Goals are chosen by what someone wants to train, never by sex.
 - Each exercise row: sets stepper, rep range, Easier and Harder buttons that walk the progression ladder, remove.
 - Hovering or focusing an exercise outlines its primary regions solid and secondary regions dashed on the map.
 - Clicking a muscle shows weekly sets, status, every contributing exercise, and suggestions.
@@ -33,6 +34,7 @@ Encode the program in the URL hash (plain #name fragments only, no secrets) so a
 - data/muscles.json: groups (carry volume targets, major or minor) and regions (what the SVG draws, each mapped to one group).
 - data/exercises.json: families (movement pattern, rep range, primary and secondary regions, citations, mapping status) with variations ordered easiest to hardest, each with equipment and links.
 - data/templates.json: starter programs per day count.
+- data/goals.json: goal presets, each with its own programs per day count. The balanced goal has none of its own and uses templates.json.
 Minor groups shade on the map but never trigger gap warnings.
 
 ## Evidence layer
