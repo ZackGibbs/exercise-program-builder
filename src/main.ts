@@ -15,6 +15,7 @@ import { track } from "./analytics/events.ts";
 import {
   clampTarget,
   DEFAULT_SETTINGS,
+  INTENSITY_PRESETS,
   loadState,
   saveState,
   STATE_VERSION,
@@ -306,6 +307,14 @@ export function mount(root: HTMLElement): void {
       state.goal = (target as HTMLSelectElement).value;
       state.program = buildFromGoal(catalog, state);
       track("template_loaded", { days: state.days, equipment: state.equipment });
+    } else if (target.id === "intensity") {
+      const next = (target as HTMLSelectElement).value as AppState["intensity"];
+      state.intensity = next;
+      const preset = next === "custom" ? undefined : INTENSITY_PRESETS[next];
+      if (preset) {
+        state.min = preset.min;
+        state.max = preset.max;
+      }
     } else if (target.id === "level") {
       state.level = Number((target as HTMLSelectElement).value) as Level;
     } else if (target.id === "min" || target.id === "max") {

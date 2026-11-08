@@ -11,6 +11,7 @@ export const settings: Settings = {
   max: 20,
   figure: "male",
   goal: "general",
+  intensity: "build",
 };
 
 export function family(id: string) {

@@ -36,6 +36,7 @@ describe("defaults", () => {
       max: 20,
       figure: "male",
       goal: "general",
+      intensity: "build",
     });
   });
 });
