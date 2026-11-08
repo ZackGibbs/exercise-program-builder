@@ -50,7 +50,7 @@ export function contentPageMarkup({ title, body, adSlots = false }: ContentPageO
   </div>
   <footer class="content-footer">
     <p><a href="/">Back to the program builder</a></p>
-    <p><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+    <p><a href="/how-it-works.html">How this works</a> &middot; <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
     <p class="note">General education, not medical advice.</p>
   </footer>
 </div>`;

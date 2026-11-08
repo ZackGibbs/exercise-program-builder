@@ -31,7 +31,7 @@ import type { AppState, DayCount, EquipmentChoice, Level } from "./types.ts";
 
 const COPY_LABEL = "Copy program as text";
 
-function shellMarkup(): string {
+export function shellMarkup(): string {
   return `<div class="wrap">
   <header class="top">
     <div>
@@ -65,6 +65,7 @@ function shellMarkup(): string {
         <p>Muscle mappings are hand-curated from general exercise science and still need per-exercise citations.</p>
         <p>Exercises marked <b>Core lift</b> are well studied compound patterns that make sensible defaults to build a week around. The mark does not say they suit you better than the alternatives, or that swapping one out is a mistake. Treat it as a starting point, not a ranking.</p>
         </details>
+        <p class="meta"><a href="/how-it-works.html">How this works: the counting rules and their sources</a></p>
         <p class="note">General education, not medical advice.</p>
       </div>
     </aside>
