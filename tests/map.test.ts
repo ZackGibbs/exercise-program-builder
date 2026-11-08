@@ -60,6 +60,21 @@ describe("hover highlighting", () => {
     expect(classesOf(region(markup, "biceps"))).not.toContain("hl-s");
   });
 
+  test("fades the regions an exercise does not train, so the ones it does stand out", () => {
+    const markup = figureMarkup("front", catalog, empty, settings, {
+      ...idle("front"),
+      hoveredFamily: "squat",
+    });
+    expect(classesOf(region(markup, "biceps"))).toContain("hl-off");
+    expect(classesOf(region(markup, "vastus_lateralis"))).not.toContain("hl-off");
+    expect(classesOf(region(markup, "adductors"))).not.toContain("hl-off");
+  });
+
+  test("fades nothing while no exercise is hovered", () => {
+    const markup = figureMarkup("front", catalog, empty, settings, idle("front"));
+    expect(parse(markup).querySelectorAll(".hl-off")).toHaveLength(0);
+  });
+
   test("no region is ever marked both primary and secondary", () => {
     for (const family of catalog.families) {
       for (const view of ["front", "back"] as View[]) {

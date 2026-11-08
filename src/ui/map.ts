@@ -96,8 +96,11 @@ export function figureMarkup(
     const classes = ["m", `st-${status}`];
     if (viewState.selectedRegion === region.id) classes.push("sel");
     if (hovered) {
+      // Fading everything else is what makes the highlight readable: an outline
+      // alone competes with four status fills and the muscle separation lines.
       if (hovered.primary_regions.includes(region.id)) classes.push("hl-p");
       else if (hovered.secondary_regions.includes(region.id)) classes.push("hl-s");
+      else classes.push("hl-off");
     }
 
     element.setAttribute("id", `${view}-${region.id}`);
