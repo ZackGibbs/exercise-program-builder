@@ -27,6 +27,7 @@ function rowMarkup(
   index: number,
   catalog: Catalog,
   settings: Settings,
+  openFamily: string | null,
 ): string {
   const family = catalog.familyById.get(entry.family);
   if (!family) return "";
@@ -52,7 +53,7 @@ function rowMarkup(
       <span class="sets"><button class="mini" data-action="sets" ${where} data-delta="-1" aria-label="One fewer set"${fewer}>&minus;</button><b>${entry.sets}</b><button class="mini" data-action="sets" ${where} data-delta="1" aria-label="One more set"${more}>+</button></span>
       <button class="mini" data-action="step" ${where} data-dir="-1"${easier}>Easier</button>
       <button class="mini" data-action="step" ${where} data-dir="1"${harder}>Harder</button>
-      <button class="mini" data-action="howto" data-f="${escapeHtml(family.id)}">How</button>
+      <button class="mini" data-action="howto" data-f="${escapeHtml(family.id)}" aria-expanded="${openFamily === family.id}" aria-label="How to do ${escapeHtml(name.toLowerCase())}">How</button>
     </div>
   </li>`;
 }
@@ -61,6 +62,7 @@ export function dayColumnsMarkup(
   program: Program,
   catalog: Catalog,
   settings: Settings,
+  openFamily: string | null = null,
 ): string {
   const options = addOptionsMarkup(catalog, settings);
 
@@ -71,7 +73,9 @@ export function dayColumnsMarkup(
         .filter(({ entry }) => catalog.familyById.has(entry.family));
       const sets = shown.reduce((total, { entry }) => total + entry.sets, 0);
       const rows = shown
-        .map(({ entry, index }) => rowMarkup(entry, dayIndex, index, catalog, settings))
+        .map(({ entry, index }) =>
+          rowMarkup(entry, dayIndex, index, catalog, settings, openFamily),
+        )
         .join("");
       const body = rows || `<li class="empty">Add exercises below, or load a starter template.</li>`;
 
