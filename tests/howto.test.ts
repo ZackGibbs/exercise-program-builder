@@ -62,9 +62,11 @@ describe("the how-to panel", () => {
     expect(parse(howToMarkup(null, catalog)).querySelector(".links")).toBeNull();
   });
 
+  // Hip abduction is the one family Strength Level has no how to page for, so
+  // it is the live case for a row that can offer the sentence and nothing else.
   test("is still worth opening when no link is approved", () => {
-    const markup = parse(howToMarkup("squat", catalog));
-    expect(markup.textContent).toContain("Trains quads and glutes");
+    const markup = parse(howToMarkup("hipabduct", catalog));
+    expect(markup.textContent).toContain("Trains glutes");
     expect(markup.querySelector(".links")).toBeNull();
   });
 
