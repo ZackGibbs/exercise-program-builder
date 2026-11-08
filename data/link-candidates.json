@@ -1,5 +1,5 @@
 {
-  "_note": "Staging only. NOT loaded by the app. Nothing moves into data/exercises.json without Zack's approval. verified_how records HOW each link was checked on verified_on, because that differs: pages opened in a real browser were read directly, YouTube links were confirmed live with their exact title and channel but their on-screen content was NOT watched. ExRx.net returns 403 to automated fetching, so every ExRx link here was opened by hand in a browser. Allowlist (SPEC.md): NSCA, ExRx.net, Stronger By Science, Squat University, Alan Thrall, Jeff Nippard. form_links_strengthlevel is a complete per-family set from Strength Level, every URL fetched and confirmed live; 'illustrated' records whether the page carries the per-step anatomical figures. Not yet approved.",
+  "_note": "Staging only. NOT loaded by the app. The Strength Level form guides and the Alan Thrall and Jeff Nippard videos were approved by Zack on 8 Nov 2026 and now live in data/exercises.json; this file keeps the record of how each was verified, plus the candidates that were NOT shipped: the Stronger By Science, NSCA, ExRx.net and Squat University articles. Those stay here so one exercise carries exactly one form guide and one video, which is simpler to use in the gym. verified_how records how each link was checked on verified_on: pages opened in a real browser were read directly, YouTube links were confirmed live with their exact title and channel but their on-screen content was NOT watched. ExRx.net returns 403 to automated fetching, so every ExRx link here was opened by hand in a browser.",
   "candidates": {
     "squat": [
       {
@@ -501,6 +501,19 @@
         "verified_how": "fetched from the site origin: HTTP 200, text instructions only, no per-step illustrations",
         "illustrated": false
       }
-    ]
-  }
+    ],
+    "shrug": [
+      {
+        "title": "Dumbbell shrug how to",
+        "url": "https://strengthlevel.com/exercises/dumbbell-shrug",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-08",
+        "verified_how": "fetched from the site origin: /exercises/shrug redirects here, HTTP 200, carries a How To section",
+        "illustrated": false
+      }
+    ],
+    "hipabduct": []
+  },
+  "_hipabduct_note": "No Strength Level how to page: /exercises/hip-abduction redirects to /strength-standards/hip-abduction, which teaches nothing. Checked 8 Nov 2026."
 }

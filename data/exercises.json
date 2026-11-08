@@ -61,6 +61,22 @@
           "equipment": "bb",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Squat how to",
+          "url": "https://strengthlevel.com/exercises/squat",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "Untamed Strength: \"How To\" SQUAT - High bar/Low bar",
+          "url": "https://www.youtube.com/watch?v=bs_Ej32IYgo",
+          "source": "Alan Thrall",
+          "type": "video",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -103,6 +119,15 @@
           "name": "Bulgarian split squat",
           "equipment": "db",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Lunge how to",
+          "url": "https://strengthlevel.com/exercises/lunge",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
         }
       ]
     },
@@ -167,6 +192,22 @@
           "equipment": "bb",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Deadlift how to",
+          "url": "https://strengthlevel.com/exercises/deadlift",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "Build A Bigger Deadlift With Perfect Technique (Conventional Form)",
+          "url": "https://www.youtube.com/watch?v=VL5Ab0T07e4",
+          "source": "Jeff Nippard",
+          "type": "video",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -214,6 +255,15 @@
           "equipment": "bb",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Hip thrust how to",
+          "url": "https://strengthlevel.com/exercises/hip-thrust",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -242,6 +292,15 @@
           "name": "45-degree back extension",
           "equipment": "machine",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Back extension how to",
+          "url": "https://strengthlevel.com/exercises/back-extension",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
         }
       ]
     },
@@ -291,6 +350,22 @@
           "equipment": "bb",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Bench press how to",
+          "url": "https://strengthlevel.com/exercises/bench-press",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "How To Get A Huge Bench Press with Perfect Technique",
+          "url": "https://www.youtube.com/watch?v=vcBig73ojpE",
+          "source": "Jeff Nippard",
+          "type": "video",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -333,6 +408,15 @@
           "equipment": "bb",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Incline bench press how to",
+          "url": "https://strengthlevel.com/exercises/incline-bench-press",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -368,6 +452,22 @@
           "equipment": "db",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Dips how to",
+          "url": "https://strengthlevel.com/exercises/dips",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "How To Do Dips For A Bigger Chest and Shoulders (Fix Mistakes!)",
+          "url": "https://www.youtube.com/watch?v=yN6Q1UI_xkE",
+          "source": "Jeff Nippard",
+          "type": "video",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -401,6 +501,15 @@
           "name": "Cable fly",
           "equipment": "cable",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Dumbbell fly how to",
+          "url": "https://strengthlevel.com/exercises/dumbbell-fly",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
         }
       ]
     },
@@ -443,6 +552,29 @@
           "name": "Barbell overhead press",
           "equipment": "bb",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Shoulder press how to",
+          "url": "https://strengthlevel.com/exercises/shoulder-press",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "\"How To\" OVERHEAD PRESS",
+          "url": "https://www.youtube.com/watch?v=wol7Hko8RhY",
+          "source": "Alan Thrall",
+          "type": "video",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "3 Overhead Press Tips: Untamed Strength",
+          "url": "https://www.youtube.com/watch?v=QWBjwGqVLW0",
+          "source": "Alan Thrall",
+          "type": "video",
+          "verified_on": "2026-11-07"
         }
       ]
     },
@@ -507,6 +639,22 @@
           "equipment": "db",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Pull ups how to",
+          "url": "https://strengthlevel.com/exercises/pull-ups",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "The Best Way To Do Pull Ups For A Wide Back (Optimal Training Technique)",
+          "url": "https://www.youtube.com/watch?v=Hdc7Mw6BIEE",
+          "source": "Jeff Nippard",
+          "type": "video",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -558,6 +706,22 @@
           "equipment": "bb",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Bent over row how to",
+          "url": "https://strengthlevel.com/exercises/bent-over-row",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "How To Build a Thick Back With Perfect Rowing Technique (Pendlay Row/ Helms Row)",
+          "url": "https://www.youtube.com/watch?v=axoeDmW0oAY",
+          "source": "Jeff Nippard",
+          "type": "video",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -597,6 +761,15 @@
           "equipment": "bb",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Dumbbell shrug how to",
+          "url": "https://strengthlevel.com/exercises/dumbbell-shrug",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-08"
+        }
       ]
     },
     {
@@ -629,6 +802,22 @@
           "name": "Cable lateral raise",
           "equipment": "cable",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Lateral raise how to",
+          "url": "https://strengthlevel.com/exercises/lateral-raise",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "How To Build Capped Shoulders: Optimal Training Explained (Side Delts)",
+          "url": "https://www.youtube.com/watch?v=v_ZkxWzYnMc",
+          "source": "Jeff Nippard",
+          "type": "video",
+          "verified_on": "2026-11-07"
         }
       ]
     },
@@ -663,6 +852,22 @@
           "name": "Cable face pull",
           "equipment": "cable",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Rear delt fly how to",
+          "url": "https://strengthlevel.com/exercises/rear-delt-fly",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "How To Build Boulder Rear Delts: Optimal Training Explained",
+          "url": "https://www.youtube.com/watch?v=qfc70k40318",
+          "source": "Jeff Nippard",
+          "type": "video",
+          "verified_on": "2026-11-07"
         }
       ]
     },
@@ -722,6 +927,22 @@
           "equipment": "cable",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Bicep curl how to",
+          "url": "https://strengthlevel.com/exercises/bicep-curl",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "How To Build Huge Biceps: Optimal Training Explained",
+          "url": "https://www.youtube.com/watch?v=i1YgFZB6alI",
+          "source": "Jeff Nippard",
+          "type": "video",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -771,6 +992,22 @@
           "equipment": "bb",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Tricep extension how to",
+          "url": "https://strengthlevel.com/exercises/tricep-extension",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        },
+        {
+          "title": "How To Build Huge Triceps with Optimal Training Technique",
+          "url": "https://www.youtube.com/watch?v=popGXI-qs98",
+          "source": "Jeff Nippard",
+          "type": "video",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -811,6 +1048,15 @@
           "equipment": "bw",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Leg curl how to",
+          "url": "https://strengthlevel.com/exercises/leg-curl",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -831,6 +1077,15 @@
           "name": "Leg extension",
           "equipment": "machine",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Leg extension how to",
+          "url": "https://strengthlevel.com/exercises/leg-extension",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
         }
       ]
     },
@@ -878,6 +1133,15 @@
           "equipment": "machine",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Calf raise how to",
+          "url": "https://strengthlevel.com/exercises/calf-raise",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -908,6 +1172,15 @@
           "name": "Adductor machine",
           "equipment": "machine",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Hip adduction how to",
+          "url": "https://strengthlevel.com/exercises/hip-adduction",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
         }
       ]
     },
@@ -948,7 +1221,8 @@
           "equipment": "cable",
           "links": []
         }
-      ]
+      ],
+      "links": []
     },
     {
       "id": "antiext",
@@ -988,6 +1262,15 @@
           "equipment": "bw",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Plank how to",
+          "url": "https://strengthlevel.com/exercises/plank",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -1021,6 +1304,15 @@
           "name": "Cable Pallof press",
           "equipment": "cable",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Pallof press how to",
+          "url": "https://strengthlevel.com/exercises/pallof-press",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
         }
       ]
     },
@@ -1068,6 +1360,15 @@
           "equipment": "cable",
           "links": []
         }
+      ],
+      "links": [
+        {
+          "title": "Crunches how to",
+          "url": "https://strengthlevel.com/exercises/crunches",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
+        }
       ]
     },
     {
@@ -1097,6 +1398,15 @@
           "name": "Suitcase carry",
           "equipment": "db",
           "links": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Farmers walk how to",
+          "url": "https://strengthlevel.com/exercises/farmers-walk",
+          "source": "Strength Level",
+          "type": "article",
+          "verified_on": "2026-11-07"
         }
       ]
     }
