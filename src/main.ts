@@ -22,6 +22,7 @@ import {
 } from "./state/store.ts";
 import { controlsMarkup } from "./ui/controls.ts";
 import { dayColumnsMarkup } from "./ui/days.ts";
+import { frequencyMarkup } from "./ui/frequency.ts";
 import { renderFigures } from "./ui/map.ts";
 import { detailMarkup, gapsMarkup, legendMarkup, summaryMarkup } from "./ui/panel.ts";
 import { emailCaptureMarkup, submitEmail } from "./ui/emailCapture.ts";
@@ -45,6 +46,7 @@ function shellMarkup(): string {
       <div class="figures" id="figures"></div>
       <div class="legend" id="legend"></div>
       <p class="summary" id="summary"></p>
+      <div class="block" id="frequency"></div>
       <div class="block" id="detail"></div>
       <div class="block" id="gaps"></div>
       <div class="block">
@@ -57,7 +59,8 @@ function shellMarkup(): string {
           <summary>How the map counts sets</summary>
           <p>Each exercise adds a full set to the muscle groups it trains directly and half a set to the groups it trains indirectly, a fractional-counting approach used in recent training-volume research. An exercise counts once per muscle group, however many regions of that group it works.</p>
           <p>The default target of 10 to 20 weekly sets per muscle reflects the dose-response findings summarized by Schoenfeld, Ogborn and Krieger (2017). Newer lifters often grow well on less, so adjust the target to fit you.</p>
-          <p>Muscle mappings are hand-curated from general exercise science and still need per-exercise citations.</p>
+          <p>Training frequency is shown separately from volume because they are different things: ten sets spread over two days is not the same week as ten sets in one. Schoenfeld, Ogborn and Krieger (2016) is the review behind showing it. The grid reports what your week does and sets no target.</p>
+        <p>Muscle mappings are hand-curated from general exercise science and still need per-exercise citations.</p>
           <p>Exercises marked <b>Core lift</b> are the compound patterns with the most research behind them, and they make sensible defaults to build a week around. The mark does not say they suit you better than the alternatives, or that swapping one out is a mistake. Treat it as a starting point, not a ranking.</p>
         </details>
         <p class="note">General education, not medical advice.</p>
@@ -126,6 +129,7 @@ export function mount(root: HTMLElement): void {
     });
     part("legend").innerHTML = legendMarkup();
     part("summary").textContent = summaryMarkup(volumes, catalog, state);
+    part("frequency").innerHTML = frequencyMarkup(state.program, catalog);
     part("detail").innerHTML = detailMarkup(selectedRegion, volumes, catalog, state, state.program);
     part("gaps").innerHTML = gapsMarkup(volumes, catalog, state, state.program);
   }
