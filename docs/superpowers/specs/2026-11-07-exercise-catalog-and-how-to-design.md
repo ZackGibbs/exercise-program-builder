@@ -77,16 +77,19 @@ fetching and verifying should happen once over a settled catalog.
 
 Inserted into existing families, keeping each ladder ordered easiest to hardest.
 
-| Family | New variation | Equipment | Position in ladder |
+Positions are exact and chosen deliberately. See "Why the positions are exact"
+under piece 2.
+
+| Family | New variation | Equipment | Insert at index |
 |---|---|---|---|
-| `lunge` | Walking lunge | `db` | After dumbbell reverse lunge, before Bulgarian split squat |
-| `curl` | Hammer curl | `db` | After dumbbell curl, before incline dumbbell curl |
-| `curl` | Preacher curl | `bb` | After incline dumbbell curl, before barbell curl |
+| `lunge` | Walking lunge | `db` | 1, after split squat |
+| `curl` | Hammer curl | `db` | 2, after dumbbell curl |
+| `curl` | Preacher curl | `bb` | 4, after incline dumbbell curl |
 
 Resulting `curl` ladder: band curl, dumbbell curl, hammer curl, incline dumbbell
 curl, preacher curl, barbell curl, cable curl.
 
-Resulting `lunge` ladder: split squat, dumbbell reverse lunge, walking lunge,
+Resulting `lunge` ladder: split squat, walking lunge, dumbbell reverse lunge,
 Bulgarian split squat.
 
 ### One new family: trunk flexion
@@ -156,9 +159,18 @@ Add a fourth choice:
 speediance: ["bw", "band", "cable"]
 ```
 
-Label: "Speediance or cable gym". No new equipment code, and no vendor name in
+Label: "Cable gym or Speediance". No new equipment code, and no vendor name in
 the data model. `data/equipment.json` describes codes, not choices, so it is
 untouched.
+
+Bodyweight and bands are included deliberately, which means this choice can
+offer a pull-up, a parallel bar dip, a Nordic curl and a Copenhagen plank, none
+of which the Gym Monster itself provides. That is accepted: the label names a
+class of setup rather than one product, a commercial cable gym has a pull-up bar,
+and the bodyweight movements are all doable beside the machine. Dropping `bw`
+would cost the choice six families outright, which is a worse trade. A Speediance
+owner who cannot do a given rung steps the ladder with the existing Easier
+button.
 
 ### Why this is not a one line change
 
@@ -168,48 +180,68 @@ for `hinge`, which would offer a single-leg bodyweight hinge and no Romanian
 deadlift. The Gym Monster does both of those well. Seven families need a cable
 rung before the choice is honest:
 
-| Family | New cable variation | Position |
+| Family | New cable variation | Insert at index |
 |---|---|---|
-| `squat` | Cable squat | After goblet squat |
-| `hinge` | Cable Romanian deadlift | After single-leg hip hinge |
-| `hipthrust` | Cable hip thrust | After dumbbell hip thrust |
-| `hpush` | Cable chest press | After dumbbell bench press |
-| `incline` | Cable incline press | After incline dumbbell press |
-| `vpush` | Cable overhead press | After dumbbell overhead press |
-| `vpull` | Cable lat pulldown | After lat pulldown |
+| `squat` | Cable squat | 2, after goblet squat |
+| `hinge` | Cable Romanian deadlift | 1, after single-leg hip hinge |
+| `hipthrust` | Cable hip thrust | 3, after dumbbell hip thrust |
+| `hpush` | Cable chest press | 3, after dumbbell bench press |
+| `incline` | Cable incline press | 1, after decline push-up |
+| `vpush` | Cable overhead press | 1, after pike push-up |
+| `vpull` | Cable lat pulldown | 2, after lat pulldown |
 
-The remaining families fall back acceptably: `lunge`, `dip`, `backext`,
-`adductor`, `antiext` and `calf` all have bodyweight or band rungs the choice
-reaches. Three stay genuinely out of reach on this setting and that is accepted:
-`legext` is machine only, `carry` is dumbbell only, and `legcurl` has no cable
-rung worth adding. Programs drop what the equipment cannot reach, which is
-existing behaviour.
+The remaining families fall back acceptably on this setting: `lunge`, `dip`,
+`backext`, `adductor`, `antiext`, `calf` and `legcurl` all reach a bodyweight or
+band rung. Exactly two stay out of reach and that is accepted: `legext` is
+machine only and `carry` is dumbbell only. Programs drop what the equipment
+cannot reach, which is existing behaviour, and both of those appear alongside
+three to six other entries in every template and goal that uses them, so no day
+empties.
 
-### Consequences the builder must handle
+### Why the positions are exact
 
-This is the risky piece. Adding rungs changes the length of
-`availableVariations` for the `full` equipment choice too, and `pickVariation`
-spreads the level across the available rungs:
+`pickVariation` spreads the starting level across whatever rungs the equipment
+reaches:
 
 ```ts
 Math.min(rungs.length - 1, Math.round(((rungs.length - 1) * (level - 1)) / 2))
 ```
 
-So a family going from four rungs to five can return a different variation at
-level 2 than it does today, for everyone, not just Speediance users. That changes
-starter programs and goal programs, which can change the volume each goal
-prescribes.
+The index is derived from the ladder's length, so inserting a rung anywhere can
+change which variation an existing user gets, on every equipment choice, not just
+the new one. `DEFAULT_SETTINGS` is full gym at level 2, so this lands squarely on
+the out of the box program.
 
-`tests/goals.test.ts` already asserts the properties that matter behaviourally:
-no muscle group above the default weekly maximum at any day count or equipment
-level, no major group untrained from two days a week up, and every goal filling
-every day. Those tests are the safety net. If they fail after this piece, the
-fix is to adjust set counts in `data/goals.json`, not to weaken the tests.
+The positions in both tables above were chosen by simulating the real formula
+against the real data. With them, across all three existing equipment choices and
+all three levels, exactly two picks change:
 
-A new equipment choice also widens the `EquipmentChoice` union, which
-`sanitizeState` in `src/state/store.ts` validates against. Widening a valid enum
-does not invalidate stored state, so `STATE_VERSION` does not need a bump for
-this piece.
+| Equipment | Family | Before | After |
+|---|---|---|---|
+| full | `hinge` | Barbell Romanian deadlift | Dumbbell Romanian deadlift |
+| db | `curl` | Dumbbell curl | Hammer curl |
+
+Both are benign, and both are arguably better defaults for someone who has
+described themselves as having some experience. Levels 1 and 3 are untouched
+everywhere. Any builder who moves a rung from the stated index must re-run that
+comparison, because a different position reopens the drift.
+
+### What this piece does not change
+
+Volume. `computeVolumes` works from the family's primary and secondary regions
+and the entry's set count. The variation is not an input to it, so changing which
+rung is picked cannot move any group's weekly sets. No goal recalibration is
+needed, and `data/goals.json` should not need editing in this piece.
+
+`tests/goals.test.ts` remains the safety net for the properties that do matter:
+no group above the weekly maximum, no major group untrained from two days up,
+every goal filling every day. Note that it hardcodes
+`const EQUIPMENT = ["full", "db", "bw"]`, so `speediance` gets no coverage until
+it is added to that list. Add it.
+
+A new equipment choice widens the `EquipmentChoice` union, which `sanitizeState`
+in `src/state/store.ts` validates against. Widening a valid enum does not
+invalidate stored state, so `STATE_VERSION` does not need a bump.
 
 ---
 
@@ -250,9 +282,15 @@ not yet cited, in the same style as `data/goals.json`.
 
 The copy must survive scrutiny. "Core lift" and "build around these" are
 defensible. "Proven best", "scientifically optimal" and anything comparative are
-not. The How this works page gains one paragraph saying what the badge means and
-what it does not: that these are the most studied, highest return compound
-patterns, not that they beat the alternatives for any given person.
+not.
+
+The explanatory paragraph goes in the "How the map counts sets" disclosure that
+already exists in the panel in `src/main.ts`, not on a How this works page. That
+page is SPEC.md's evidence layer and HANDOFF.md prompt 5, and it does not exist
+yet. Nothing in this work should depend on building it. The paragraph says what
+the badge means and what it does not: that these are the most studied, highest
+return compound patterns, not that they beat the alternatives for any given
+person. It moves to the evidence page when that page is built.
 
 ### What it does not do
 
@@ -284,19 +322,44 @@ with Option B's sentence as the hint.
 | Push hard | 15 | 25 |
 | Custom | reveals the two existing number inputs |
 
-Hint text underneath, with the live numbers in it:
+Hint text underneath, in two parts, because only the first may carry the user's
+numbers:
 
-> Shading each muscle against 10 to 20 sets a week, the range most research lands on for growth.
+> Shading each muscle against 10 to 20 sets a week.
+> Most research on muscle growth lands in the 10 to 20 range.
+
+The first line takes the live `min` and `max`. The second is fixed copy and
+always says 10 to 20, whatever the user has chosen. Attaching "the range most
+research lands on" to whatever numbers happen to be selected would make the app
+assert that research supports 6 to 10, or 15 to 25, which it does not and which
+the anti-goals rule out. Keep the two clauses apart.
 
 All preset values sit inside the existing `MIN_TARGET` of 1 and `MAX_TARGET` of
 60, so `clampTarget` needs no change.
 
-### No state change
+### Making Custom reachable
 
-The preset is derived from `min` and `max` on render, not stored. A state whose
-min and max match a preset's pair shows that preset; anything else shows Custom.
-`Settings` is unchanged, so `STATE_VERSION` does not move and existing saved
-programs keep working.
+Deriving the preset purely from `min` and `max` does not work: selecting Custom
+at the default 10 and 20 would re-derive "Build muscle" on the next render and
+the number inputs would vanish before anything could be typed.
+
+So `Settings` gains one field:
+
+```ts
+intensity: "build" | "maintain" | "push" | "custom"
+```
+
+Selecting a preset sets both `intensity` and the matching `min` and `max`.
+Selecting Custom sets `intensity` only and reveals the two existing inputs, which
+continue to write `min` and `max` through `clampTarget` exactly as they do now.
+
+`sanitizeState` must treat the field as optional: absent or unrecognised means
+`"build"`. That tolerance is what keeps `STATE_VERSION` at 4, so programs saved
+before this change still load. Do not bump the version, and do not reject old
+state for lacking the field.
+
+`tests/serializable-state.test.ts` pins the state shape and will need
+`"intensity"` added to its field list, as it did for `figure` and `goal`.
 
 ### What it must keep doing
 
@@ -327,9 +390,9 @@ routine it shows hamstrings trained on one day of three, which the bars report a
 
 ### Where the claim goes
 
-The How this works page gains a short paragraph on frequency, citing Schoenfeld,
-Ogborn and Krieger 2016, which SPEC.md already names as a source. The grid itself
-makes no claim.
+A short paragraph on frequency goes in the same existing "How the map counts
+sets" disclosure in `src/main.ts`, citing Schoenfeld, Ogborn and Krieger 2016,
+which SPEC.md already names as a source. The grid itself makes no claim.
 
 ---
 
@@ -367,8 +430,14 @@ opens a panel containing three things:
 2. One plain sentence naming the muscles the movement trains, generated from the family's regions. Not authored per exercise.
 3. The one or two links, each showing its title, its source and the date it was verified.
 
-A family with no approved link shows no How link at all. A row never shows a
-guess.
+Items 1 and 2 need no approval and are useful on their own, so every row carries
+a How link from the moment the panel exists. Only the third item is conditional:
+a family with no approved link opens a panel showing the figure and the sentence,
+with no links section at all. A row never shows a guess, and the panel never
+appears empty.
+
+This also means the piece can be built and shipped before any link is approved,
+and the links fill in behind it as Zack works through them.
 
 Links open in a new tab with `rel="noopener noreferrer"` and fire the
 `outbound_link_clicked` analytics event, which is already one of the seven
@@ -405,6 +474,21 @@ Three edits, to be made as part of this work.
 - Whether the how-to panel is a drawer, a popover or an inline expansion, provided it is keyboard operable and does not cover the week.
 - Test structure, beyond the requirement that each piece is built test first and the existing goal volume assertions keep passing.
 - Whether `core_lift` parsing defaults to false on absence or requires the field on every family.
+
+## Reviewer check
+
+A fresh engineer read the first draft of this document without seeing the
+conversation behind it, and raised six places where a wrong guess would have
+mattered. All six were settled in this revision rather than passed to Zack. For
+the record, the calls made:
+
+1. The first draft said piece 2 risked volume drift and named goal recalibration as the fix. That was wrong, and the reviewer caught it. Volume is computed from the family's regions, so the picked variation cannot affect it. The real risk was the default program changing, which is now pinned by exact insertion indices and reduced to two benign picks.
+2. `speediance` was missing from the hardcoded equipment list in `tests/goals.test.ts`. Added.
+3. The first draft said `legcurl` was unreachable on a Speediance. It is not; it has two bodyweight rungs. Corrected, and the unreachable list is now `legext` and `carry` only.
+4. Pieces 3 and 5 both leaned on a How this works page that does not exist. Both paragraphs now go in the "How the map counts sets" disclosure already in `src/main.ts`, so nothing here depends on building that page.
+5. The hint sentence would have claimed research support for whatever numbers the user picked. Split into a live line and a fixed line.
+6. Custom was unreachable under a derived-only preset. `Settings` now gains a tolerant optional `intensity` field, which keeps `STATE_VERSION` at 4.
+7. The how-to panel would have been suppressed entirely by the absence of an approved link. The figure and the muscle sentence need no approval, so only the links section is conditional and the piece can ship ahead of approvals.
 
 ## Open and explicitly deferred
 
