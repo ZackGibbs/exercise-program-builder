@@ -65,6 +65,13 @@ export interface Family {
   secondary_regions: string[];
   citations: string[];
   mapping_status: string;
+  /**
+   * Form explainers for the whole family, one or two. Per family rather than per
+   * variation: every link is fetched, dated and approved by hand, and the squat
+   * links serve the goblet squat and the front squat alike. Variation.links stays
+   * empty in v1 and is where per variation links would go.
+   */
+  links: Link[];
   variations: Variation[];
 }
 
