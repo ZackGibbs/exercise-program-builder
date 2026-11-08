@@ -1,29 +1,240 @@
 {
-  "_note": "Staging only. This file is NOT loaded by the app. Candidates are fetched and confirmed live, recorded with the date they were checked, then shown to Zack. Only links he approves move into data/exercises.json. Never add a URL here that has not been fetched. Allowlist (SPEC.md): NSCA exercise technique videos, ExRx.net, Stronger By Science, Squat University, Alan Thrall, Jeff Nippard. Links are per family, one or two each.",
+  "_note": "Staging only. NOT loaded by the app. Nothing moves into data/exercises.json without Zack's approval. verified_how records HOW each link was checked on verified_on, because that differs: pages opened in a real browser were read directly, YouTube links were confirmed live with their exact title and channel but their on-screen content was NOT watched. ExRx.net returns 403 to automated fetching, so every ExRx link here was opened by hand in a browser. Allowlist (SPEC.md): NSCA, ExRx.net, Stronger By Science, Squat University, Alan Thrall, Jeff Nippard.",
   "candidates": {
-    "squat": [],
-    "lunge": [],
-    "hinge": [],
+    "squat": [
+      {
+        "title": "Untamed Strength: \"How To\" SQUAT - High bar/Low bar",
+        "url": "https://www.youtube.com/watch?v=bs_Ej32IYgo",
+        "source": "Alan Thrall",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      },
+      {
+        "title": "How to Squat: The Definitive Guide",
+        "url": "https://www.strongerbyscience.com/how-to-squat/",
+        "source": "Stronger By Science",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ],
+    "lunge": [
+      {
+        "title": "The Undervalued Lunge",
+        "url": "https://www.nsca.com/contentassets/24dd7222ed1b4caeb8a0a46b81bd11f3/ptq-4.4.9-the-undervalued-lunge.pdf",
+        "source": "NSCA",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ],
+    "hinge": [
+      {
+        "title": "Build A Bigger Deadlift With Perfect Technique (Conventional Form)",
+        "url": "https://www.youtube.com/watch?v=VL5Ab0T07e4",
+        "source": "Jeff Nippard",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      },
+      {
+        "title": "How to Deadlift: The Definitive Guide",
+        "url": "https://www.strongerbyscience.com/how-to-deadlift/",
+        "source": "Stronger By Science",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ],
     "hipthrust": [],
-    "backext": [],
-    "hpush": [],
-    "incline": [],
-    "dip": [],
-    "fly": [],
-    "vpush": [],
-    "vpull": [],
-    "hpull": [],
-    "latraise": [],
-    "reardelt": [],
-    "curl": [],
-    "triext": [],
+    "backext": [
+      {
+        "title": "Reverse Hyper & Roman Chair Back Extensions?",
+        "url": "https://squatuniversity.com/2019/06/29/reverse-hyper-roman-chair-back-extensions/",
+        "source": "Squat University",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ],
+    "hpush": [
+      {
+        "title": "How To Get A Huge Bench Press with Perfect Technique",
+        "url": "https://www.youtube.com/watch?v=vcBig73ojpE",
+        "source": "Jeff Nippard",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      },
+      {
+        "title": "How to Bench Press: The Definitive Guide",
+        "url": "https://www.strongerbyscience.com/how-to-bench/",
+        "source": "Stronger By Science",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ],
+    "incline": [
+      {
+        "title": "ExRx.net : Dumbbell Incline Bench Press",
+        "url": "https://exrx.net/WeightExercises/PectoralClavicular/DBInclineBenchPress",
+        "source": "ExRx.net",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "opened and read by Claude in a real browser"
+      }
+    ],
+    "dip": [
+      {
+        "title": "How To Do Dips For A Bigger Chest and Shoulders (Fix Mistakes!)",
+        "url": "https://www.youtube.com/watch?v=yN6Q1UI_xkE",
+        "source": "Jeff Nippard",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      }
+    ],
+    "fly": [
+      {
+        "title": "ExRx.net : Dumbbell Fly",
+        "url": "https://exrx.net/WeightExercises/PectoralSternal/DBFly",
+        "source": "ExRx.net",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "opened and read by Claude in a real browser"
+      }
+    ],
+    "vpush": [
+      {
+        "title": "\"How To\" OVERHEAD PRESS",
+        "url": "https://www.youtube.com/watch?v=wol7Hko8RhY",
+        "source": "Alan Thrall",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      },
+      {
+        "title": "3 Overhead Press Tips: Untamed Strength",
+        "url": "https://www.youtube.com/watch?v=QWBjwGqVLW0",
+        "source": "Alan Thrall",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      }
+    ],
+    "vpull": [
+      {
+        "title": "The Best Way To Do Pull Ups For A Wide Back (Optimal Training Technique)",
+        "url": "https://www.youtube.com/watch?v=Hdc7Mw6BIEE",
+        "source": "Jeff Nippard",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      }
+    ],
+    "hpull": [
+      {
+        "title": "How To Build a Thick Back With Perfect Rowing Technique (Pendlay Row/ Helms Row)",
+        "url": "https://www.youtube.com/watch?v=axoeDmW0oAY",
+        "source": "Jeff Nippard",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      },
+      {
+        "title": "Does Your Rowing Grip Actually Affect Back Development?",
+        "url": "https://www.strongerbyscience.com/rowing/",
+        "source": "Stronger By Science",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ],
+    "latraise": [
+      {
+        "title": "How To Build Capped Shoulders: Optimal Training Explained (Side Delts)",
+        "url": "https://www.youtube.com/watch?v=v_ZkxWzYnMc",
+        "source": "Jeff Nippard",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      }
+    ],
+    "reardelt": [
+      {
+        "title": "How To Build Boulder Rear Delts: Optimal Training Explained",
+        "url": "https://www.youtube.com/watch?v=qfc70k40318",
+        "source": "Jeff Nippard",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      }
+    ],
+    "curl": [
+      {
+        "title": "How To Build Huge Biceps: Optimal Training Explained",
+        "url": "https://www.youtube.com/watch?v=i1YgFZB6alI",
+        "source": "Jeff Nippard",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      }
+    ],
+    "triext": [
+      {
+        "title": "How To Build Huge Triceps with Optimal Training Technique",
+        "url": "https://www.youtube.com/watch?v=popGXI-qs98",
+        "source": "Jeff Nippard",
+        "type": "video",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: live, title and channel confirmed via YouTube oEmbed"
+      }
+    ],
     "legcurl": [],
     "legext": [],
     "calf": [],
     "adductor": [],
-    "antiext": [],
-    "antirot": [],
-    "trunkflex": [],
-    "carry": []
+    "antiext": [
+      {
+        "title": "The Comprehensive Core Training Guide",
+        "url": "https://www.strongerbyscience.com/core-training/",
+        "source": "Stronger By Science",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ],
+    "antirot": [
+      {
+        "title": "The Comprehensive Core Training Guide",
+        "url": "https://www.strongerbyscience.com/core-training/",
+        "source": "Stronger By Science",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ],
+    "trunkflex": [
+      {
+        "title": "The Comprehensive Core Training Guide",
+        "url": "https://www.strongerbyscience.com/core-training/",
+        "source": "Stronger By Science",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ],
+    "carry": [
+      {
+        "title": "Implementing Core Training Concepts into Strength Training for Sport",
+        "url": "https://www.nsca.com/contentassets/1066cf7e2c9d4e61b3c1a6e3fea988e0/coach-7.1.2-implementing-core-training-concepts-into-strength-training-for-sport.pdf",
+        "source": "NSCA",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched by subagent: page live, content read"
+      }
+    ]
   }
 }
