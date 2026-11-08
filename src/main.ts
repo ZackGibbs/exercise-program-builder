@@ -27,9 +27,18 @@ import { howToMarkup } from "./ui/howto.ts";
 import { renderFigures } from "./ui/map.ts";
 import { detailMarkup, gapsMarkup, legendMarkup, summaryMarkup } from "./ui/panel.ts";
 import { emailCaptureMarkup, submitEmail } from "./ui/emailCapture.ts";
+import { shareUrl, takeSharedState } from "./state/share.ts";
 import type { AppState, DayCount, EquipmentChoice, Level } from "./types.ts";
 
 const COPY_LABEL = "Copy program as text";
+const SHARE_LABEL = "Copy shareable link";
+
+/**
+ * The one window listener this module adds. Held here so a remount replaces it
+ * rather than stacking a second one bound to the previous, discarded state: two
+ * live listeners race, and the stale one wins by being registered first.
+ */
+let hashListener: (() => void) | null = null;
 
 export function shellMarkup(): string {
   return `<div class="wrap">
@@ -53,6 +62,7 @@ export function shellMarkup(): string {
       <div class="block" id="gaps"></div>
       <div class="block">
         <button class="btn primary" data-action="copy" id="copyBtn">${COPY_LABEL}</button>
+        <button class="btn" data-action="share" id="shareBtn">${SHARE_LABEL}</button>
         <textarea id="copyText" hidden readonly aria-label="Program as plain text"></textarea>
         <div id="emailCapture"></div>
       </div>
@@ -75,7 +85,10 @@ export function shellMarkup(): string {
 
 export function mount(root: HTMLElement): void {
   const catalog = loadCatalog();
-  const stored = loadState(catalog);
+  // A link someone was sent is the reason they opened the page, so it beats
+  // whatever this browser happens to have stored. Taking it strips the hash.
+  const shared = takeSharedState(catalog);
+  const stored = shared ?? loadState(catalog);
   const state: AppState = stored ?? {
     version: STATE_VERSION,
     ...DEFAULT_SETTINGS,
@@ -182,6 +195,37 @@ export function mount(root: HTMLElement): void {
     }
   }
 
+  /**
+   * The link carries the program itself, so it needs no server and keeps
+   * working if this tool ever goes away. Same clipboard fallback as the text
+   * copy: a browser that refuses the clipboard shows the value to select.
+   */
+  function copyLink(): void {
+    const url = shareUrl(state);
+    track("program_shared", { days: state.days, equipment: state.equipment });
+    const area = root.querySelector<HTMLTextAreaElement>("#copyText");
+    const button = root.querySelector<HTMLButtonElement>("#shareBtn");
+    const fallback = (): void => {
+      if (!area) return;
+      area.hidden = false;
+      area.value = url;
+      area.focus();
+      area.select();
+      if (button) button.textContent = "Select the link below to copy";
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        if (!button) return;
+        button.textContent = "Link copied";
+        setTimeout(() => {
+          button.textContent = SHARE_LABEL;
+        }, 1800);
+      }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   root.addEventListener("click", (event) => {
     const target = event.target as Element | null;
     if (!target?.closest) return;
@@ -281,6 +325,9 @@ export function mount(root: HTMLElement): void {
       }
       case "copy":
         copyProgram();
+        return;
+      case "share":
+        copyLink();
         return;
       default:
         return;
@@ -398,6 +445,23 @@ export function mount(root: HTMLElement): void {
       renderPanel();
     }
   });
+
+  /**
+   * Changing only the hash is a same-document navigation: nothing reloads. A
+   * link pasted into a tab that already has the builder open would otherwise
+   * do nothing at all, which is how it looks to anyone who was sent one.
+   */
+  if (hashListener) window.removeEventListener("hashchange", hashListener);
+  hashListener = () => {
+    const incoming = takeSharedState(catalog);
+    if (!incoming) return;
+    Object.assign(state, incoming);
+    selectedRegion = null;
+    hoveredFamily = null;
+    howToFamily = null;
+    render();
+  };
+  window.addEventListener("hashchange", hashListener);
 
   render();
 }
