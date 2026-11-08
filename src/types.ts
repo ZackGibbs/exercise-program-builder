@@ -75,6 +75,19 @@ export interface Family {
   variations: Variation[];
 }
 
+/** One placement question: what someone already does, mapped to a rung. */
+export interface PlacementAnswer {
+  label: string;
+  /** A `Variation.id` on this question's family, never a level or an index. */
+  variation: string;
+}
+
+export interface PlacementQuestion {
+  family: string;
+  ask: string;
+  answers: PlacementAnswer[];
+}
+
 /** `variation` holds a variation id, not an index into `Family.variations`. */
 export interface ProgramItem {
   family: string;
@@ -99,6 +112,13 @@ export interface Settings {
    * "build", which is what keeps STATE_VERSION at 4.
    */
   intensity: Intensity;
+  /**
+   * Family id to the rung that family's placement question was answered with.
+   * A family with no answer falls back to `level`, so answering is optional and
+   * a partly answered set is normal. Held by variation id, never by index:
+   * inserting a rung must not move an answer someone already gave.
+   */
+  placement: Record<string, string>;
 }
 
 export interface AppState extends Settings {

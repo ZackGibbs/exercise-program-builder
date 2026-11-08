@@ -1,6 +1,6 @@
 import type { Catalog } from "../data/catalog.ts";
 import type { DayCount, Family, Program, ProgramItem, Settings } from "../types.ts";
-import { EQUIPMENT_NAMES, pickVariation } from "./ladder.ts";
+import { EQUIPMENT_NAMES, placeVariation } from "./ladder.ts";
 import type { VolumeResult } from "./volume.ts";
 
 export const DEFAULT_SETS = 3;
@@ -47,7 +47,7 @@ function materialise(
     day.flatMap(([familyId, sets]): ProgramItem[] => {
       const family = catalog.familyById.get(familyId);
       if (!family) return [];
-      const variation = pickVariation(family, settings.equipment, settings.level);
+      const variation = placeVariation(family, settings);
       if (!variation) return [];
       return [{ family: familyId, variation: variation.id, sets }];
     }),
@@ -72,7 +72,7 @@ export function addExercise(
 ): Program {
   const family = catalog.familyById.get(familyId);
   if (!family || !program[day]) return program;
-  const variation = pickVariation(family, settings.equipment, settings.level);
+  const variation = placeVariation(family, settings);
   if (!variation) return program;
   const entry: ProgramItem = { family: familyId, variation: variation.id, sets: DEFAULT_SETS };
   return program.map((entries, index) => (index === day ? [...entries, entry] : entries));
@@ -114,7 +114,7 @@ export function suggestFor(
     (family) =>
       family.primary_regions.some(
         (regionId) => catalog.regionById.get(regionId)?.group === groupId,
-      ) && pickVariation(family, settings.equipment, settings.level) !== null,
+      ) && placeVariation(family, settings) !== null,
   );
   return [
     ...candidates.filter((family) => !used.has(family.id)),
