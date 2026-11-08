@@ -61,8 +61,9 @@ describe("pickVariation", () => {
 describe("stepVariation", () => {
   test("walks the available rungs only", () => {
     expect(stepVariation(squat, "db", "bodyweight-squat", 1)).toBe("goblet-squat");
-    expect(stepVariation(squat, "full", "goblet-squat", 1)).toBe("leg-press");
-    expect(stepVariation(squat, "full", "leg-press", -1)).toBe("goblet-squat");
+    expect(stepVariation(squat, "full", "goblet-squat", 1)).toBe("cable-squat");
+    expect(stepVariation(squat, "full", "cable-squat", 1)).toBe("leg-press");
+    expect(stepVariation(squat, "full", "leg-press", -1)).toBe("cable-squat");
   });
 
   test("skips a rung the equipment hides", () => {

@@ -12,8 +12,16 @@ const FIGURE_OPTIONS: Array<[Settings["figure"], string]> = [
 
 const EQUIPMENT_OPTIONS: Array<[Settings["equipment"], string]> = [
   ["full", "Full gym"],
+  ["speediance", "Cable gym or Speediance"],
   ["db", "Dumbbells and bands"],
   ["bw", "Bodyweight and bands"],
+];
+
+const INTENSITY_OPTIONS: Array<[Settings["intensity"], string]> = [
+  ["build", "Build muscle"],
+  ["maintain", "Keep what I have"],
+  ["push", "Push hard"],
+  ["custom", "Custom"],
 ];
 
 const LEVEL_OPTIONS: Array<[Settings["level"], string]> = [
@@ -45,6 +53,17 @@ export function controlsMarkup(settings: Settings, goals: Goal[] = loadCatalog()
     .map((goal) => option(goal.id, goal.name, goal.id === chosen?.id))
     .join("");
 
+  const intensity = INTENSITY_OPTIONS.map(([value, label]) =>
+    option(value, label, settings.intensity === value),
+  ).join("");
+
+  const range =
+    settings.intensity === "custom"
+      ? `<div class="field">Weekly target per muscle
+    <div class="range"><input id="min" type="number" min="${MIN_TARGET}" max="${MAX_TARGET}" value="${settings.min}" aria-label="Minimum weekly sets"> to <input id="max" type="number" min="${MIN_TARGET}" max="${MAX_TARGET}" value="${settings.max}" aria-label="Maximum weekly sets"> sets</div>
+  </div>`
+      : "";
+
   const figure = FIGURE_OPTIONS.map(
     ([value, label]) =>
       `<button data-action="figure" data-figure="${value}" aria-pressed="${settings.figure === value}">${label}</button>`,
@@ -67,9 +86,11 @@ export function controlsMarkup(settings: Settings, goals: Goal[] = loadCatalog()
   <div class="field">Figure
     <div class="seg" role="group" aria-label="Figure">${figure}</div>
   </div>
-  <div class="field">Weekly target per muscle
-    <div class="range"><input id="min" type="number" min="${MIN_TARGET}" max="${MAX_TARGET}" value="${settings.min}" aria-label="Minimum weekly sets"> to <input id="max" type="number" min="${MIN_TARGET}" max="${MAX_TARGET}" value="${settings.max}" aria-label="Maximum weekly sets"> sets</div>
-  </div>
+  <label class="field">Training intensity
+    <select id="intensity">${intensity}</select>
+    <span class="hint">Shading each muscle against ${settings.min} to ${settings.max} sets a week.<br>Most research on muscle growth lands in the 10 to 20 range.</span>
+  </label>
+  ${range}
   <div class="actions">
     <button class="btn" data-action="template">Load starter program</button>
     <button class="btn" data-action="clear">Clear</button>
