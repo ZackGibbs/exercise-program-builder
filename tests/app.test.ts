@@ -64,8 +64,12 @@ describe("settings", () => {
 
   test("raising the minimum above the maximum drags the maximum along", () => {
     mount(root);
+    const intensity = root.querySelector<HTMLSelectElement>("#intensity");
+    if (!intensity) throw new Error("no #intensity");
+    intensity.value = "custom";
+    intensity.dispatchEvent(new Event("change", { bubbles: true }));
     const min = root.querySelector<HTMLInputElement>("#min");
-    if (!min) throw new Error("no #min");
+    if (!min) throw new Error("no #min: custom should reveal the number inputs");
     min.value = "25";
     min.dispatchEvent(new Event("change", { bubbles: true }));
     expect(root.querySelector<HTMLInputElement>("#max")?.value).toBe("25");

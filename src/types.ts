@@ -6,6 +6,8 @@ export type View = "front" | "back";
 /** Which body the map draws. Both figures carry exactly the same regions. */
 export type Figure = "male" | "female";
 export type Status = "none" | "low" | "good" | "high";
+/** What someone is training for. Picks the weekly target; "custom" lets them set it. */
+export type Intensity = "build" | "maintain" | "push" | "custom";
 
 export interface Group {
   id: string;
@@ -84,6 +86,12 @@ export interface Settings {
   figure: Figure;
   /** A goal id from data/goals.json. */
   goal: string;
+  /**
+   * Which preset set `min` and `max`, or "custom" when the numbers are the
+   * user's own. Optional in stored state: anything unrecognised reads as
+   * "build", which is what keeps STATE_VERSION at 4.
+   */
+  intensity: Intensity;
 }
 
 export interface AppState extends Settings {
