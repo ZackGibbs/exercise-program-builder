@@ -1,0 +1,82 @@
+import type { Catalog } from "../data/catalog.ts";
+import type { Family, Link } from "../types.ts";
+import { escapeHtml } from "./html.ts";
+
+const MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/** `2026-11-07` as `7 Nov 2026`. Anything else returns "", so no label is drawn. */
+function readableDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return "";
+  const [, year, month, day] = match;
+  const name = MONTHS[Number(month) - 1];
+  if (!name) return "";
+  return `${Number(day)} ${name} ${year}`;
+}
+
+function groupNames(regionIds: string[], catalog: Catalog): string[] {
+  const names: string[] = [];
+  for (const regionId of regionIds) {
+    const group = catalog.groupById.get(catalog.regionById.get(regionId)?.group ?? "");
+    // Lower case: these land mid-sentence, and the copy rules are sentence case.
+    const name = group ? group.name.charAt(0).toLowerCase() + group.name.slice(1) : "";
+    if (name && !names.includes(name)) names.push(name);
+  }
+  return names;
+}
+
+function joinNames(names: string[]): string {
+  if (names.length <= 1) return names[0] ?? "";
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+/**
+ * One plain sentence naming the muscles a family trains. Generated from the
+ * mapping rather than written per exercise, so adding a family needs no copy.
+ */
+export function muscleSentence(family: Family, catalog: Catalog): string {
+  const primary = groupNames(family.primary_regions, catalog);
+  const secondary = groupNames(family.secondary_regions, catalog).filter(
+    (name) => !primary.includes(name),
+  );
+  if (primary.length === 0) return "";
+  const helpers = secondary.length > 0 ? `, with ${joinNames(secondary)} helping` : "";
+  return `Trains ${joinNames(primary)}${helpers}.`;
+}
+
+function linkMarkup(link: Link, familyId: string): string {
+  const when = readableDate(link.verified_on);
+  const checked = when ? `<span class="when">Verified ${escapeHtml(when)}</span>` : "";
+  return `<li><a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" data-action="outbound" data-f="${escapeHtml(familyId)}">${escapeHtml(link.title)}</a>
+    <span class="src">${escapeHtml(link.source)}</span>${checked}</li>`;
+}
+
+/**
+ * The how-to for one family: what it trains, then the approved links.
+ *
+ * The sentence needs no approval and is useful on its own, so a family with no
+ * link still opens something worth reading. Only the links section is
+ * conditional, and a row never shows a guess.
+ */
+export function howToMarkup(familyId: string | null, catalog: Catalog): string {
+  if (familyId === null) {
+    return `<h3>How to do it</h3><p class="meta">Choose How on an exercise to see what it trains and where to learn the movement.</p>`;
+  }
+
+  const family = catalog.familyById.get(familyId);
+  if (!family) {
+    return `<h3>How to do it</h3><p class="meta">That exercise is not in the data.</p>`;
+  }
+
+  const links = family.links
+    .map((link) => linkMarkup(link, family.id))
+    .join("");
+
+  return `<h3>How to do it</h3>
+    <p>${escapeHtml(muscleSentence(family, catalog))}</p>
+    <p class="meta">Reps: ${escapeHtml(family.reps)}. The map outlines what it works.</p>
+    ${links ? `<ul class="links">${links}</ul>` : `<p class="meta">No form link has been checked and approved for this one yet.</p>`}`;
+}

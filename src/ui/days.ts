@@ -52,6 +52,7 @@ function rowMarkup(
       <span class="sets"><button class="mini" data-action="sets" ${where} data-delta="-1" aria-label="One fewer set"${fewer}>&minus;</button><b>${entry.sets}</b><button class="mini" data-action="sets" ${where} data-delta="1" aria-label="One more set"${more}>+</button></span>
       <button class="mini" data-action="step" ${where} data-dir="-1"${easier}>Easier</button>
       <button class="mini" data-action="step" ${where} data-dir="1"${harder}>Harder</button>
+      <button class="mini" data-action="howto" data-f="${escapeHtml(family.id)}">How</button>
     </div>
   </li>`;
 }

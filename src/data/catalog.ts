@@ -143,6 +143,10 @@ function parseFamily(raw: unknown, what: string): Family {
     mapping_status: asString(o.mapping_status, `${what}.mapping_status`),
     core_lift:
       o.core_lift === undefined ? false : asBoolean(o.core_lift, `${what}.core_lift`),
+    links:
+      o.links === undefined
+        ? []
+        : asArray(o.links, `${what}.links`).map((l, i) => parseLink(l, `${what}.links[${i}]`)),
     variations: asArray(o.variations, `${what}.variations`).map((v, i) =>
       parseVariation(v, `${what}.variations[${i}]`),
     ),

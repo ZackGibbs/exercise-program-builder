@@ -23,6 +23,7 @@ import {
 import { controlsMarkup } from "./ui/controls.ts";
 import { dayColumnsMarkup } from "./ui/days.ts";
 import { frequencyMarkup } from "./ui/frequency.ts";
+import { howToMarkup } from "./ui/howto.ts";
 import { renderFigures } from "./ui/map.ts";
 import { detailMarkup, gapsMarkup, legendMarkup, summaryMarkup } from "./ui/panel.ts";
 import { emailCaptureMarkup, submitEmail } from "./ui/emailCapture.ts";
@@ -47,6 +48,7 @@ function shellMarkup(): string {
       <div class="legend" id="legend"></div>
       <p class="summary" id="summary"></p>
       <div class="block" id="frequency"></div>
+      <div class="block" id="howto"></div>
       <div class="block" id="detail"></div>
       <div class="block" id="gaps"></div>
       <div class="block">
@@ -82,6 +84,7 @@ export function mount(root: HTMLElement): void {
 
   let selectedRegion: string | null = null;
   let hoveredFamily: string | null = null;
+  let howToFamily: string | null = null;
 
   root.innerHTML = shellMarkup();
   const part = (id: string): HTMLElement => {
@@ -125,9 +128,10 @@ export function mount(root: HTMLElement): void {
     renderFigures(figures, catalog, volumes, state, {
       view: "front",
       selectedRegion,
-      hoveredFamily,
+      hoveredFamily: howToFamily ?? hoveredFamily,
     });
     part("legend").innerHTML = legendMarkup();
+    part("howto").innerHTML = howToMarkup(howToFamily, catalog);
     part("summary").textContent = summaryMarkup(volumes, catalog, state);
     part("frequency").innerHTML = frequencyMarkup(state.program, catalog);
     part("detail").innerHTML = detailMarkup(selectedRegion, volumes, catalog, state, state.program);
@@ -255,6 +259,15 @@ export function mount(root: HTMLElement): void {
         track("gap_fixed", { group: button.getAttribute("data-group") ?? "" });
         break;
       }
+      case "howto": {
+        const familyId = button.getAttribute("data-f");
+        howToFamily = howToFamily === familyId ? null : familyId;
+        renderPanel();
+        return;
+      }
+      case "outbound":
+        track("outbound_link_clicked", { family: button.getAttribute("data-f") ?? "" });
+        return;
       case "copy":
         copyProgram();
         return;

@@ -1,0 +1,29 @@
+{
+  "_note": "Staging only. This file is NOT loaded by the app. Candidates are fetched and confirmed live, recorded with the date they were checked, then shown to Zack. Only links he approves move into data/exercises.json. Never add a URL here that has not been fetched. Allowlist (SPEC.md): NSCA exercise technique videos, ExRx.net, Stronger By Science, Squat University, Alan Thrall, Jeff Nippard. Links are per family, one or two each.",
+  "candidates": {
+    "squat": [],
+    "lunge": [],
+    "hinge": [],
+    "hipthrust": [],
+    "backext": [],
+    "hpush": [],
+    "incline": [],
+    "dip": [],
+    "fly": [],
+    "vpush": [],
+    "vpull": [],
+    "hpull": [],
+    "latraise": [],
+    "reardelt": [],
+    "curl": [],
+    "triext": [],
+    "legcurl": [],
+    "legext": [],
+    "calf": [],
+    "adductor": [],
+    "antiext": [],
+    "antirot": [],
+    "trunkflex": [],
+    "carry": []
+  }
+}
