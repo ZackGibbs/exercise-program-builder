@@ -37,7 +37,7 @@ function isLevel(value: unknown): value is Level {
 }
 
 function isEquipment(value: unknown): value is EquipmentChoice {
-  return value === "full" || value === "db" || value === "bw";
+  return value === "full" || value === "db" || value === "bw" || value === "speediance";
 }
 
 function isFigure(value: unknown): value is Figure {
