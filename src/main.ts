@@ -370,6 +370,34 @@ export function mount(root: HTMLElement): void {
     }
   });
 
+  /**
+   * The same outline from the keyboard. SPEC.md says hovering or focusing an
+   * exercise shows what it trains, and only the pointer half was wired, so a
+   * keyboard user tabbing a day column saw nothing move.
+   *
+   * focusin, not focus, because focus does not bubble. Moving between two
+   * controls in one row lands on the same family and re-renders nothing.
+   */
+  days.addEventListener("focusin", (event) => {
+    const row = (event.target as Element | null)?.closest?.(".item");
+    const familyId = row?.getAttribute("data-f") ?? null;
+    if (familyId !== hoveredFamily) {
+      hoveredFamily = familyId;
+      renderPanel();
+    }
+  });
+
+  days.addEventListener("focusout", (event) => {
+    // Leaving one control for another inside the columns is not leaving: the
+    // focusin that follows decides. Only a destination outside clears.
+    const to = (event as FocusEvent).relatedTarget as Node | null;
+    if (to && days.contains(to)) return;
+    if (hoveredFamily !== null) {
+      hoveredFamily = null;
+      renderPanel();
+    }
+  });
+
   render();
 }
 
