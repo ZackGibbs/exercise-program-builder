@@ -1,4 +1,4 @@
-import type { Goal, Settings } from "../types.ts";
+import type { Goal, PlacementQuestion, Settings } from "../types.ts";
 import { escapeHtml } from "./html.ts";
 import { MAX_TARGET, MIN_TARGET } from "../state/store.ts";
 import { loadCatalog } from "../data/catalog.ts";
@@ -34,7 +34,42 @@ function option(value: string, label: string, selected: boolean): string {
   return `<option value="${escapeHtml(value)}"${selected ? " selected" : ""}>${escapeHtml(label)}</option>`;
 }
 
-export function controlsMarkup(settings: Settings, goals: Goal[] = loadCatalog().goals): string {
+/**
+ * SPEC.md's placement questions. The starting level dropdown stays above as the
+ * quick default, so this is strictly an override: a question left unanswered
+ * changes nothing at all, and answering one moves only that one exercise.
+ *
+ * Folded into a details element because seven questions above the program would
+ * bury the controls that most people actually touch.
+ */
+function placementMarkup(settings: Settings, questions: PlacementQuestion[]): string {
+  if (questions.length === 0) return "";
+  const answered = questions.filter((q) => settings.placement?.[q.family]).length;
+  const fields = questions
+    .map((question) => {
+      const chosen = settings.placement?.[question.family] ?? "";
+      const options = [
+        option("", "Use my starting level", chosen === ""),
+        ...question.answers.map((a) => option(a.variation, a.label, a.variation === chosen)),
+      ].join("");
+      return `<label class="field">${escapeHtml(question.ask)}
+      <select data-action="place" data-f="${escapeHtml(question.family)}">${options}</select>
+    </label>`;
+    })
+    .join("");
+
+  return `<details class="placement"${answered > 0 ? " open" : ""}>
+    <summary>Place yourself lift by lift${answered > 0 ? ` (${answered} answered)` : ""}</summary>
+    <p class="hint">Answer any of these to set where a lift starts. Anything you skip uses your starting level, as it does now.</p>
+    <div class="controls">${fields}</div>
+  </details>`;
+}
+
+export function controlsMarkup(
+  settings: Settings,
+  goals: Goal[] = loadCatalog().goals,
+  questions: PlacementQuestion[] = loadCatalog().placementQuestions,
+): string {
   const days = DAY_COUNTS.map(
     (n) =>
       `<button data-action="days" data-n="${n}" aria-pressed="${settings.days === n}">${n}</button>`,
@@ -95,5 +130,6 @@ export function controlsMarkup(settings: Settings, goals: Goal[] = loadCatalog()
     <button class="btn" data-action="template">Load starter program</button>
     <button class="btn" data-action="clear">Clear</button>
   </div>
-</section>`;
+</section>
+${placementMarkup(settings, questions)}`;
 }

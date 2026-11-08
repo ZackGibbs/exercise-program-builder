@@ -10,8 +10,10 @@ function tokens(selector: string): Record<string, string> {
   if (at < 0) throw new Error(`no rule for ${selector}`);
   const body = css.slice(css.indexOf("{", at) + 1, css.indexOf("}", at));
   const out: Record<string, string> = {};
-  for (const [, name, value] of body.matchAll(/(--[a-z-]+)\s*:\s*([^;]+);/g)) {
-    out[name] = value.trim();
+  for (const match of body.matchAll(/(--[a-z-]+)\s*:\s*([^;]+);/g)) {
+    const name = match[1];
+    const value = match[2];
+    if (name && value !== undefined) out[name] = value.trim();
   }
   return out;
 }

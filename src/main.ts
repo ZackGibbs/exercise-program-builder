@@ -1,6 +1,6 @@
 import "./styles.css";
 import { loadCatalog } from "./data/catalog.ts";
-import { remapProgram, stepVariation } from "./model/ladder.ts";
+import { remapPlacement, remapProgram, stepVariation } from "./model/ladder.ts";
 import {
   addExercise,
   buildFromGoal,
@@ -396,6 +396,17 @@ export function mount(root: HTMLElement): void {
       const next = clampTarget(state, target.id, Number((target as HTMLInputElement).value));
       state.min = next.min;
       state.max = next.max;
+    } else if (target.getAttribute("data-action") === "place") {
+      const familyId = target.getAttribute("data-f");
+      const value = (target as HTMLSelectElement).value;
+      if (!familyId) return;
+      const next = { ...state.placement };
+      // The empty option means "use my starting level", which is an absent key
+      // rather than a stored empty string: the state should hold no answer.
+      if (value === "") delete next[familyId];
+      else next[familyId] = value;
+      state.placement = next;
+      state.program = remapPlacement(state.program, catalog, state, familyId);
     } else {
       return;
     }

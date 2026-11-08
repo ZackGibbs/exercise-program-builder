@@ -37,6 +37,7 @@ describe("defaults", () => {
       figure: "male",
       goal: "general",
       intensity: "build",
+      placement: {},
     });
   });
 });

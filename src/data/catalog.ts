@@ -2,6 +2,7 @@ import equipmentJson from "../../data/equipment.json";
 import musclesJson from "../../data/muscles.json";
 import exercisesJson from "../../data/exercises.json";
 import goalsJson from "../../data/goals.json";
+import placementJson from "../../data/placement.json";
 import templatesJson from "../../data/templates.json";
 import type {
   Affiliate,
@@ -11,6 +12,8 @@ import type {
   Goal,
   Group,
   Link,
+  PlacementAnswer,
+  PlacementQuestion,
   Region,
   Variation,
   View,
@@ -38,6 +41,8 @@ export interface Catalog {
   goalById: Map<string, Goal>;
   equipment: Equipment[];
   equipmentById: Map<string, Equipment>;
+  /** SPEC.md's placement questions, one per core lift. */
+  placementQuestions: PlacementQuestion[];
   groupOfRegion(regionId: string): Group;
   regionsOfGroup(groupId: string): Region[];
   variationById(familyId: string, variationId: string): Variation | undefined;
@@ -152,6 +157,25 @@ function parseVariation(raw: unknown, what: string): Variation {
   };
 }
 
+function parseAnswer(raw: unknown, what: string): PlacementAnswer {
+  const o = asRecord(raw, what);
+  return {
+    label: asString(o.label, `${what}.label`),
+    variation: asString(o.variation, `${what}.variation`),
+  };
+}
+
+function parseQuestion(raw: unknown, what: string): PlacementQuestion {
+  const o = asRecord(raw, what);
+  return {
+    family: asString(o.family, `${what}.family`),
+    ask: asString(o.ask, `${what}.ask`),
+    answers: asArray(o.answers, `${what}.answers`).map((a, i) =>
+      parseAnswer(a, `${what}.answers[${i}]`),
+    ),
+  };
+}
+
 function parseFamily(raw: unknown, what: string): Family {
   const o = asRecord(raw, what);
   return {
@@ -251,6 +275,7 @@ export function buildCatalog(raw: {
   templates: unknown;
   goals?: unknown;
   equipment?: unknown;
+  placement?: unknown;
 }): Catalog {
   const muscles = asRecord(raw.muscles, "muscles file");
   const groups = asArray(muscles.groups, "muscles.groups").map((g, i) =>
@@ -332,6 +357,27 @@ export function buildCatalog(raw: {
   requireUnique(equipment.map((e) => e.id), "equipment");
   const equipmentById = new Map(equipment.map((e) => [e.id as string, e]));
 
+  const placementQuestions =
+    raw.placement === undefined
+      ? []
+      : asArray(asRecord(raw.placement, "placement file").questions, "placement.questions").map(
+          (q, i) => parseQuestion(q, `placement.questions[${i}]`),
+        );
+  requireUnique(placementQuestions.map((q) => q.family), "placement question");
+  for (const question of placementQuestions) {
+    const family = familyById.get(question.family);
+    if (!family) {
+      throw new CatalogError(`placement question names unknown family "${question.family}"`);
+    }
+    for (const answer of question.answers) {
+      if (!family.variations.some((v) => v.id === answer.variation)) {
+        throw new CatalogError(
+          `placement answer "${answer.label}" names unknown variation "${answer.variation}" on "${question.family}"`,
+        );
+      }
+    }
+  }
+
   const patternGroups: string[] = [];
   for (const family of families) {
     if (!patternGroups.includes(family.group)) patternGroups.push(family.group);
@@ -357,6 +403,7 @@ export function buildCatalog(raw: {
     goalById,
     equipment,
     equipmentById,
+    placementQuestions,
     groupOfRegion(regionId) {
       const region = regionById.get(regionId);
       if (!region) throw new CatalogError(`unknown region "${regionId}"`);
@@ -383,6 +430,7 @@ export function loadCatalog(): Catalog {
     templates: templatesJson,
     goals: goalsJson,
     equipment: equipmentJson,
+    placement: placementJson,
   });
   return cached;
 }

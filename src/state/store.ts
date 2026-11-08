@@ -35,6 +35,7 @@ export const DEFAULT_SETTINGS: Settings = {
   figure: "male",
   goal: "general",
   intensity: "build",
+  placement: {},
 };
 
 function isDayCount(value: unknown): value is DayCount {
@@ -80,6 +81,16 @@ export function sanitizeState(raw: unknown, catalog: Catalog): AppState | null {
   // Absent or unrecognised reads as the default rather than rejecting the whole
   // state: a program saved before this field existed must still load.
   const intensity: Intensity = isIntensity(stored.intensity) ? stored.intensity : "build";
+  // Answers naming data that is gone are dropped one by one, like program
+  // entries: one retired exercise must not cost someone their whole state.
+  const placement: Record<string, string> = {};
+  if (typeof stored.placement === "object" && stored.placement !== null
+      && !Array.isArray(stored.placement)) {
+    for (const [familyId, variationId] of Object.entries(stored.placement)) {
+      if (typeof variationId !== "string") continue;
+      if (catalog.variationById(familyId, variationId)) placement[familyId] = variationId;
+    }
+  }
   if (!Array.isArray(stored.program) || stored.program.length !== days) return null;
 
   const program: Program = [];
@@ -99,7 +110,10 @@ export function sanitizeState(raw: unknown, catalog: Catalog): AppState | null {
     program.push(day);
   }
 
-  return { version: STATE_VERSION, days, equipment, level, min, max, figure, goal, intensity, program };
+  return {
+    version: STATE_VERSION,
+    days, equipment, level, min, max, figure, goal, intensity, placement, program,
+  };
 }
 
 /** Stored state, or null when there is none, it is unreadable, or it is invalid. */

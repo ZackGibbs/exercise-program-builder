@@ -12,6 +12,7 @@ export const settings: Settings = {
   figure: "male",
   goal: "general",
   intensity: "build",
+  placement: {},
 };
 
 export function family(id: string) {

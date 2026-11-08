@@ -5,6 +5,7 @@ import type {
   Family,
   Level,
   Program,
+  Settings,
   Variation,
 } from "../types.ts";
 
@@ -39,6 +40,27 @@ export function pickVariation(
   if (rungs.length === 0) return null;
   const index = Math.min(rungs.length - 1, Math.round(((rungs.length - 1) * (level - 1)) / 2));
   return rungs[index] ?? null;
+}
+
+/**
+ * The rung someone should start on: their own answer to this family's placement
+ * question when they gave one, otherwise the level dropdown as before.
+ *
+ * An answer naming a rung this equipment cannot reach is moved to the nearest
+ * rung it can, and an answer naming data that is no longer there is ignored
+ * rather than costing a program. Both make answering safe to leave in place
+ * while the catalog and the equipment setting change around it.
+ */
+export function placeVariation(family: Family, settings: Settings): Variation | null {
+  const chosen = settings.placement?.[family.id];
+  if (chosen && family.variations.some((v) => v.id === chosen)) {
+    const reachable = remapVariation(family, settings.equipment, chosen);
+    if (reachable !== null) {
+      return family.variations.find((v) => v.id === reachable) ?? null;
+    }
+    return null;
+  }
+  return pickVariation(family, settings.equipment, settings.level);
 }
 
 /** Whether Easier (dir -1) or Harder (dir 1) has anywhere to go. */
@@ -98,6 +120,29 @@ export function remapVariation(
     }
   }
   return best.id;
+}
+
+/**
+ * Move every entry of one family onto the rung that family is now placed at.
+ *
+ * Only that family is touched: answering one placement question must not
+ * reshuffle the rest of someone's week. An entry whose family has no reachable
+ * rung is left exactly as it was rather than dropped, because the user asked a
+ * question about placement, not to lose an exercise.
+ */
+export function remapPlacement(
+  program: Program,
+  catalog: Catalog,
+  settings: Settings,
+  familyId: string,
+): Program {
+  const family = catalog.familyById.get(familyId);
+  if (!family) return program;
+  const placed = placeVariation(family, settings);
+  if (!placed) return program;
+  return program.map((day) =>
+    day.map((item) => (item.family === familyId ? { ...item, variation: placed.id } : item)),
+  );
 }
 
 /**

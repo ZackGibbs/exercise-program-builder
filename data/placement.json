@@ -1,0 +1,74 @@
+{
+  "_note": "SPEC.md's placement questions. One question per core lift, each answer naming a rung on that family's ladder by variation id rather than by a level, so inserting a rung later cannot silently move an answer someone already gave. Answering is optional: the starting level dropdown stays the quick default and an unanswered family is picked exactly as before. Questions ask what someone already does, never what they should do, and say nothing about pain, injury or readiness.",
+  "questions": [
+    {
+      "family": "squat",
+      "ask": "How do you squat now?",
+      "answers": [
+        { "label": "Not yet, or bodyweight only", "variation": "bodyweight-squat" },
+        { "label": "Holding a dumbbell or kettlebell", "variation": "goblet-squat" },
+        { "label": "On a machine", "variation": "leg-press" },
+        { "label": "With a barbell", "variation": "barbell-back-squat" }
+      ]
+    },
+    {
+      "family": "hinge",
+      "ask": "How do you deadlift or hinge now?",
+      "answers": [
+        { "label": "Not yet", "variation": "single-leg-hip-hinge" },
+        { "label": "With dumbbells", "variation": "dumbbell-romanian-deadlift" },
+        { "label": "With a hex bar", "variation": "hex-bar-deadlift" },
+        { "label": "With a barbell from the floor", "variation": "conventional-deadlift" }
+      ]
+    },
+    {
+      "family": "hpush",
+      "ask": "What do you press lying down?",
+      "answers": [
+        { "label": "Push-ups with my hands raised", "variation": "incline-push-up" },
+        { "label": "Full push-ups on the floor", "variation": "push-up" },
+        { "label": "Dumbbells on a bench", "variation": "dumbbell-bench-press" },
+        { "label": "A barbell on a bench", "variation": "barbell-bench-press" }
+      ]
+    },
+    {
+      "family": "incline",
+      "ask": "How do you press on an incline?",
+      "answers": [
+        { "label": "Not yet", "variation": "decline-push-up" },
+        { "label": "With dumbbells", "variation": "incline-dumbbell-press" },
+        { "label": "With a barbell", "variation": "incline-barbell-press" }
+      ]
+    },
+    {
+      "family": "vpull",
+      "ask": "How many strict pull-ups can you do?",
+      "answers": [
+        { "label": "None yet", "variation": "band-assisted-pull-up" },
+        { "label": "None, but I can lower myself under control", "variation": "eccentric-pull-up" },
+        { "label": "1 to 4", "variation": "chin-up" },
+        { "label": "5 to 10", "variation": "pull-up" },
+        { "label": "More than 10", "variation": "weighted-pull-up" }
+      ]
+    },
+    {
+      "family": "hpull",
+      "ask": "How do you row?",
+      "answers": [
+        { "label": "Not yet, or on a bar with my body upright", "variation": "inverted-row-high-bar" },
+        { "label": "On a bar with my body close to horizontal", "variation": "inverted-row-low-bar" },
+        { "label": "With a dumbbell", "variation": "one-arm-dumbbell-row" },
+        { "label": "With a barbell", "variation": "barbell-row" }
+      ]
+    },
+    {
+      "family": "dip",
+      "ask": "How many dips can you do?",
+      "answers": [
+        { "label": "None yet", "variation": "band-assisted-dip" },
+        { "label": "1 to 8", "variation": "parallel-bar-dip" },
+        { "label": "More than 8", "variation": "weighted-dip" }
+      ]
+    }
+  ]
+}
