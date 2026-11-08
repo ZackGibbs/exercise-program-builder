@@ -34,13 +34,16 @@ function rowMarkup(
   const where = `data-d="${day}" data-i="${index}"`;
   const fewer = entry.sets <= MIN_SETS ? " disabled" : "";
   const more = entry.sets >= MAX_SETS ? " disabled" : "";
+  const core = family.core_lift ? " core" : "";
+  const badge = family.core_lift ? `<span class="badge">Core lift</span>` : "";
   const easier = canStep(family, settings.equipment, entry.variation, -1) ? "" : " disabled";
   const harder = canStep(family, settings.equipment, entry.variation, 1) ? "" : " disabled";
 
-  return `<li class="item" data-f="${escapeHtml(family.id)}">
+  return `<li class="item${core}" data-f="${escapeHtml(family.id)}">
     <div class="row">
       <div>
         <div class="name">${escapeHtml(name)}</div>
+        ${badge}
         <div class="meta">${plural(entry.sets, "set")} of ${escapeHtml(family.reps)}</div>
       </div>
       <button class="remove" data-action="remove" ${where} aria-label="Remove ${escapeHtml(name.toLowerCase())}">&times;</button>

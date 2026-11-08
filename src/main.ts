@@ -57,6 +57,7 @@ function shellMarkup(): string {
           <p>Each exercise adds a full set to the muscle groups it trains directly and half a set to the groups it trains indirectly, a fractional-counting approach used in recent training-volume research. An exercise counts once per muscle group, however many regions of that group it works.</p>
           <p>The default target of 10 to 20 weekly sets per muscle reflects the dose-response findings summarized by Schoenfeld, Ogborn and Krieger (2017). Newer lifters often grow well on less, so adjust the target to fit you.</p>
           <p>Muscle mappings are hand-curated from general exercise science and still need per-exercise citations.</p>
+          <p>Exercises marked <b>Core lift</b> are the compound patterns with the most research behind them, and they make sensible defaults to build a week around. The mark does not say they suit you better than the alternatives, or that swapping one out is a mistake. Treat it as a starting point, not a ranking.</p>
         </details>
         <p class="note">General education, not medical advice.</p>
       </div>

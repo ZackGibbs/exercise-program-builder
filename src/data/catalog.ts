@@ -141,6 +141,8 @@ function parseFamily(raw: unknown, what: string): Family {
     secondary_regions: asStringArray(o.secondary_regions, `${what}.secondary_regions`),
     citations: asStringArray(o.citations, `${what}.citations`),
     mapping_status: asString(o.mapping_status, `${what}.mapping_status`),
+    core_lift:
+      o.core_lift === undefined ? false : asBoolean(o.core_lift, `${what}.core_lift`),
     variations: asArray(o.variations, `${what}.variations`).map((v, i) =>
       parseVariation(v, `${what}.variations[${i}]`),
     ),
