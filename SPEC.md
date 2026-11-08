@@ -1,7 +1,7 @@
 # Program builder: v1 spec
 
 ## What it is
-A free, no-login web app where someone builds a 1 to 4 day per week strength program from a curated library of movements, sees a detailed front and back muscle map shade by weekly training volume, gets one-click fixes for gaps, follows links to vetted form explainers for every movement, and copies the finished program as plain text.
+A free, no-login web app where someone builds a 1 to 5 day per week strength program from a curated library of movements, sees a detailed front and back muscle map shade by weekly training volume, gets one-click fixes for gaps, follows links to vetted form explainers for every movement, and copies the finished program as plain text.
 
 ## Who it is for
 People who lift or want to start, who want a sensible program without paying a coach, and who want to understand why it is built the way it is.
