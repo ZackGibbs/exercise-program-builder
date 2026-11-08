@@ -1,5 +1,5 @@
 {
-  "_note": "Variations are ordered easiest to hardest (the progression ladder). links: [{title, url, source, type: video|article, verified_on}] and must be verified live and approved by Zack; never invent URLs. Equipment codes: bw, band, db, bb, machine, cable.",
+  "_note": "Variations are ordered easiest to hardest (the progression ladder). links: [{title, url, source, type: video|article, verified_on}] and must be verified live and approved by Zack; never invent URLs. Equipment codes: bw, band, db, bb, machine, cable. core_lift marks the well evidenced compound patterns the week is built around; it is hand-curated and not yet traced to a citation, so treat it as draft. It is a label only and changes no program and no volume.",
   "families": [
     {
       "id": "squat",
@@ -17,6 +17,7 @@
       ],
       "citations": [],
       "mapping_status": "draft: hand-curated, needs citations",
+      "core_lift": true,
       "variations": [
         {
           "id": "bodyweight-squat",
@@ -116,6 +117,7 @@
       ],
       "citations": [],
       "mapping_status": "draft: hand-curated, needs citations",
+      "core_lift": true,
       "variations": [
         {
           "id": "single-leg-hip-hinge",
@@ -239,6 +241,7 @@
       ],
       "citations": [],
       "mapping_status": "draft: hand-curated, needs citations",
+      "core_lift": true,
       "variations": [
         {
           "id": "incline-push-up",
@@ -286,6 +289,7 @@
       ],
       "citations": [],
       "mapping_status": "draft: hand-curated, needs citations",
+      "core_lift": true,
       "variations": [
         {
           "id": "decline-push-up",
@@ -326,6 +330,7 @@
       ],
       "citations": [],
       "mapping_status": "draft: hand-curated, needs citations",
+      "core_lift": true,
       "variations": [
         {
           "id": "band-assisted-dip",
@@ -434,6 +439,7 @@
       ],
       "citations": [],
       "mapping_status": "draft: hand-curated, needs citations",
+      "core_lift": true,
       "variations": [
         {
           "id": "band-assisted-pull-up",
@@ -490,6 +496,7 @@
       ],
       "citations": [],
       "mapping_status": "draft: hand-curated, needs citations",
+      "core_lift": true,
       "variations": [
         {
           "id": "inverted-row-high-bar",

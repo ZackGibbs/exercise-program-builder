@@ -52,6 +52,12 @@ export interface Goal {
 export interface Family {
   id: string;
   group: string;
+  /**
+   * A well evidenced compound pattern the week is built around. Flagged on the
+   * family, not the rung, so the badge survives whichever variation the level
+   * picks. Labelling only: it changes no program and no volume.
+   */
+  core_lift: boolean;
   reps: string;
   primary_regions: string[];
   secondary_regions: string[];
