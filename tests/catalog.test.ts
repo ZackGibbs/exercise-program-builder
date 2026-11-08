@@ -37,7 +37,7 @@ describe("the shipped data", () => {
     const c = loadCatalog();
     expect(c.groups).toHaveLength(19);
     expect(c.regions).toHaveLength(30);
-    expect(c.families).toHaveLength(23);
+    expect(c.families).toHaveLength(24);
     expect(c.patternGroups).toEqual([
       "Squat and lunge", "Hinge", "Push", "Pull", "Shoulders",
       "Arms", "Leg accessories", "Core and carries",

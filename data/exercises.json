@@ -74,6 +74,12 @@
           "links": []
         },
         {
+          "id": "walking-lunge",
+          "name": "Walking lunge",
+          "equipment": "db",
+          "links": []
+        },
+        {
           "id": "dumbbell-reverse-lunge",
           "name": "Dumbbell reverse lunge",
           "equipment": "db",
@@ -569,9 +575,21 @@
           "links": []
         },
         {
+          "id": "hammer-curl",
+          "name": "Hammer curl",
+          "equipment": "db",
+          "links": []
+        },
+        {
           "id": "incline-dumbbell-curl",
           "name": "Incline dumbbell curl",
           "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "preacher-curl",
+          "name": "Preacher curl",
+          "equipment": "bb",
           "links": []
         },
         {
@@ -825,6 +843,52 @@
         {
           "id": "cable-pallof-press",
           "name": "Cable Pallof press",
+          "equipment": "cable",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "trunkflex",
+      "group": "Core and carries",
+      "reps": "8–15",
+      "primary_regions": [
+        "rectus_abdominis"
+      ],
+      "secondary_regions": [
+        "obliques",
+        "rectus_femoris"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "crunch",
+          "name": "Crunch",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "hanging-knee-raise",
+          "name": "Hanging knee raise",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "hanging-leg-raise",
+          "name": "Hanging leg raise",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "weighted-sit-up",
+          "name": "Weighted sit-up",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "cable-crunch",
+          "name": "Cable crunch",
           "equipment": "cable",
           "links": []
         }
