@@ -13,12 +13,14 @@ export const EQUIPMENT_SETS: Record<EquipmentChoice, EquipmentCode[]> = {
   full: ["bw", "band", "db", "bb", "machine", "cable"],
   db: ["bw", "band", "db"],
   bw: ["bw", "band"],
+  speediance: ["bw", "band", "cable"],
 };
 
 export const EQUIPMENT_NAMES: Record<EquipmentChoice, string> = {
   full: "full gym",
   db: "dumbbells and bands",
   bw: "bodyweight and bands",
+  speediance: "cable gym or Speediance",
 };
 
 /** The family's variations that the equipment allows, still easiest to hardest. */

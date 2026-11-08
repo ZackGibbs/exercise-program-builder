@@ -12,6 +12,7 @@ const FIGURE_OPTIONS: Array<[Settings["figure"], string]> = [
 
 const EQUIPMENT_OPTIONS: Array<[Settings["equipment"], string]> = [
   ["full", "Full gym"],
+  ["speediance", "Cable gym or Speediance"],
   ["db", "Dumbbells and bands"],
   ["bw", "Bodyweight and bands"],
 ];

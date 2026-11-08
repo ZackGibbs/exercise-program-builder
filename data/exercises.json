@@ -31,6 +31,12 @@
           "links": []
         },
         {
+          "id": "cable-squat",
+          "name": "Cable squat",
+          "equipment": "cable",
+          "links": []
+        },
+        {
           "id": "leg-press",
           "name": "Leg press",
           "equipment": "machine",
@@ -118,6 +124,12 @@
           "links": []
         },
         {
+          "id": "cable-romanian-deadlift",
+          "name": "Cable Romanian deadlift",
+          "equipment": "cable",
+          "links": []
+        },
+        {
           "id": "dumbbell-romanian-deadlift",
           "name": "Dumbbell Romanian deadlift",
           "equipment": "db",
@@ -168,6 +180,12 @@
           "id": "dumbbell-hip-thrust",
           "name": "Dumbbell hip thrust",
           "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "cable-hip-thrust",
+          "name": "Cable hip thrust",
+          "equipment": "cable",
           "links": []
         },
         {
@@ -241,6 +259,12 @@
           "links": []
         },
         {
+          "id": "cable-chest-press",
+          "name": "Cable chest press",
+          "equipment": "cable",
+          "links": []
+        },
+        {
           "id": "barbell-bench-press",
           "name": "Barbell bench press",
           "equipment": "bb",
@@ -267,6 +291,12 @@
           "id": "decline-push-up",
           "name": "Decline push-up",
           "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "cable-incline-press",
+          "name": "Cable incline press",
+          "equipment": "cable",
           "links": []
         },
         {
@@ -368,6 +398,12 @@
           "links": []
         },
         {
+          "id": "cable-overhead-press",
+          "name": "Cable overhead press",
+          "equipment": "cable",
+          "links": []
+        },
+        {
           "id": "dumbbell-overhead-press",
           "name": "Dumbbell overhead press",
           "equipment": "db",
@@ -409,6 +445,12 @@
           "id": "lat-pulldown",
           "name": "Lat pulldown",
           "equipment": "machine",
+          "links": []
+        },
+        {
+          "id": "cable-lat-pulldown",
+          "name": "Cable lat pulldown",
+          "equipment": "cable",
           "links": []
         },
         {
