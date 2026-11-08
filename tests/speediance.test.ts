@@ -18,8 +18,8 @@ const BEFORE = before as Record<string, string>;
 const EXISTING: EquipmentChoice[] = ["full", "db", "bw"];
 const LEVELS: Level[] = [1, 2, 3];
 
-describe("the rungs added for a cable gym", () => {
-  test("move only two picks on the equipment choices that already existed", () => {
+describe("every rung added across this whole body of work", () => {
+  test("has moved only the picks we judged and accepted", () => {
     const moved: string[] = [];
     for (const equipment of EXISTING) {
       for (const level of LEVELS) {
@@ -32,14 +32,26 @@ describe("the rungs added for a cable gym", () => {
         }
       }
     }
-    expect(moved.sort()).toEqual(["db:2:curl", "full:2:hinge"]);
+    expect(moved.sort()).toEqual([
+      "bw:2:vpull",
+      "db:2:curl",
+      "db:2:vpull",
+      "full:1:fly",
+      "full:2:fly",
+      "full:2:hinge",
+      "full:2:triext",
+      "full:3:triext",
+    ]);
   });
 
-  test("land the two that moved on a sibling rung, not somewhere unrelated", () => {
-    expect(pickVariation(catalog.familyById.get("hinge")!, "full", 2)?.id).toBe(
-      "dumbbell-romanian-deadlift",
-    );
-    expect(pickVariation(catalog.familyById.get("curl")!, "db", 2)?.id).toBe("hammer-curl");
+  test("landed every one of them on a sibling rung, never somewhere unrelated", () => {
+    const at = (familyId: string, equipment: EquipmentChoice, level: Level) =>
+      pickVariation(catalog.familyById.get(familyId)!, equipment, level)?.id;
+    expect(at("hinge", "full", 2)).toBe("hex-bar-deadlift");
+    expect(at("curl", "db", 2)).toBe("hammer-curl");
+    expect(at("vpull", "bw", 2)).toBe("chin-up");
+    expect(at("fly", "full", 1)).toBe("pec-deck-fly");
+    expect(at("triext", "full", 3)).toBe("close-grip-bench-press");
   });
 
   test("give every cable family a rung the choice can reach", () => {

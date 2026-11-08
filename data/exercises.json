@@ -44,6 +44,12 @@
           "links": []
         },
         {
+          "id": "hack-squat",
+          "name": "Hack squat",
+          "equipment": "machine",
+          "links": []
+        },
+        {
           "id": "barbell-back-squat",
           "name": "Barbell back squat",
           "equipment": "bb",
@@ -138,8 +144,20 @@
           "links": []
         },
         {
+          "id": "hex-bar-deadlift",
+          "name": "Hex bar deadlift",
+          "equipment": "bb",
+          "links": []
+        },
+        {
           "id": "barbell-romanian-deadlift",
           "name": "Barbell Romanian deadlift",
+          "equipment": "bb",
+          "links": []
+        },
+        {
+          "id": "sumo-deadlift",
+          "name": "Sumo deadlift",
           "equipment": "bb",
           "links": []
         },
@@ -367,6 +385,12 @@
       "mapping_status": "draft: hand-curated, needs citations",
       "variations": [
         {
+          "id": "pec-deck-fly",
+          "name": "Pec deck fly",
+          "equipment": "machine",
+          "links": []
+        },
+        {
           "id": "dumbbell-fly",
           "name": "Dumbbell fly",
           "equipment": "db",
@@ -466,6 +490,12 @@
           "links": []
         },
         {
+          "id": "chin-up",
+          "name": "Chin-up",
+          "equipment": "bw",
+          "links": []
+        },
+        {
           "id": "pull-up",
           "name": "Pull-up",
           "equipment": "bw",
@@ -525,6 +555,45 @@
         {
           "id": "barbell-row",
           "name": "Barbell row",
+          "equipment": "bb",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "shrug",
+      "group": "Pull",
+      "reps": "8–15",
+      "primary_regions": [
+        "upper_traps"
+      ],
+      "secondary_regions": [
+        "forearm_flexors"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "band-shrug",
+          "name": "Band shrug",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "dumbbell-shrug",
+          "name": "Dumbbell shrug",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "cable-shrug",
+          "name": "Cable shrug",
+          "equipment": "cable",
+          "links": []
+        },
+        {
+          "id": "barbell-shrug",
+          "name": "Barbell shrug",
           "equipment": "bb",
           "links": []
         }
@@ -695,6 +764,12 @@
           "name": "Skull crusher",
           "equipment": "bb",
           "links": []
+        },
+        {
+          "id": "close-grip-bench-press",
+          "name": "Close grip bench press",
+          "equipment": "bb",
+          "links": []
         }
       ]
     },
@@ -716,6 +791,12 @@
           "id": "slider-leg-curl",
           "name": "Slider leg curl",
           "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "seated-leg-curl",
+          "name": "Seated leg curl",
+          "equipment": "machine",
           "links": []
         },
         {
@@ -758,7 +839,8 @@
       "group": "Leg accessories",
       "reps": "10–15",
       "primary_regions": [
-        "gastrocnemius"
+        "gastrocnemius",
+        "soleus"
       ],
       "secondary_regions": [
         "soleus"
@@ -782,6 +864,12 @@
           "id": "dumbbell-calf-raise",
           "name": "Dumbbell calf raise",
           "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "seated-calf-raise",
+          "name": "Seated calf raise",
+          "equipment": "machine",
           "links": []
         },
         {
@@ -819,6 +907,45 @@
           "id": "adductor-machine",
           "name": "Adductor machine",
           "equipment": "machine",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": "hipabduct",
+      "group": "Leg accessories",
+      "reps": "10–15",
+      "primary_regions": [
+        "glute_med"
+      ],
+      "secondary_regions": [
+        "glute_max"
+      ],
+      "citations": [],
+      "mapping_status": "draft: hand-curated, needs citations",
+      "variations": [
+        {
+          "id": "side-lying-leg-raise",
+          "name": "Side-lying leg raise",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "band-hip-abduction",
+          "name": "Band hip abduction",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "hip-abduction-machine",
+          "name": "Hip abduction machine",
+          "equipment": "machine",
+          "links": []
+        },
+        {
+          "id": "cable-hip-abduction",
+          "name": "Cable hip abduction",
+          "equipment": "cable",
           "links": []
         }
       ]

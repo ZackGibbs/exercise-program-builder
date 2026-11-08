@@ -1,5 +1,5 @@
 {
-  "_note": "Staging only. NOT loaded by the app. Nothing moves into data/exercises.json without Zack's approval. verified_how records HOW each link was checked on verified_on, because that differs: pages opened in a real browser were read directly, YouTube links were confirmed live with their exact title and channel but their on-screen content was NOT watched. ExRx.net returns 403 to automated fetching, so every ExRx link here was opened by hand in a browser. Allowlist (SPEC.md): NSCA, ExRx.net, Stronger By Science, Squat University, Alan Thrall, Jeff Nippard.",
+  "_note": "Staging only. NOT loaded by the app. Nothing moves into data/exercises.json without Zack's approval. verified_how records HOW each link was checked on verified_on, because that differs: pages opened in a real browser were read directly, YouTube links were confirmed live with their exact title and channel but their on-screen content was NOT watched. ExRx.net returns 403 to automated fetching, so every ExRx link here was opened by hand in a browser. Allowlist (SPEC.md): NSCA, ExRx.net, Stronger By Science, Squat University, Alan Thrall, Jeff Nippard. form_links_strengthlevel is a complete per-family set from Strength Level, every URL fetched and confirmed live; 'illustrated' records whether the page carries the per-step anatomical figures. Not yet approved.",
   "candidates": {
     "squat": [
       {
@@ -234,6 +234,272 @@
         "type": "article",
         "verified_on": "2026-11-07",
         "verified_how": "fetched by subagent: page live, content read"
+      }
+    ]
+  },
+  "form_links_strengthlevel": {
+    "squat": [
+      {
+        "title": "Squat How To",
+        "url": "https://strengthlevel.com/exercises/squat",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "lunge": [
+      {
+        "title": "Lunge How To",
+        "url": "https://strengthlevel.com/exercises/lunge",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, text instructions only, no per-step illustrations",
+        "illustrated": false
+      }
+    ],
+    "hinge": [
+      {
+        "title": "Deadlift How To",
+        "url": "https://strengthlevel.com/exercises/deadlift",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "hipthrust": [
+      {
+        "title": "Hip Thrust How To",
+        "url": "https://strengthlevel.com/exercises/hip-thrust",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "backext": [
+      {
+        "title": "Back Extension How To",
+        "url": "https://strengthlevel.com/exercises/back-extension",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, text instructions only, no per-step illustrations",
+        "illustrated": false
+      }
+    ],
+    "hpush": [
+      {
+        "title": "Bench Press How To",
+        "url": "https://strengthlevel.com/exercises/bench-press",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "incline": [
+      {
+        "title": "Incline Bench Press How To",
+        "url": "https://strengthlevel.com/exercises/incline-bench-press",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "dip": [
+      {
+        "title": "Dips How To",
+        "url": "https://strengthlevel.com/exercises/dips",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "fly": [
+      {
+        "title": "Dumbbell Fly How To",
+        "url": "https://strengthlevel.com/exercises/dumbbell-fly",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "vpush": [
+      {
+        "title": "Shoulder Press How To",
+        "url": "https://strengthlevel.com/exercises/shoulder-press",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "vpull": [
+      {
+        "title": "Pull Ups How To",
+        "url": "https://strengthlevel.com/exercises/pull-ups",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "hpull": [
+      {
+        "title": "Bent Over Row How To",
+        "url": "https://strengthlevel.com/exercises/bent-over-row",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "latraise": [
+      {
+        "title": "Lateral Raise How To",
+        "url": "https://strengthlevel.com/exercises/lateral-raise",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "reardelt": [
+      {
+        "title": "Rear Delt Fly How To",
+        "url": "https://strengthlevel.com/exercises/rear-delt-fly",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, text instructions only, no per-step illustrations",
+        "illustrated": false
+      }
+    ],
+    "curl": [
+      {
+        "title": "Bicep Curl How To",
+        "url": "https://strengthlevel.com/exercises/bicep-curl",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "triext": [
+      {
+        "title": "Tricep Extension How To",
+        "url": "https://strengthlevel.com/exercises/tricep-extension",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "legcurl": [
+      {
+        "title": "Leg Curl How To",
+        "url": "https://strengthlevel.com/exercises/leg-curl",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "legext": [
+      {
+        "title": "Leg Extension How To",
+        "url": "https://strengthlevel.com/exercises/leg-extension",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "calf": [
+      {
+        "title": "Calf Raise How To",
+        "url": "https://strengthlevel.com/exercises/calf-raise",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "adductor": [
+      {
+        "title": "Hip Adduction How To",
+        "url": "https://strengthlevel.com/exercises/hip-adduction",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, text instructions only, no per-step illustrations",
+        "illustrated": false
+      }
+    ],
+    "antiext": [
+      {
+        "title": "Plank How To",
+        "url": "https://strengthlevel.com/exercises/plank",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, text instructions only, no per-step illustrations",
+        "illustrated": false
+      }
+    ],
+    "antirot": [
+      {
+        "title": "Pallof Press How To",
+        "url": "https://strengthlevel.com/exercises/pallof-press",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, text instructions only, no per-step illustrations",
+        "illustrated": false
+      }
+    ],
+    "trunkflex": [
+      {
+        "title": "Crunches How To",
+        "url": "https://strengthlevel.com/exercises/crunches",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, serves per-step howto illustrations",
+        "illustrated": true
+      }
+    ],
+    "carry": [
+      {
+        "title": "Farmers Walk How To",
+        "url": "https://strengthlevel.com/exercises/farmers-walk",
+        "source": "Strength Level",
+        "type": "article",
+        "verified_on": "2026-11-07",
+        "verified_how": "fetched from the site origin: HTTP 200, text instructions only, no per-step illustrations",
+        "illustrated": false
       }
     ]
   }
