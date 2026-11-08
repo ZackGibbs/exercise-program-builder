@@ -84,9 +84,9 @@ describe("the how-to panel", () => {
     expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
-  test("says nothing rather than a dangling label when the date is missing", () => {
+  test("says nothing rather than a dangling label when the date is unreadable", () => {
     const markup = parse(
-      howToMarkup("squat", catalogWithSquatLinks([{ ...LINK, verified_on: "" }])),
+      howToMarkup("squat", catalogWithSquatLinks([{ ...LINK, verified_on: "last tuesday" }])),
     );
     expect(markup.querySelector(".links a")).not.toBeNull();
     expect(markup.textContent).not.toContain("Verified");

@@ -48,7 +48,7 @@ function shellMarkup(): string {
       <div class="legend" id="legend"></div>
       <p class="summary" id="summary"></p>
       <div class="block" id="frequency"></div>
-      <div class="block" id="howto"></div>
+      <div class="block" id="howto" role="status" aria-live="polite"></div>
       <div class="block" id="detail"></div>
       <div class="block" id="gaps"></div>
       <div class="block">
@@ -63,7 +63,7 @@ function shellMarkup(): string {
           <p>The default target of 10 to 20 weekly sets per muscle reflects the dose-response findings summarized by Schoenfeld, Ogborn and Krieger (2017). Newer lifters often grow well on less, so adjust the target to fit you.</p>
           <p>Training frequency is shown separately from volume because they are different things: ten sets spread over two days is not the same week as ten sets in one. Schoenfeld, Ogborn and Krieger (2016) is the review behind showing it. The grid reports what your week does and sets no target.</p>
         <p>Muscle mappings are hand-curated from general exercise science and still need per-exercise citations.</p>
-          <p>Exercises marked <b>Core lift</b> are the compound patterns with the most research behind them, and they make sensible defaults to build a week around. The mark does not say they suit you better than the alternatives, or that swapping one out is a mistake. Treat it as a starting point, not a ranking.</p>
+        <p>Exercises marked <b>Core lift</b> are well studied compound patterns that make sensible defaults to build a week around. The mark does not say they suit you better than the alternatives, or that swapping one out is a mistake. Treat it as a starting point, not a ranking.</p>
         </details>
         <p class="note">General education, not medical advice.</p>
       </div>
@@ -128,7 +128,9 @@ export function mount(root: HTMLElement): void {
     renderFigures(figures, catalog, volumes, state, {
       view: "front",
       selectedRegion,
-      hoveredFamily: howToFamily ?? hoveredFamily,
+      // Hover wins: it is the transient one, and the map should keep answering
+      // the pointer while the panel stays put on what was chosen.
+      hoveredFamily: hoveredFamily ?? howToFamily,
     });
     part("legend").innerHTML = legendMarkup();
     part("howto").innerHTML = howToMarkup(howToFamily, catalog);
@@ -141,7 +143,7 @@ export function mount(root: HTMLElement): void {
   function render(): void {
     const focus = focusedSelector();
     part("controls").innerHTML = controlsMarkup(state);
-    days.innerHTML = dayColumnsMarkup(state.program, catalog, state);
+    days.innerHTML = dayColumnsMarkup(state.program, catalog, state, howToFamily);
     part("emailCapture").innerHTML = emailCaptureMarkup();
     renderPanel();
     saveState(state);
@@ -211,10 +213,12 @@ export function mount(root: HTMLElement): void {
         break;
       case "clear":
         state.program = emptyProgram(state.days);
+        howToFamily = null;
         break;
       case "remove":
         state.program = removeExercise(state.program, day, index);
         hoveredFamily = null;
+        howToFamily = null;
         break;
       case "sets":
         state.program = changeSets(
@@ -259,15 +263,21 @@ export function mount(root: HTMLElement): void {
         track("gap_fixed", { group: button.getAttribute("data-group") ?? "" });
         break;
       }
-      case "howto": {
+      case "howto":
+        howToFamily =
+          howToFamily === button.getAttribute("data-f") ? null : button.getAttribute("data-f");
+        break;
+      case "outbound": {
+        // Two markups share this action: how-to links carry data-f, affiliate
+        // links carry data-host. Send whichever is there, never an empty one.
         const familyId = button.getAttribute("data-f");
-        howToFamily = howToFamily === familyId ? null : familyId;
-        renderPanel();
+        const host = button.getAttribute("data-host");
+        track("outbound_link_clicked", {
+          ...(familyId ? { family: familyId } : {}),
+          ...(host ? { host } : {}),
+        });
         return;
       }
-      case "outbound":
-        track("outbound_link_clicked", { family: button.getAttribute("data-f") ?? "" });
-        return;
       case "copy":
         copyProgram();
         return;

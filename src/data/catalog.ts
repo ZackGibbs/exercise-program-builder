@@ -102,18 +102,39 @@ function parseRegion(raw: unknown, what: string): Region {
   };
 }
 
+/** Links we ship must be https with a real host: an href is a live control. */
+function asHttpsUrl(value: unknown, what: string): string {
+  const url = asString(value, what);
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new CatalogError(`${what} must be an https url, got "${url}"`);
+  }
+  if (parsed.protocol !== "https:" || parsed.host === "") {
+    throw new CatalogError(`${what} must be an https url with a host, got "${url}"`);
+  }
+  return url;
+}
+
 function parseLink(raw: unknown, what: string): Link {
   const o = asRecord(raw, what);
   const type = asString(o.type, `${what}.type`);
   if (type !== "video" && type !== "article") {
     throw new CatalogError(`${what}.type must be "video" or "article"`);
   }
+  // Every link is fetched and dated before it ships, so an undated one is bad
+  // data, not a link to render without its label.
+  const verified_on = asString(o.verified_on, `${what}.verified_on`);
+  if (verified_on === "") {
+    throw new CatalogError(`${what}.verified_on must say when the link was checked`);
+  }
   return {
     title: asString(o.title, `${what}.title`),
-    url: asString(o.url, `${what}.url`),
+    url: asHttpsUrl(o.url, `${what}.url`),
     source: asString(o.source, `${what}.source`),
     type,
-    verified_on: asString(o.verified_on, `${what}.verified_on`),
+    verified_on,
   };
 }
 
@@ -197,17 +218,10 @@ function parseGoal(raw: unknown, what: string): Goal {
 function parseAffiliate(raw: unknown, what: string): Affiliate | null {
   if (raw === null || raw === undefined) return null;
   const o = asRecord(raw, what);
-  const url = asString(o.url, `${what}.url`);
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch {
-    throw new CatalogError(`${what}.url must be an https url, got "${url}"`);
-  }
-  if (parsed.protocol !== "https:" || parsed.host === "") {
-    throw new CatalogError(`${what}.url must be an https url with a host, got "${url}"`);
-  }
-  return { url, merchant: asString(o.merchant, `${what}.merchant`) };
+  return {
+    url: asHttpsUrl(o.url, `${what}.url`),
+    merchant: asString(o.merchant, `${what}.merchant`),
+  };
 }
 
 function parseEquipment(raw: unknown, what: string): Equipment {
