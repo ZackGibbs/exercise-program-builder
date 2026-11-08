@@ -7,7 +7,7 @@ import { catalog, parse, settings } from "./helpers.ts";
 import type { DayCount, EquipmentChoice } from "../src/types.ts";
 
 const DAY_COUNTS: DayCount[] = [1, 2, 3, 4, 5];
-const EQUIPMENT: EquipmentChoice[] = ["full", "db", "bw"];
+const EQUIPMENT: EquipmentChoice[] = ["full", "db", "bw", "speediance"];
 
 const at = (goal: string, days: DayCount, equipment: EquipmentChoice = "full") =>
   buildFromGoal(catalog, { ...settings, goal, days, equipment });

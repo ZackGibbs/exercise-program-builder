@@ -5,6 +5,7 @@ import type {
   DayCount,
   EquipmentChoice,
   Figure,
+  Intensity,
   Level,
   Program,
   ProgramItem,
@@ -18,6 +19,13 @@ export const STATE_VERSION = 4;
 export const MIN_TARGET = 1;
 export const MAX_TARGET = 60;
 
+/** The weekly target each named intensity sets. "custom" has none by definition. */
+export const INTENSITY_PRESETS: Record<Exclude<Intensity, "custom">, { min: number; max: number }> = {
+  build: { min: 10, max: 20 },
+  maintain: { min: 6, max: 10 },
+  push: { min: 15, max: 25 },
+};
+
 export const DEFAULT_SETTINGS: Settings = {
   days: 3,
   equipment: "full",
@@ -26,6 +34,7 @@ export const DEFAULT_SETTINGS: Settings = {
   max: 20,
   figure: "male",
   goal: "general",
+  intensity: "build",
 };
 
 function isDayCount(value: unknown): value is DayCount {
@@ -37,7 +46,11 @@ function isLevel(value: unknown): value is Level {
 }
 
 function isEquipment(value: unknown): value is EquipmentChoice {
-  return value === "full" || value === "db" || value === "bw";
+  return value === "full" || value === "db" || value === "bw" || value === "speediance";
+}
+
+function isIntensity(value: unknown): value is Intensity {
+  return value === "build" || value === "maintain" || value === "push" || value === "custom";
 }
 
 function isFigure(value: unknown): value is Figure {
@@ -64,6 +77,9 @@ export function sanitizeState(raw: unknown, catalog: Catalog): AppState | null {
   if (!isFigure(figure)) return null;
   if (typeof goal !== "string" || !catalog.goalById.has(goal)) return null;
   if (!isTarget(min) || !isTarget(max) || min > max) return null;
+  // Absent or unrecognised reads as the default rather than rejecting the whole
+  // state: a program saved before this field existed must still load.
+  const intensity: Intensity = isIntensity(stored.intensity) ? stored.intensity : "build";
   if (!Array.isArray(stored.program) || stored.program.length !== days) return null;
 
   const program: Program = [];
@@ -83,7 +99,7 @@ export function sanitizeState(raw: unknown, catalog: Catalog): AppState | null {
     program.push(day);
   }
 
-  return { version: STATE_VERSION, days, equipment, level, min, max, figure, goal, program };
+  return { version: STATE_VERSION, days, equipment, level, min, max, figure, goal, intensity, program };
 }
 
 /** Stored state, or null when there is none, it is unreadable, or it is invalid. */
