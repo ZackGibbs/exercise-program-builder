@@ -112,7 +112,8 @@ export function mount(root: HTMLElement): void {
    * closed on a phone, then follows whatever the reader does with it, so a
    * re-render never folds the card back up under their hands.
    */
-  let setupOpen = !(window.matchMedia?.("(max-width: 960px)").matches ?? false);
+  const narrow = window.matchMedia?.("(max-width: 960px)") ?? null;
+  let setupOpen = !(narrow?.matches ?? false);
 
   root.innerHTML = shellMarkup();
   // The hero reads only the catalog, which cannot change while the page is
@@ -485,6 +486,12 @@ export function mount(root: HTMLElement): void {
     const tip = part("tip");
     if (!tip.hidden) tip.hidden = true;
   }
+
+  narrow?.addEventListener?.("change", (event) => {
+    if (event.matches || setupOpen) return;
+    setupOpen = true;
+    render();
+  });
 
   root.addEventListener(
     "toggle",
