@@ -197,13 +197,17 @@ button,select,input,textarea{font:inherit;color:inherit}
    pressed state survives a reader who cannot tell the two fills apart. */
 /* The day switcher. Hidden on a wide screen, where every day is already
    visible, so it only exists where it changes the layout. */
-.day-tabs{display:none;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+/* grid-column: the days container is itself a grid, so without spanning it the
+   switcher becomes one stretched cell beside the day card at tablet widths. */
+.day-tabs{display:none;gap:8px;margin-bottom:12px;flex-wrap:wrap;grid-column:1/-1;align-self:start}
 .day-tabs .mini{flex:1 1 auto;min-width:88px;text-align:center}
 @media (max-width:960px){
   .day-tabs{display:flex}
   /* One day at a time below 960px. On a wide screen this selector never
      applies, so every column stays visible and the switcher stays hidden. */
   .day:not(.on){display:none}
+  /* The one visible day takes the whole row, not one cell of an empty grid. */
+  .day.on{grid-column:1/-1}
 }
 /* A finger is not a cursor. The row controls, sets up and down, easier, harder,
    How and remove, are the whole interaction on a phone, and 30px is under the
