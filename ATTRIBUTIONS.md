@@ -1,5 +1,35 @@
 # Attributions
 
+## Typefaces: Barlow and Barlow Condensed
+
+The two typefaces the pages use are **Barlow** and **Barlow Condensed** by
+Jeremy Tribby.
+
+- Source: https://github.com/jpt/barlow
+- Vendored at: `vendor/barlow/` (the woff2 files the site serves, plus the
+  project's `LICENSE`)
+- Licence: SIL Open Font License, Version 1.1, Copyright 2017 The Barlow
+  Project Authors. The full text is in `vendor/barlow/LICENSE` and must travel
+  with any copy of this project.
+- Retrieved and licence confirmed: 2026-11-09
+
+The OFL permits commercial use, modification and embedding, and requires that
+the licence travel with the font files, which is why they sit beside it in
+`vendor/barlow/` rather than loose in `src/`.
+
+### Why they are vendored
+
+The pages used to load both families from Google Fonts, which told Google each
+reader's IP address and browser before the reader had been asked anything.
+`DEPLOY.md` called that the one change to make before sending the link
+anywhere, and `privacy.html` had promised it. The files here were downloaded
+from Google's own CDN on 9 November 2026, which serves the same OFL fonts: the
+latin and latin-ext subsets of Barlow 400, 500 and 600, and Barlow Condensed
+600 and 700, which is exactly what the old stylesheet requested. Each face
+keeps its `unicode-range`, so a reader who needs no accented characters never
+downloads the latin-ext files.
+
+
 ## Anatomy artwork: Open Muscle Map
 
 The front and back figures in `data/body-*.svg` are built from **Open Muscle Map**
