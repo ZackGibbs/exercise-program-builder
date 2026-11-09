@@ -57,9 +57,15 @@ export function shellMarkup(): string {
       <div class="tip" id="tip" hidden aria-hidden="true"></div>
       <div class="legend" id="legend"></div>
       <p class="summary" id="summary"></p>
-      <div class="block" id="frequency"></div>
-      <div class="block" id="howto" role="status" aria-live="polite"></div>
+      <!--
+        Order matters here. The muscle detail answers a click on the figure, so
+        it sits directly under it; the how-to answers a click in the day
+        columns; the frequency grid answers nothing and can wait. An answer far
+        from the thing it answers for reads as nothing having happened.
+      -->
       <div class="block" id="detail"></div>
+      <div class="block" id="howto" role="status" aria-live="polite"></div>
+      <div class="block" id="frequency"></div>
       <div class="block" id="gaps"></div>
       <div class="block">
         <button class="btn primary" data-action="copy" id="copyBtn">${COPY_LABEL}</button>

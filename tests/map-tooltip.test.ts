@@ -101,3 +101,38 @@ describe("the tooltip on the figure", () => {
     expect(tip().hidden).toBe(true);
   });
 });
+
+/**
+ * Where each answer sits. The muscle detail answers a click on the figure, so
+ * it belongs directly under the figure rather than below a how-to and a
+ * frequency grid that answer something else. Asked for on 9 November 2026.
+ */
+describe("the order of the panel", () => {
+  let root: HTMLElement;
+
+  beforeEach(() => {
+    localStorage.clear();
+    resetFlags();
+    root = document.createElement("div");
+    document.body.appendChild(root);
+    mount(root);
+  });
+
+  afterEach(() => root.remove());
+
+  const order = (): string[] =>
+    [...(root.querySelector(".panel")?.children ?? [])]
+      .map((el) => el.id)
+      .filter(Boolean);
+
+  test("puts the muscle detail directly below the figure and its legend", () => {
+    const ids = order();
+    expect(ids.indexOf("detail")).toBeGreaterThan(ids.indexOf("summary"));
+    expect(ids.indexOf("detail")).toBeLessThan(ids.indexOf("frequency"));
+    expect(ids.indexOf("detail")).toBeLessThan(ids.indexOf("howto"));
+  });
+
+  test("keeps the figure first, since everything else answers for it", () => {
+    expect(order()[0]).toBe("figures");
+  });
+});
