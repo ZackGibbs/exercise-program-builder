@@ -544,7 +544,9 @@
         "serratus"
       ],
       "citations": [
-        "PMC9354811, Front vs back and barbell vs machine overhead press, an EMG analysis"
+        "PMC9354811, Front vs back and barbell vs machine overhead press, an EMG analysis",
+        "PMC13551356, High-density surface EMG excitation in front vs back overhead press prime movers",
+        "PMC9781216, The effect of the weight and type of equipment on shoulder and back muscle activity during the overhead press"
       ],
       "mapping_status": "cited: primary regions traced to the sources listed",
       "variations": [
@@ -1347,11 +1349,11 @@
         "rectus_abdominis"
       ],
       "secondary_regions": [
-        "obliques",
-        "serratus"
+        "obliques"
       ],
       "citations": [
-        "PMC13215240, Effects of surface stability on muscle activation during the plank"
+        "PMC13215240, Effects of surface stability on muscle activation during the plank",
+        "PMC7345922, Core muscle activity during physical fitness exercises, a systematic review"
       ],
       "mapping_status": "cited: primary regions traced to the sources listed",
       "variations": [

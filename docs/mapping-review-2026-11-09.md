@@ -3,8 +3,11 @@
 **Question 1 approved by Zack on 9 November 2026 and applied.** A wrist
 extension family and a tibialis raise family are now in `data/exercises.json`,
 so every drawn region can be trained and the catalog holds 28 families.
-`data/muscles.json` is untouched and no figure was edited. **Question 2 is still
-a proposal**, under the same gate as the citation passes.
+`data/muscles.json` is untouched and no figure was edited.
+
+**Question 2 approved by Zack on 9 November 2026 and applied.** The overhead
+press carries three citations now and the plank family two. The plank family no
+longer claims the serratus, which stays reachable through the overhead press.
 
 This takes up the two mapping questions left open by the 8 November citation
 review. The first is a product decision and needs you. The second turned out to
@@ -140,9 +143,9 @@ for three of the four.
 | `antiext` → `obliques` | PMC7345922, Core muscle activity during physical fitness exercises, a systematic review | PRISMA review of EMG in six core muscles, rectus abdominis and both obliques among them, across core fitness exercises in healthy adults. Covers the **plank** and the **roll-out**, two of this family's four rungs, and reinforces the `rectus_abdominis` primary as well. The broadest source proposed for this family. | Strong |
 | `antiext` → `serratus` | none | Searched the plank, the prone bridge, the roll-out and scapular activation. Everything that measures the serratus measures it during a push-up plus, a protraction drill or the gymnastics support scale, or in people with scapular dyskinesis. Nothing measures it during a plank, dead bug, hollow hold or roll-out in a healthy population. | Nothing |
 
-### What I recommend
+### What I recommend, and what was done
 
-Add the three. For the fourth, **drop `serratus` from `antiext`'s secondary
+Added the three. For the fourth, **dropped `serratus` from `antiext`'s secondary
 regions** rather than carry it uncited. The serratus does stabilise the scapula
 in a plank, which is why it was put there, but after two passes there is no
 source for it, the region is in a minor group so the half set it contributes
@@ -150,9 +153,11 @@ changes no warning or headline, and `vpush` keeps the serratus reachable either
 way. Carrying a claim no source covers is the thing the citation work has been
 trying to stop.
 
-If you would rather keep it, say so and it stays as an explicitly uncited
-secondary, which is a defensible call, but then the family's `mapping_status`
-should say that one of its secondaries is judgment rather than evidence.
+Dropping it changed no set count: the serratus is its own minor group, so the
+half set it contributed never reached a gap warning or the headline. Four tests
+in `tests/citations.test.ts` pin the result, including one asserting the
+serratus is still reachable, so a later edit cannot quietly orphan the region
+that question 1 was about.
 
 ### One thing worth noticing, not a proposal
 
@@ -163,10 +168,12 @@ same paper, but it is a mapping addition rather than an answer to this question,
 and it does not touch question 1, since `lower_traps` is already reachable.
 Mentioning it so the next pass does not treat it as an oversight.
 
-## What I would do next
+## What is left
 
-Decide question 1, since it is the only thing here that needs you rather than a
-search. Question 2 applies as a data-only change: three citations added, one
-secondary region dropped, `vpush` and `antiext` keep their existing citations
-alongside the new ones, and the test added on 8 November needs no change because
-both families are already in the cited list.
+Both questions are settled and applied. What this did not touch:
+
+- `lower_traps` in the overhead press, noted above. Evidenced by PMC9781216 and
+  still not claimed, deliberately.
+- The four permanently draft families, which stay as they are.
+- Videos for `wristext` and `tibraise`, which would be a separate search and a
+  separate approval. Their rows show no guide today, like hip abduction.
