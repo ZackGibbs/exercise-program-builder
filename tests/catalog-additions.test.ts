@@ -40,8 +40,10 @@ describe("the trunk flexion family", () => {
     expect(family?.secondary_regions).toEqual(["obliques", "rectus_femoris"]);
   });
 
-  test("is marked draft until the mapping traces to a source", () => {
-    expect(catalog.familyById.get("trunkflex")?.mapping_status.startsWith("draft")).toBe(true);
+  test("traces to a source, so it is no longer marked draft", () => {
+    const family = catalog.familyById.get("trunkflex");
+    expect(family?.citations.length).toBeGreaterThan(0);
+    expect(family?.mapping_status.startsWith("draft")).toBe(false);
   });
 
   test("sits with the other core work", () => {

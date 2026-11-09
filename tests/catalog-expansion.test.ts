@@ -41,7 +41,9 @@ describe("the two new families", () => {
   test("hip abduction maps to the glute medius", () => {
     const family = catalog.familyById.get("hipabduct");
     expect(family?.primary_regions).toEqual(["glute_med"]);
-    expect(family?.mapping_status.startsWith("draft")).toBe(true);
+    // Cited on 8 November 2026; the shrug below is one of the families that
+    // found no honest source and still says so.
+    expect(family?.mapping_status.startsWith("draft")).toBe(false);
     expect(family?.core_lift).toBe(false);
   });
 
