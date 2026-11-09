@@ -99,6 +99,8 @@ export function mount(root: HTMLElement): void {
   let selectedRegion: string | null = null;
   let hoveredFamily: string | null = null;
   let howToFamily: string | null = null;
+  /** Set by a How click, cleared once the panel has been brought into view. */
+  let revealHowTo = false;
 
   root.innerHTML = shellMarkup();
   const part = (id: string): HTMLElement => {
@@ -106,6 +108,23 @@ export function mount(root: HTMLElement): void {
     if (!el) throw new Error(`missing shell element #${id}`);
     return el;
   };
+
+  /**
+   * The name of the rung the open how-to is about. The panel is headed with it,
+   * which is what connects it to the button that opened it. A family can sit in
+   * more than one day; the first is the one the heading names, and every day
+   * runs the same rung.
+   */
+  function openExerciseName(): string | null {
+    if (howToFamily === null) return null;
+    for (const day of state.program) {
+      for (const entry of day) {
+        if (entry.family !== howToFamily) continue;
+        return catalog.variationById(entry.family, entry.variation)?.name ?? null;
+      }
+    }
+    return null;
+  }
 
   const figures = part("figures");
   const days = part("days");
@@ -147,11 +166,24 @@ export function mount(root: HTMLElement): void {
       hoveredFamily: hoveredFamily ?? howToFamily,
     });
     part("legend").innerHTML = legendMarkup();
-    part("howto").innerHTML = howToMarkup(howToFamily, catalog);
+    part("howto").innerHTML = howToMarkup(howToFamily, catalog, openExerciseName());
     part("summary").textContent = summaryMarkup(volumes, catalog, state);
     part("frequency").innerHTML = frequencyMarkup(state.program, catalog);
     part("detail").innerHTML = detailMarkup(selectedRegion, volumes, catalog, state, state.program);
     part("gaps").innerHTML = gapsMarkup(volumes, catalog, state, state.program);
+    if (revealHowTo) {
+      revealHowTo = false;
+      // The panel lives in the far column on a wide screen and below the days
+      // on a phone, so a reader can easily miss that their click did anything.
+      // "nearest" scrolls only as far as it has to, and not at all when the
+      // panel is already on screen. Focus stays on the button, so the next
+      // click still closes it.
+      const panel = part("howto");
+      if (typeof panel.scrollIntoView === "function") {
+        const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+        panel.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+      }
+    }
   }
 
   function render(): void {
@@ -311,6 +343,9 @@ export function mount(root: HTMLElement): void {
       case "howto":
         howToFamily =
           howToFamily === button.getAttribute("data-f") ? null : button.getAttribute("data-f");
+        // Only on opening. Scrolling the page when someone closes the panel
+        // would move the ground under them for no reason.
+        revealHowTo = howToFamily !== null;
         break;
       case "outbound": {
         // Two markups share this action: how-to links carry data-f, affiliate
