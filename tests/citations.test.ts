@@ -76,3 +76,33 @@ describe("the region lists", () => {
     expect(catalog.familyById.get("calf")?.primary_regions).toContain("soleus");
   });
 });
+
+/**
+ * The secondary regions the 8 November citations did not cover, settled on
+ * 9 November. See docs/mapping-review-2026-11-09.md. Three found sources; the
+ * fourth, the serratus in the plank family, found none in two passes and was
+ * dropped rather than carried uncited.
+ */
+describe("the uncited secondaries", () => {
+  test("give the overhead press a triceps source and a serratus source", () => {
+    const citations = catalog.familyById.get("vpush")?.citations ?? [];
+    expect(citations).toHaveLength(3);
+    expect(citations.some((c) => c.includes("PMC13551356"))).toBe(true);
+    expect(citations.some((c) => c.includes("PMC9781216"))).toBe(true);
+  });
+
+  test("give the plank family an obliques source", () => {
+    const citations = catalog.familyById.get("antiext")?.citations ?? [];
+    expect(citations).toHaveLength(2);
+    expect(citations.some((c) => c.includes("PMC7345922"))).toBe(true);
+  });
+
+  test("stop the plank family claiming the serratus, which no source covers", () => {
+    expect(catalog.familyById.get("antiext")?.secondary_regions).toEqual(["obliques"]);
+  });
+
+  test("leave the serratus reachable through the overhead press", () => {
+    const named = catalog.families.filter((f) => f.secondary_regions.includes("serratus"));
+    expect(named.map((f) => f.id)).toEqual(["vpush"]);
+  });
+});
