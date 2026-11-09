@@ -4,7 +4,7 @@ import { clearEvents, recentEvents } from "../src/analytics/events.ts";
 import { resetFlags } from "../src/config/flags.ts";
 import { mount } from "../src/main.ts";
 import { dayColumnsMarkup } from "../src/ui/days.ts";
-import { catalog, parse, settings } from "./helpers.ts";
+import { catalog, parse, settings, choose } from "./helpers.ts";
 import musclesJson from "../data/muscles.json";
 import exercisesJson from "../data/exercises.json";
 import templatesJson from "../data/templates.json";
@@ -142,11 +142,8 @@ describe("the app, once the how-to panel exists", () => {
   });
 
   test("names the dropped exercises when a full gym program moves to a cable gym", () => {
-    const equip = root.querySelector<HTMLSelectElement>("#equip");
-    if (!equip) throw new Error("no #equip");
     const before = root.querySelectorAll(".item").length;
-    equip.value = "speediance";
-    equip.dispatchEvent(new Event("change", { bubbles: true }));
+    choose(root, "equip", "speediance");
     const after = root.querySelectorAll(".item").length;
     const notice = root.querySelector("#equipNotice")?.textContent ?? "";
     if (before === after) {

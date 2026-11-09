@@ -67,14 +67,14 @@ describe("loading state saved before this change", () => {
 describe("the intensity control", () => {
   test("offers the three presets and custom, and marks the current one", () => {
     const markup = parse(controlsMarkup({ ...settings, intensity: "push" }));
-    const options = [...markup.querySelectorAll("#intensity option")];
+    const options = [...markup.querySelectorAll('input[name="intensity"]')];
     expect(options.map((o) => o.getAttribute("value"))).toEqual([
       "build",
       "maintain",
       "push",
       "custom",
     ]);
-    const selected = options.filter((o) => o.hasAttribute("selected"));
+    const selected = options.filter((o) => o.hasAttribute("checked"));
     expect(selected).toHaveLength(1);
     expect(selected[0]?.getAttribute("value")).toBe("push");
   });

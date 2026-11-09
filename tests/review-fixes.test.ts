@@ -6,7 +6,7 @@ import { AD_SLOTS, contentPageMarkup } from "../src/ui/contentPage.ts";
 import { figureMarkup, STATUS_PATTERNS } from "../src/ui/map.ts";
 import { mount } from "../src/main.ts";
 import { resetFlags } from "../src/config/flags.ts";
-import { catalog, parse, settings } from "./helpers.ts";
+import { catalog, parse, settings, choose } from "./helpers.ts";
 import type { Program, Status, View } from "../src/types.ts";
 
 const item = (family: string, variation: string, sets: number) => ({ family, variation, sets });
@@ -178,10 +178,7 @@ describe("keyboard focus survives an edit", () => {
 // Important 6: narrowing equipment must say what it removed.
 describe("narrowing equipment reports what it dropped", () => {
   function setEquipment(value: string): void {
-    const select = root.querySelector<HTMLSelectElement>("#equip");
-    if (!select) throw new Error("no #equip");
-    select.value = value;
-    select.dispatchEvent(new Event("change", { bubbles: true }));
+    choose(root, "equip", value);
   }
 
   test("says so when exercises are removed", () => {

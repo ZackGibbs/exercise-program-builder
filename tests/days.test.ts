@@ -5,7 +5,7 @@ import { mount } from "../src/main.ts";
 import { resetFlags } from "../src/config/flags.ts";
 import { controlsMarkup } from "../src/ui/controls.ts";
 import { escapeHtml } from "../src/ui/html.ts";
-import { catalog, parse, settings } from "./helpers.ts";
+import { catalog, chosen, parse, settings } from "./helpers.ts";
 import type { Program, Settings } from "../src/types.ts";
 
 const item = (family: string, variation: string, sets: number) => ({ family, variation, sets });
@@ -138,8 +138,8 @@ describe("the settings bar", () => {
     const doc = parse(
       controlsMarkup({ ...settings, equipment: "bw", level: 3, min: 8, max: 16, intensity: "custom" }),
     );
-    expect(doc.querySelector<HTMLSelectElement>("#equip")?.value).toBe("bw");
-    expect(doc.querySelector<HTMLSelectElement>("#level")?.value).toBe("3");
+    expect(chosen(doc, "equip")).toBe("bw");
+    expect(chosen(doc, "level")).toBe("3");
     expect(doc.querySelector<HTMLInputElement>("#min")?.value).toBe("8");
     expect(doc.querySelector<HTMLInputElement>("#max")?.value).toBe("16");
   });
