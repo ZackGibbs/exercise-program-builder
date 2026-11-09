@@ -1,8 +1,9 @@
 # Per-rung form guides, 9 November 2026
 
-**Nothing in `data/exercises.json` has been edited.** Same gate as the citation
-reviews: every link fetched and confirmed live first, proposals second, your
-approval third.
+**Approved by Zack on 9 November 2026 and applied.** The 11 below are in
+`data/exercises.json` as `Variation.links`; the 7 duplicates were not added. The
+how-to prefers a rung's own guide and falls back to the family's, and the
+pattern note now appears only where the guide really is about something else.
 
 This came out of your report that the dumbbell bench press showed a barbell
 bench press guide. That is `SPEC.md`'s family-level convention working as
@@ -80,8 +81,13 @@ their data, and 118 requests once is not scraping in any practical sense, but
 the literal conflict is real and worth knowing. I would not repeat the full
 sweep casually; `npm run check:links` only touches the links we actually ship.
 
-## What I would do next
+## What happened when it was applied
 
-Approve the 11, reject the 7 duplicates, and apply as a data-only change with
-the two tests above. Then the dumbbell bench press row shows a dumbbell bench
-press guide, and the pattern note appears only where it is telling the truth.
+Done, and the dumbbell bench press row now shows a dumbbell bench press guide
+with no pattern note, while keeping the family's video.
+
+One thing this turned up. `npm run check:links` walked only family links, so the
+moment the 11 rung links landed it reported "all 30 links still do what the data
+says" while silently ignoring eleven of them. A checker that does not check
+everything is worse than none, since it reports confidence it has not earned. It
+walks both levels now and reports 41.

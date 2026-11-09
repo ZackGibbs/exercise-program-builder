@@ -26,7 +26,15 @@
           "id": "bodyweight-squat",
           "name": "Bodyweight squat",
           "equipment": "bw",
-          "links": []
+          "links": [
+            {
+              "title": "Bodyweight squat how to",
+              "url": "https://strengthlevel.com/exercises/bodyweight-squat",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         },
         {
           "id": "goblet-squat",
@@ -50,7 +58,15 @@
           "id": "hack-squat",
           "name": "Hack squat",
           "equipment": "machine",
-          "links": []
+          "links": [
+            {
+              "title": "Hack squat how to",
+              "url": "https://strengthlevel.com/exercises/hack-squat",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         },
         {
           "id": "barbell-back-squat",
@@ -171,7 +187,15 @@
           "id": "hex-bar-deadlift",
           "name": "Hex bar deadlift",
           "equipment": "bb",
-          "links": []
+          "links": [
+            {
+              "title": "Hex bar deadlift how to",
+              "url": "https://strengthlevel.com/exercises/hex-bar-deadlift",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         },
         {
           "id": "barbell-romanian-deadlift",
@@ -183,7 +207,15 @@
           "id": "sumo-deadlift",
           "name": "Sumo deadlift",
           "equipment": "bb",
-          "links": []
+          "links": [
+            {
+              "title": "Sumo deadlift how to",
+              "url": "https://strengthlevel.com/exercises/sumo-deadlift",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         },
         {
           "id": "conventional-deadlift",
@@ -333,7 +365,15 @@
           "id": "dumbbell-bench-press",
           "name": "Dumbbell bench press",
           "equipment": "db",
-          "links": []
+          "links": [
+            {
+              "title": "Dumbbell bench press how to",
+              "url": "https://strengthlevel.com/exercises/dumbbell-bench-press",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         },
         {
           "id": "cable-chest-press",
@@ -614,7 +654,15 @@
           "id": "lat-pulldown",
           "name": "Lat pulldown",
           "equipment": "machine",
-          "links": []
+          "links": [
+            {
+              "title": "Lat pulldown how to",
+              "url": "https://strengthlevel.com/exercises/lat-pulldown",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         },
         {
           "id": "cable-lat-pulldown",
@@ -768,7 +816,15 @@
           "id": "barbell-shrug",
           "name": "Barbell shrug",
           "equipment": "bb",
-          "links": []
+          "links": [
+            {
+              "title": "Barbell shrug how to",
+              "url": "https://strengthlevel.com/exercises/barbell-shrug",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         }
       ],
       "links": [
@@ -901,7 +957,15 @@
           "id": "dumbbell-curl",
           "name": "Dumbbell curl",
           "equipment": "db",
-          "links": []
+          "links": [
+            {
+              "title": "Dumbbell curl how to",
+              "url": "https://strengthlevel.com/exercises/dumbbell-curl",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         },
         {
           "id": "hammer-curl",
@@ -1036,7 +1100,15 @@
           "id": "close-grip-bench-press",
           "name": "Close grip bench press",
           "equipment": "bb",
-          "links": []
+          "links": [
+            {
+              "title": "Close grip bench press how to",
+              "url": "https://strengthlevel.com/exercises/close-grip-bench-press",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         }
       ],
       "links": [
@@ -1088,7 +1160,15 @@
           "id": "lying-leg-curl",
           "name": "Lying leg curl",
           "equipment": "machine",
-          "links": []
+          "links": [
+            {
+              "title": "Lying leg curl how to",
+              "url": "https://strengthlevel.com/exercises/lying-leg-curl",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         },
         {
           "id": "nordic-curl",
@@ -1175,7 +1255,15 @@
           "id": "seated-calf-raise",
           "name": "Seated calf raise",
           "equipment": "machine",
-          "links": []
+          "links": [
+            {
+              "title": "Seated calf raise how to",
+              "url": "https://strengthlevel.com/exercises/seated-calf-raise",
+              "source": "Strength Level",
+              "type": "article",
+              "verified_on": "2026-11-09"
+            }
+          ]
         },
         {
           "id": "machine-calf-raise",

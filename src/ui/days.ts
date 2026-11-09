@@ -47,7 +47,7 @@ function rowMarkup(
   const open = openFamily === family.id;
   const howToId = `howto-${day}-${index}`;
   const howTo = open
-    ? `<div class="howto" id="${howToId}">${howToMarkup(family.id, catalog, name)}</div>`
+    ? `<div class="howto" id="${howToId}">${howToMarkup(family.id, catalog, name, entry.variation)}</div>`
     : "";
 
   return `<li class="item${core}${open ? " open" : ""}" data-f="${escapeHtml(family.id)}">
