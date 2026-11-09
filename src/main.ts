@@ -24,7 +24,7 @@ import { controlsMarkup } from "./ui/controls.ts";
 import { dayColumnsMarkup } from "./ui/days.ts";
 import { frequencyMarkup } from "./ui/frequency.ts";
 import { howToMarkup } from "./ui/howto.ts";
-import { renderFigures } from "./ui/map.ts";
+import { regionTip, renderFigures, tipMarkup } from "./ui/map.ts";
 import { detailMarkup, gapsMarkup, legendMarkup, summaryMarkup } from "./ui/panel.ts";
 import { emailCaptureMarkup, submitEmail } from "./ui/emailCapture.ts";
 import { shareUrl, takeSharedState } from "./state/share.ts";
@@ -54,6 +54,7 @@ export function shellMarkup(): string {
     <section class="days" id="days" aria-label="Workout days"></section>
     <aside class="panel" aria-label="Muscle map">
       <div class="figures" id="figures"></div>
+      <div class="tip" id="tip" hidden aria-hidden="true"></div>
       <div class="legend" id="legend"></div>
       <p class="summary" id="summary"></p>
       <div class="block" id="frequency"></div>
@@ -391,6 +392,10 @@ export function mount(root: HTMLElement): void {
   });
 
   root.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      hideTip();
+      return;
+    }
     if (event.key !== "Enter" && event.key !== " ") return;
     const region = (event.target as Element | null)?.closest?.("[data-region]");
     if (!region) return;
@@ -447,6 +452,79 @@ export function mount(root: HTMLElement): void {
     }
     render();
   });
+
+  /**
+   * The muscle tooltip. The figure is the thing people look at, so hovering a
+   * muscle answers the obvious question where the pointer already is, rather
+   * than only outlining the shape and making them hunt for the panel.
+   *
+   * It follows the pointer on hover and sits under the shape on keyboard focus,
+   * which is where someone tabbing the map is looking. It is decoration for
+   * assistive tech: the region's own aria-label carries the same sentence.
+   */
+  function showTip(region: Element, at: { x: number; y: number } | null): void {
+    const tip = part("tip");
+    const info = regionTip(
+      region.getAttribute("data-region") ?? "",
+      computeVolumes(state.program, catalog),
+      catalog,
+      state,
+    );
+    if (!info) {
+      hideTip();
+      return;
+    }
+    tip.innerHTML = tipMarkup(info);
+    tip.hidden = false;
+    const box = tip.getBoundingClientRect?.() ?? { width: 0, height: 0 };
+    const point = at ?? (() => {
+      const r = region.getBoundingClientRect?.();
+      return r ? { x: r.left + r.width / 2, y: r.top } : { x: 0, y: 0 };
+    })();
+    // Clamped to the viewport, so a muscle near an edge does not push the
+    // tooltip off screen. 14px keeps it clear of the pointer itself.
+    const width = window.innerWidth || 0;
+    const left = Math.max(8, Math.min(point.x + 14, width - box.width - 8));
+    const top = Math.max(8, point.y - box.height - 10);
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+  }
+
+  function hideTip(): void {
+    const tip = part("tip");
+    if (!tip.hidden) tip.hidden = true;
+  }
+
+  figures.addEventListener("pointerover", (event) => {
+    const region = (event.target as Element | null)?.closest?.("[data-region]");
+    if (!region) return;
+    const point = event instanceof MouseEvent ? { x: event.clientX, y: event.clientY } : null;
+    showTip(region, point);
+  });
+
+  figures.addEventListener("pointermove", (event) => {
+    if (part("tip").hidden) return;
+    const region = (event.target as Element | null)?.closest?.("[data-region]");
+    if (!region) return;
+    showTip(region, { x: event.clientX, y: event.clientY });
+  });
+
+  figures.addEventListener("pointerout", (event) => {
+    const to = (event as PointerEvent).relatedTarget as Element | null;
+    // Moving between two muscles keeps it up; leaving the figure closes it.
+    if (to?.closest?.("[data-region]")) return;
+    hideTip();
+  });
+
+  figures.addEventListener("focusin", (event) => {
+    const region = (event.target as Element | null)?.closest?.("[data-region]");
+    if (!region) return;
+    showTip(region, null);
+  });
+
+  figures.addEventListener("focusout", () => hideTip());
+  figures.addEventListener("pointerdown", () => hideTip());
+  window.addEventListener("scroll", () => hideTip(), { passive: true });
 
   days.addEventListener("mouseover", (event) => {
     const row = (event.target as Element | null)?.closest?.(".item");
