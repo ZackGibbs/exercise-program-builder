@@ -32,7 +32,7 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/"
       ],
-      "status": "draft: hand-curated, set counts not yet traced to a source",
+      "status": "draft: coverage optimised against the counting rule, set counts not traced to a source",
       "programs": {}
     },
     {

@@ -100,8 +100,9 @@ describe("editing", () => {
 
   test("the set stepper changes the count", () => {
     mount(root);
+    const before = Number(root.querySelector(".item .sets b")?.textContent);
     click(root.querySelector('[data-action="sets"][data-delta="1"]'));
-    expect(root.querySelector(".item .sets b")?.textContent).toBe("4");
+    expect(root.querySelector(".item .sets b")?.textContent).toBe(String(before + 1));
   });
 
   test("harder walks the ladder", () => {
@@ -158,7 +159,9 @@ describe("the map", () => {
     mount(root);
     const row = root.querySelector(".item");
     row?.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
-    expect(root.querySelector(".fig svg")?.innerHTML).toContain("hl-p");
+    // Either figure: the first row may train muscles drawn only on the back.
+    const figures = [...root.querySelectorAll(".fig svg")].map((svg) => svg.innerHTML).join("");
+    expect(figures).toContain("hl-p");
   });
 });
 
