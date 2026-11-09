@@ -11,11 +11,14 @@ import type { Link } from "../src/types.ts";
 const ALLOWED_HOSTS = ["strengthlevel.com", "www.youtube.com"];
 
 /**
- * Strength Level has no how to page for hip abduction: /exercises/hip-abduction
- * redirects to a strength standards page, which teaches nothing. Checked
- * 8 Nov 2026. A row with no link shows that plainly rather than a guess.
+ * Families Strength Level has no how to page for. /exercises/hip-abduction,
+ * /exercises/reverse-wrist-curl and /exercises/wrist-curl all redirect to a
+ * strength standards page, which teaches nothing, and there is no tibialis
+ * raise or dorsiflexion page at all. Hip abduction checked 8 Nov 2026, the
+ * other two 9 Nov 2026. A row with no link shows that plainly rather than a
+ * guess.
  */
-const NO_FORM_PAGE = ["hipabduct"];
+const NO_FORM_PAGE = ["hipabduct", "wristext", "tibraise"];
 
 const links = (familyId: string): Link[] => catalog.familyById.get(familyId)?.links ?? [];
 const articles = (familyId: string) => links(familyId).filter((l) => l.type === "article");

@@ -973,6 +973,46 @@
       ]
     },
     {
+      "id": "wristext",
+      "group": "Arms",
+      "reps": "12–20",
+      "primary_regions": [
+        "forearm_extensors"
+      ],
+      "secondary_regions": [],
+      "citations": [
+        "PMC11740565, Effects of forearm rotation on wrist flexor and extensor muscle activities"
+      ],
+      "mapping_status": "cited: primary regions traced to the sources listed",
+      "variations": [
+        {
+          "id": "band-wrist-extension",
+          "name": "Band wrist extension",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "dumbbell-wrist-extension",
+          "name": "Dumbbell wrist extension",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "cable-wrist-extension",
+          "name": "Cable wrist extension",
+          "equipment": "cable",
+          "links": []
+        },
+        {
+          "id": "barbell-reverse-wrist-curl",
+          "name": "Barbell reverse wrist curl",
+          "equipment": "bb",
+          "links": []
+        }
+      ],
+      "links": []
+    },
+    {
       "id": "triext",
       "group": "Arms",
       "reps": "8–15",
@@ -1174,6 +1214,46 @@
           "verified_on": "2026-11-07"
         }
       ]
+    },
+    {
+      "id": "tibraise",
+      "group": "Leg accessories",
+      "reps": "12–20",
+      "primary_regions": [
+        "tibialis"
+      ],
+      "secondary_regions": [],
+      "citations": [
+        "PMC4481534, Shank muscle strength training changes foot behaviour during a sudden ankle supination"
+      ],
+      "mapping_status": "cited: primary regions traced to the sources listed",
+      "variations": [
+        {
+          "id": "tibialis-raise",
+          "name": "Tibialis raise",
+          "equipment": "bw",
+          "links": []
+        },
+        {
+          "id": "band-dorsiflexion",
+          "name": "Band dorsiflexion",
+          "equipment": "band",
+          "links": []
+        },
+        {
+          "id": "weighted-tibialis-raise",
+          "name": "Weighted tibialis raise",
+          "equipment": "db",
+          "links": []
+        },
+        {
+          "id": "cable-dorsiflexion",
+          "name": "Cable dorsiflexion",
+          "equipment": "cable",
+          "links": []
+        }
+      ],
+      "links": []
     },
     {
       "id": "adductor",

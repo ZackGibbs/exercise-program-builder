@@ -1,7 +1,10 @@
 # Mapping review, 9 November 2026
 
-**Nothing in `data/exercises.json` or `data/muscles.json` has been edited.** Same
-gate as the citation passes: proposals first, your approval second.
+**Question 1 approved by Zack on 9 November 2026 and applied.** A wrist
+extension family and a tibialis raise family are now in `data/exercises.json`,
+so every drawn region can be trained and the catalog holds 28 families.
+`data/muscles.json` is untouched and no figure was edited. **Question 2 is still
+a proposal**, under the same gate as the citation passes.
 
 This takes up the two mapping questions left open by the 8 November citation
 review. The first is a product decision and needs you. The second turned out to
@@ -32,6 +35,16 @@ muscle groups" headline all filter on `group.major` (`src/model/program.ts:132`,
 `src/ui/frequency.ts`, `src/ui/panel.ts:36`), and both groups are minor. No set
 count, no warning and no headline changes either way.
 
+**Correction, after driving the built app on 9 November.** The paragraph below
+overstated half of this. A region's aria label reports its *group's* weekly
+sets, not the region's (`src/ui/map.ts`, which reads `volumes.byGroup`). So
+`forearm_extensors` never read "not trained" in a week that trained the
+forearms at all: it shaded and announced the forearm flexors' volume while
+nothing in the catalog trained the extensors. That is a quieter fault than a
+dead stop and arguably a worse one, because it reads as trained. Only
+`tibialis`, alone in the `shins` group, behaved the way the paragraph below
+describes. Both are fixed by the same change.
+
 The cost is on the map, and it is an accessibility cost rather than a cosmetic
 one. Every drawn region gets `tabindex="0"`, `role="button"` and an aria label
 (`src/ui/map.ts:111`). So a keyboard user tabbing the figure reaches two stops
@@ -58,7 +71,39 @@ authored fill and no status, which will read as a patch of the wrong colour in
 both themes. Doing it properly means editing all four SVGs, which is the
 original anatomy work, and it is a one-way door.
 
-### What I recommend
+### What I recommend, and what was done
+
+**Add the two families.** This is what Zack approved. What shipped:
+
+| Family | Group | Rungs | Primary | Citation |
+|---|---|---|---|---|
+| `wristext` | Arms | band, dumbbell, cable, barbell reverse wrist curl | `forearm_extensors` | PMC11740565 |
+| `tibraise` | Leg accessories | bodyweight, band, weighted, cable | `tibialis` | PMC4481534 |
+
+Each ladder carries a band or bodyweight rung, so both families are reachable
+under every equipment choice including bodyweight and Speediance. Neither is in
+any starter template or goal program, so no default week changed: the regions
+became reachable, not automatic.
+
+Both citations were found for this change rather than carried over.
+PMC11740565 measures extensor carpi radialis brevis and extensor carpi ulnaris
+during resisted wrist extension at 75% of maximum strength in 40 healthy upper
+limbs, which is the movement these rungs perform, though it reports activity at
+a fixed torque rather than a training effect, and its framing is tendon load
+rather than training. Partial. PMC4481534 trained 22 healthy recreationally
+active men for ten weeks and found tibialis anterior **muscle volume
+increased**, which is hypertrophy evidence for loaded dorsiflexion, on a
+custom apparatus rather than our exact rung. Good.
+
+Neither family carries a form link. `/exercises/reverse-wrist-curl` and
+`/exercises/wrist-curl` both redirect to a strength standards page, which
+teaches nothing, and Strength Level has no tibialis raise or dorsiflexion page
+at all. Checked 9 November 2026. That is the hip abduction precedent exactly,
+so both joined `NO_FORM_PAGE` in `tests/link-shipping.test.ts` and their rows
+show no guide rather than a guess. If you want videos for them, that is a
+separate search and a separate approval.
+
+### The reasoning, as it stood before the decision
 
 **Add the two families.** The map's whole claim is that it shows what a week of
 training works, and a region drawn but unreachable is a small lie in a picture
