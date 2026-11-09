@@ -30,6 +30,32 @@ const LEVEL_OPTIONS: Array<[Settings["level"], string]> = [
   [3, "Experienced"],
 ];
 
+/**
+ * A setting as a row of chips. Underneath it is a radio group, because that is
+ * what a set of mutually exclusive choices is: arrow keys move between chips and
+ * a screen reader announces "3 of 4" with no script involved. Each radio has an
+ * id so focus can be put back on it after the re-render a choice triggers.
+ */
+function chipGroup(
+  key: string,
+  legend: string,
+  options: Array<[string, string]>,
+  current: string,
+  hint = "",
+): string {
+  const chips = options
+    .map(
+      ([value, label]) =>
+        `<label class="chip" for="${escapeHtml(key)}-${escapeHtml(value)}"><input type="radio" name="${escapeHtml(key)}" id="${escapeHtml(key)}-${escapeHtml(value)}" value="${escapeHtml(value)}"${value === current ? " checked" : ""}><span>${escapeHtml(label)}</span></label>`,
+    )
+    .join("");
+  return `<fieldset class="field chips" id="${escapeHtml(key)}">
+    <legend>${escapeHtml(legend)}</legend>
+    <div class="chiprow">${chips}</div>
+    ${hint}
+  </fieldset>`;
+}
+
 function option(value: string, label: string, selected: boolean): string {
   return `<option value="${escapeHtml(value)}"${selected ? " selected" : ""}>${escapeHtml(label)}</option>`;
 }
@@ -98,22 +124,28 @@ export function controlsMarkup(
       `<button data-action="days" data-n="${n}" aria-pressed="${settings.days === n}">${n}</button>`,
   ).join("");
 
-  const equipment = EQUIPMENT_OPTIONS.map(([value, label]) =>
-    option(value, label, settings.equipment === value),
-  ).join("");
-
-  const level = LEVEL_OPTIONS.map(([value, label]) =>
-    option(String(value), label, settings.level === value),
-  ).join("");
-
   const chosen = goals.find((goal) => goal.id === settings.goal) ?? goals[0];
-  const goalOptions = goals
-    .map((goal) => option(goal.id, goal.name, goal.id === chosen?.id))
-    .join("");
-
-  const intensity = INTENSITY_OPTIONS.map(([value, label]) =>
-    option(value, label, settings.intensity === value),
-  ).join("");
+  const equipment = chipGroup("equip", "Equipment", EQUIPMENT_OPTIONS, settings.equipment);
+  const level = chipGroup(
+    "level",
+    "Starting level",
+    LEVEL_OPTIONS.map(([value, label]) => [String(value), label]),
+    String(settings.level),
+  );
+  const goal = chipGroup(
+    "goal",
+    "Start from a program",
+    goals.map((g) => [g.id, g.name]),
+    chosen?.id ?? "",
+    `<span class="hint">${escapeHtml(chosen?.blurb ?? "")}</span>`,
+  );
+  const intensity = chipGroup(
+    "intensity",
+    "Training intensity",
+    INTENSITY_OPTIONS,
+    settings.intensity,
+    `<span class="hint">Shading each muscle against ${settings.min} to ${settings.max} sets a week. Most research on muscle growth lands in the 10 to 20 range.</span>`,
+  );
 
   const range =
     settings.intensity === "custom"
@@ -133,23 +165,13 @@ export function controlsMarkup(
   <div class="field">Days per week
     <div class="seg" role="group" aria-label="Days per week">${days}</div>
   </div>
-  <label class="field">Goal
-    <select id="goal">${goalOptions}</select>
-    <span class="hint">${escapeHtml(chosen?.blurb ?? "")}</span>
-  </label>
-  <label class="field">Equipment
-    <select id="equip">${equipment}</select>
-  </label>
-  <label class="field">Starting level
-    <select id="level">${level}</select>
-  </label>
+  ${equipment}
+  ${level}
   <div class="field">Figure
     <div class="seg" role="group" aria-label="Figure">${figure}</div>
   </div>
-  <label class="field">Training intensity
-    <select id="intensity">${intensity}</select>
-    <span class="hint">Shading each muscle against ${settings.min} to ${settings.max} sets a week.<br>Most research on muscle growth lands in the 10 to 20 range.</span>
-  </label>
+  ${intensity}
+  ${goal}
   ${range}
   <div class="actions">
     <button class="btn" data-action="template">Load starter program</button>

@@ -1,3 +1,4 @@
+import { choose } from "./helpers.ts";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { mount } from "../src/main.ts";
 import { STORAGE_KEY } from "../src/state/store.ts";
@@ -56,7 +57,7 @@ describe("settings", () => {
 
   test("switching to bodyweight remaps every row to an available rung", () => {
     mount(root);
-    setSelect("#equip", "bw");
+    choose(root, "equip", "bw");
     expect(names()).not.toContain("Leg press");
     expect(names().every(Boolean)).toBe(true);
     expect(names().length).toBeGreaterThan(0);
@@ -64,10 +65,7 @@ describe("settings", () => {
 
   test("raising the minimum above the maximum drags the maximum along", () => {
     mount(root);
-    const intensity = root.querySelector<HTMLSelectElement>("#intensity");
-    if (!intensity) throw new Error("no #intensity");
-    intensity.value = "custom";
-    intensity.dispatchEvent(new Event("change", { bubbles: true }));
+    choose(root, "intensity", "custom");
     const min = root.querySelector<HTMLInputElement>("#min");
     if (!min) throw new Error("no #min: custom should reveal the number inputs");
     min.value = "25";

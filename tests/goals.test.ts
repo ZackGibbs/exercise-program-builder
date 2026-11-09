@@ -205,11 +205,11 @@ describe("the goal setting", () => {
 describe("the goal control", () => {
   test("offers every goal and marks the current one", () => {
     const markup = parse(controlsMarkup({ ...settings, goal: "back" }));
-    const options = [...markup.querySelectorAll("#goal option")];
+    const options = [...markup.querySelectorAll('input[name="goal"]')];
     expect(options.map((o) => o.getAttribute("value"))).toEqual(
       catalog.goals.map((goal) => goal.id),
     );
-    const selected = options.filter((o) => o.hasAttribute("selected"));
+    const selected = options.filter((o) => o.hasAttribute("checked"));
     expect(selected).toHaveLength(1);
     expect(selected[0]?.getAttribute("value")).toBe("back");
   });

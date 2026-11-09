@@ -22,7 +22,6 @@ import {
 } from "./state/store.ts";
 import { controlsMarkup } from "./ui/controls.ts";
 import { dayColumnsMarkup } from "./ui/days.ts";
-import { frequencyMarkup } from "./ui/frequency.ts";
 import { heroMarkup, heroStatsMarkup } from "./ui/hero.ts";
 import { regionTip, renderFigures, tipMarkup } from "./ui/map.ts";
 import { barsMarkup, detailMarkup, gapsMarkup, legendMarkup, scoreMarkup } from "./ui/panel.ts";
@@ -53,7 +52,12 @@ export function shellMarkup(): string {
       <p class="score" id="summary"></p>
       <div id="gaps"></div>
     </section>
-    <section class="stage mapcard" aria-label="Muscle map">
+    <!--
+      Not part of the dark stage. The figure's fills, textures and separation
+      lines were tuned against the page's own light and dark palettes, so the
+      map keeps those rather than taking the stage's recoloured ones.
+    -->
+    <section class="mapcard" aria-label="Muscle map">
       <div class="figures" id="figures"></div>
       <div class="tip" id="tip" hidden aria-hidden="true"></div>
       <div class="legend" id="legend"></div>
@@ -66,7 +70,6 @@ export function shellMarkup(): string {
     <section class="days" id="days" aria-label="Workout days"></section>
     <aside class="panel" aria-label="Weekly volume">
       <div id="bars"></div>
-      <div class="block" id="frequency"></div>
       <div class="block">
         <button class="btn primary" data-action="copy" id="copyBtn">${COPY_LABEL}</button>
         <button class="btn" data-action="share" id="shareBtn">${SHARE_LABEL}</button>
@@ -78,7 +81,7 @@ export function shellMarkup(): string {
           <summary>How the map counts sets</summary>
           <p>Each exercise adds a full set to the muscle groups it trains directly and half a set to the groups it trains indirectly, a fractional-counting approach used in recent training-volume research. An exercise counts once per muscle group, however many regions of that group it works.</p>
           <p>The default target of 10 to 20 weekly sets per muscle reflects the dose-response findings summarized by Schoenfeld, Ogborn and Krieger (2017). Newer lifters often grow well on less, so adjust the target to fit you.</p>
-          <p>Training frequency is shown separately from volume because they are different things: ten sets spread over two days is not the same week as ten sets in one. Schoenfeld, Ogborn and Krieger (2016) is the review behind showing it. The grid reports what your week does and sets no target.</p>
+          <p>Training frequency is shown separately from volume because they are different things: ten sets spread over two days is not the same week as ten sets in one. Schoenfeld, Ogborn and Krieger (2016) is the review behind showing it. The day count beside each bar reports what your week does and sets no target.</p>
         <p>Most muscle mappings now trace to an open-access study, and the few that do not are marked draft in the data. <a href="/how-it-works.html">How this works</a> says which, and what each source does and does not cover.</p>
         <p>Exercises marked <b>Core lift</b> are well studied compound patterns that make sensible defaults to build a week around. The mark does not say they suit you better than the alternatives, or that swapping one out is a mistake. Treat it as a starting point, not a ranking.</p>
         </details>
@@ -177,7 +180,6 @@ export function mount(root: HTMLElement): void {
     part("legend").innerHTML = legendMarkup();
     part("summary").innerHTML = scoreMarkup(volumes, catalog, state);
     part("bars").innerHTML = barsMarkup(volumes, catalog, state, state.program);
-    part("frequency").innerHTML = frequencyMarkup(state.program, catalog);
     part("detail").innerHTML = detailMarkup(selectedRegion, volumes, catalog, state, state.program);
     part("gaps").innerHTML = gapsMarkup(volumes, catalog, state, state.program);
   }
@@ -411,20 +413,28 @@ export function mount(root: HTMLElement): void {
   root.addEventListener("change", (event) => {
     const target = event.target as HTMLElement | null;
     if (!target) return;
-    if (target.id === "equip") {
+    // The four chip settings are radio groups: the radio that changed carries
+    // the setting in its name and the choice in its value.
+    // Only a radio may speak for a chip setting. Reading the fieldset's own id
+    // here let a change event dispatched at the group, with a made up value
+    // property, change the setting: a path no person can take, and one that
+    // kept a dozen old dropdown tests green after the dropdowns were gone.
+    const isRadio = target instanceof HTMLInputElement && target.type === "radio";
+    const key = isRadio ? target.name : target instanceof HTMLFieldSetElement ? "" : target.id;
+    if (key === "equip") {
       const before = state.program.flat().length;
-      state.equipment = (target as HTMLSelectElement).value as EquipmentChoice;
+      state.equipment = (target as HTMLInputElement).value as EquipmentChoice;
       state.program = remapProgram(state.program, catalog, state.equipment);
       const removed = before - state.program.flat().length;
       part("equipNotice").textContent =
         removed > 0
           ? `${removed} ${removed === 1 ? "exercise was" : "exercises were"} removed because your equipment does not reach them.`
           : "";
-    } else if (target.id === "goal") {
+    } else if (key === "goal") {
       state.goal = (target as HTMLSelectElement).value;
       state.program = buildFromGoal(catalog, state);
       track("template_loaded", { days: state.days, equipment: state.equipment });
-    } else if (target.id === "intensity") {
+    } else if (key === "intensity") {
       const next = (target as HTMLSelectElement).value as AppState["intensity"];
       state.intensity = next;
       const preset = next === "custom" ? undefined : INTENSITY_PRESETS[next];
@@ -432,7 +442,7 @@ export function mount(root: HTMLElement): void {
         state.min = preset.min;
         state.max = preset.max;
       }
-    } else if (target.id === "level") {
+    } else if (key === "level") {
       state.level = Number((target as HTMLSelectElement).value) as Level;
     } else if (target.id === "min" || target.id === "max") {
       const next = clampTarget(state, target.id, Number((target as HTMLInputElement).value));

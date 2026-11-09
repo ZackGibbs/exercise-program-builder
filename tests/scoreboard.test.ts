@@ -123,9 +123,16 @@ describe("the page, laid out as a scoreboard", () => {
   });
 
   test("puts the map and the muscle detail together, detail right under the legend", () => {
-    const card = root.querySelector(".stage.mapcard");
+    const card = root.querySelector(".mapcard");
     const ids = [...(card?.children ?? [])].map((el) => el.id).filter(Boolean);
     expect(ids).toEqual(["figures", "tip", "legend", "detail"]);
+  });
+
+  // Zack, 9 November 2026: the diagram's look took real work and the dark
+  // stage recoloured it. The map card stays on the page's own palette.
+  test("leaves the map off the dark stage, so the figure keeps its tuned colours", () => {
+    expect(root.querySelector(".mapcard")?.classList.contains("stage")).toBe(false);
+    expect(root.querySelector(".stage #figures")).toBeNull();
   });
 
   test("keeps the bars in the rail beside the lifts, where edits can be watched landing", () => {

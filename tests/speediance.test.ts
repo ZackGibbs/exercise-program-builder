@@ -110,9 +110,9 @@ describe("the cable gym equipment choice", () => {
 
   test("is offered in the equipment control", () => {
     const markup = parse(controlsMarkup({ ...settings, equipment: "speediance" }));
-    const options = [...markup.querySelectorAll("#equip option")];
+    const options = [...markup.querySelectorAll('input[name="equip"]')];
     expect(options.map((o) => o.getAttribute("value"))).toContain("speediance");
-    const selected = options.filter((o) => o.hasAttribute("selected"));
+    const selected = options.filter((o) => o.hasAttribute("checked"));
     expect(selected).toHaveLength(1);
     expect(selected[0]?.getAttribute("value")).toBe("speediance");
   });
