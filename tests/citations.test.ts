@@ -2,21 +2,23 @@ import { describe, expect, test } from "vitest";
 import { catalog } from "./helpers.ts";
 
 /**
- * The citations approved on 8 November 2026, from
- * docs/citation-review-2026-11-08.md. Each is an open-access PubMed Central
- * record whose abstract was read before it was proposed.
+ * The citations approved on 8 and 9 November 2026, from
+ * docs/citation-review-2026-11-08.md and docs/citation-review-2026-11-09.md.
+ * Each is an open-access PubMed Central record whose abstract was read before
+ * it was proposed.
  */
 const CITED = [
   "squat", "lunge", "hinge", "hipthrust", "hpush", "incline", "dip", "vpush",
   "vpull", "hpull", "latraise", "curl", "legcurl", "calf", "adductor",
-  "hipabduct", "antiext", "trunkflex", "carry",
+  "hipabduct", "antiext", "trunkflex", "carry", "legext", "antirot", "backext",
 ];
 
 /**
- * Families the search found no honest source for. A weak citation that implies
- * more than it shows is worse than none, so these stay draft.
+ * Families two search passes found no honest source for. A weak citation that
+ * implies more than it shows is worse than none, so these stay draft. The work
+ * is finished, not pending, which is what their status now says.
  */
-const UNCITED = ["backext", "fly", "shrug", "reardelt", "triext", "legext", "antirot"];
+const UNCITED = ["fly", "shrug", "reardelt", "triext"];
 
 describe("the approved citations", () => {
   test("cover every family exactly once", () => {
@@ -33,6 +35,22 @@ describe("the approved citations", () => {
     const family = catalog.familyById.get(id);
     expect(family?.citations).toEqual([]);
     expect(family?.mapping_status.startsWith("draft")).toBe(true);
+  });
+
+  test("say why each draft family is draft, rather than that it needs citations", () => {
+    for (const id of UNCITED) {
+      const status = catalog.familyById.get(id)?.mapping_status ?? "";
+      expect(status, id).not.toContain("needs citations");
+      expect(status.length, id).toBeGreaterThan("draft: ".length);
+    }
+  });
+
+  test("record that the triceps source exists and was left unused on purpose", () => {
+    expect(catalog.familyById.get("triext")?.mapping_status).toContain("not open access");
+  });
+
+  test("carry both squat sources, since the first one measures no glutes", () => {
+    expect(catalog.familyById.get("squat")?.citations.length).toBe(2);
   });
 
   test("every citation names the PubMed Central record it came from", () => {

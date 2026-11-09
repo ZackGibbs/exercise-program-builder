@@ -1,7 +1,10 @@
 # Citation review, second pass, 9 November 2026
 
-**Nothing in `data/exercises.json` has been edited.** Same gate as the first
-pass: proposals first, your approval second.
+**Approved by Zack on 9 November 2026 and applied.** The three citations below
+and the `squat` addition are now in `data/exercises.json`. `legext`, `antirot`
+and `backext` carry `mapping_status: "cited: primary regions traced to the
+sources listed"`. The four remaining families stay draft, and their status now
+says why rather than claiming the work is pending.
 
 This pass covers the seven families still carrying `"citations": []`, including
 `antirot`, which the first pass missed entirely.
@@ -93,14 +96,17 @@ were only ruled out by reading the abstract.
 
 ## What I would do next
 
-`triext` is settled: draft. Still waiting on the three citations above and the
-`squat` addition. When approved, applied as a data-only change: `legext`,
-`antirot` and `backext` move off draft, the four remaining families stay on it,
-and the test added on 8 November is updated so its cited and uncited lists still
-account for all 26 families.
+Done. `legext`, `antirot` and `backext` moved off draft, `squat` carries its
+second citation, and `tests/citations.test.ts` now lists 22 cited families and 4
+draft ones, which still accounts for all 26.
 
-One copy change goes with it. The four draft families all read
-`mapping_status: "draft: hand-curated, needs citations"`, which is no longer
-true of them: they have been searched twice and nothing honest was found, and in
-`triext`'s case something was found and deliberately not used. They should say
-that instead of implying the work is pending.
+The copy change went with it. The four draft families no longer read
+`"draft: hand-curated, needs citations"`, which claimed work that is finished.
+Each now says its own reason, and `triext`'s names the paper and the paywall, so
+a later search does not rediscover it and assume it was missed.
+
+What is left on the citation layer: the two mapping questions from the 8
+November review. Whether to add wrist extension and tibialis families or stop
+drawing regions nothing trains, and whether `vpush`'s `serratus` and `triceps`
+secondaries and `antiext`'s `obliques` and `serratus` need sources of their own.
+Both are mapping decisions rather than searches.
