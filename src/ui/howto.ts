@@ -66,6 +66,39 @@ function section(title: string, kind: string, links: Link[], familyId: string): 
 }
 
 /**
+ * Whether a form guide is about the rung the reader is looking at. SPEC.md keeps
+ * links on the family, deliberately, so one approved guide serves a whole
+ * ladder: the bench press guide covers the push-up and the dumbbell press too.
+ * That is defensible, but it has to be said rather than left to be discovered,
+ * which is how Zack met the barbell guide under "How to do it: Dumbbell bench
+ * press" on 9 November 2026.
+ *
+ * Compared loosely, on words rather than on an exact string: "Bench press how
+ * to" is about the barbell bench press, and "Dumbbell bench press how to" is
+ * not about the push-up.
+ */
+function guideCoversRung(guideTitle: string, rungName: string): boolean {
+  const words = (text: string): string[] =>
+    text.toLowerCase().replace(/how to/g, "").split(/[^a-z]+/).filter((w) => w.length > 2);
+  // An unqualified guide means the barbell lift, by the convention Strength
+  // Level and most of the literature use: "Bench press" is the barbell one, and
+  // "Bent over row" is the barbell row. So "barbell" on the rung is not a
+  // difference, while "dumbbell" or "machine" is.
+  const rung = words(rungName).filter((word) => word !== "barbell");
+  if (rung.length === 0) return true;
+  const guide = new Set(words(guideTitle));
+  return rung.every((word) => guide.has(word));
+}
+
+/** One line saying the guide is about the pattern, not this exact variation. */
+function patternNote(links: Link[], exerciseName: string | null): string {
+  const guide = links[0];
+  if (!guide || !exerciseName) return "";
+  if (guideCoversRung(guide.title, exerciseName)) return "";
+  return `<p class="meta pattern-note">${escapeHtml(guide.title)} covers this movement pattern rather than this exact variation. One approved guide serves the whole ladder.</p>`;
+}
+
+/**
  * The how-to for one family: what it trains, then the approved links under
  * their own headings.
  *
@@ -90,8 +123,10 @@ export function howToMarkup(
     return `<h3>How to do it</h3><p class="meta">That exercise is not in the data.</p>`;
   }
 
+  const guides = family.links.filter((l) => l.type === "article");
   const sections =
-    section("Form guide", "form", family.links.filter((l) => l.type === "article"), family.id) +
+    section("Form guide", "form", guides, family.id) +
+    patternNote(guides, exerciseName) +
     section("Watch it", "watch", family.links.filter((l) => l.type === "video"), family.id);
 
   return `${heading}
