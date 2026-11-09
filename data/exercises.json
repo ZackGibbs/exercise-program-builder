@@ -16,7 +16,8 @@
         "erectors"
       ],
       "citations": [
-        "PMC6714362, Surface EMG analysis of three squat exercises"
+        "PMC6714362, Surface EMG analysis of three squat exercises",
+        "PMC13215645, Hypertrophic effects of single versus multi-joint exercise, a direct comparison between knee extension and leg press"
       ],
       "mapping_status": "cited: primary regions traced to the sources listed",
       "core_lift": true,
@@ -286,8 +287,10 @@
         "hams_lateral",
         "hams_medial"
       ],
-      "citations": [],
-      "mapping_status": "draft: hand-curated, needs citations",
+      "citations": [
+        "PMC4339128, Comparison of the isolated contraction ratios of the hip extensors and erector spinae muscles during different back extension exercises"
+      ],
+      "mapping_status": "cited: primary regions traced to the sources listed",
       "variations": [
         {
           "id": "bird-dog",
@@ -496,7 +499,7 @@
         "front_delts"
       ],
       "citations": [],
-      "mapping_status": "draft: hand-curated, needs citations",
+      "mapping_status": "draft: searched twice, no source measures the pectoralis during a fly in a trained population",
       "variations": [
         {
           "id": "pec-deck-fly",
@@ -755,7 +758,7 @@
         "forearm_flexors"
       ],
       "citations": [],
-      "mapping_status": "draft: hand-curated, needs citations",
+      "mapping_status": "draft: searched twice, the shrug literature is scapular rehab and the power clean, not loaded shrug training",
       "variations": [
         {
           "id": "band-shrug",
@@ -855,7 +858,7 @@
         "teres_infraspinatus"
       ],
       "citations": [],
-      "mapping_status": "draft: hand-curated, needs citations",
+      "mapping_status": "draft: searched twice, no source measures the rear delt during a rear delt exercise",
       "variations": [
         {
           "id": "band-pull-apart",
@@ -978,7 +981,7 @@
       ],
       "secondary_regions": [],
       "citations": [],
-      "mapping_status": "draft: hand-curated, needs citations",
+      "mapping_status": "draft: the best source, Maeo et al. 2023 PMID 35819335, is not open access, so it is left uncited on purpose",
       "variations": [
         {
           "id": "bench-dip",
@@ -1095,8 +1098,10 @@
         "vastus_medialis"
       ],
       "secondary_regions": [],
-      "citations": [],
-      "mapping_status": "draft: hand-curated, needs citations",
+      "citations": [
+        "PMC13215645, Hypertrophic effects of single versus multi-joint exercise, a direct comparison between knee extension and leg press"
+      ],
+      "mapping_status": "cited: primary regions traced to the sources listed",
       "variations": [
         {
           "id": "leg-extension",
@@ -1316,8 +1321,10 @@
         "rectus_abdominis",
         "glute_med"
       ],
-      "citations": [],
-      "mapping_status": "draft: hand-curated, needs citations",
+      "citations": [
+        "PMC4922527, Muscle activation among supine, prone and side position exercises with and without a Swiss ball"
+      ],
+      "mapping_status": "cited: primary regions traced to the sources listed",
       "variations": [
         {
           "id": "side-plank",
