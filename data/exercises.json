@@ -126,15 +126,7 @@
           "links": []
         }
       ],
-      "links": [
-        {
-          "title": "Lunge how to",
-          "url": "https://strengthlevel.com/exercises/lunge",
-          "source": "Strength Level",
-          "type": "article",
-          "verified_on": "2026-11-07"
-        }
-      ]
+      "links": []
     },
     {
       "id": "hinge",
@@ -305,15 +297,7 @@
           "links": []
         }
       ],
-      "links": [
-        {
-          "title": "Back extension how to",
-          "url": "https://strengthlevel.com/exercises/back-extension",
-          "source": "Strength Level",
-          "type": "article",
-          "verified_on": "2026-11-07"
-        }
-      ]
+      "links": []
     },
     {
       "id": "hpush",
@@ -833,11 +817,11 @@
       ],
       "links": [
         {
-          "title": "Lateral raise how to",
-          "url": "https://strengthlevel.com/exercises/lateral-raise",
+          "title": "Dumbbell lateral raise how to",
+          "url": "https://strengthlevel.com/exercises/dumbbell-lateral-raise",
           "source": "Strength Level",
           "type": "article",
-          "verified_on": "2026-11-07"
+          "verified_on": "2026-11-09"
         },
         {
           "title": "How To Build Capped Shoulders: Optimal Training Explained (Side Delts)",
@@ -882,13 +866,6 @@
         }
       ],
       "links": [
-        {
-          "title": "Rear delt fly how to",
-          "url": "https://strengthlevel.com/exercises/rear-delt-fly",
-          "source": "Strength Level",
-          "type": "article",
-          "verified_on": "2026-11-07"
-        },
         {
           "title": "How To Build Boulder Rear Delts: Optimal Training Explained",
           "url": "https://www.youtube.com/watch?v=qfc70k40318",
@@ -959,11 +936,11 @@
       ],
       "links": [
         {
-          "title": "Bicep curl how to",
-          "url": "https://strengthlevel.com/exercises/bicep-curl",
+          "title": "Barbell curl how to",
+          "url": "https://strengthlevel.com/exercises/barbell-curl",
           "source": "Strength Level",
           "type": "article",
-          "verified_on": "2026-11-07"
+          "verified_on": "2026-11-09"
         },
         {
           "title": "How To Build Huge Biceps: Optimal Training Explained",
@@ -1122,11 +1099,11 @@
       ],
       "links": [
         {
-          "title": "Leg curl how to",
-          "url": "https://strengthlevel.com/exercises/leg-curl",
+          "title": "Seated leg curl how to",
+          "url": "https://strengthlevel.com/exercises/seated-leg-curl",
           "source": "Strength Level",
           "type": "article",
-          "verified_on": "2026-11-07"
+          "verified_on": "2026-11-09"
         }
       ]
     },
@@ -1209,11 +1186,11 @@
       ],
       "links": [
         {
-          "title": "Calf raise how to",
-          "url": "https://strengthlevel.com/exercises/calf-raise",
+          "title": "Machine calf raise how to",
+          "url": "https://strengthlevel.com/exercises/machine-calf-raise",
           "source": "Strength Level",
           "type": "article",
-          "verified_on": "2026-11-07"
+          "verified_on": "2026-11-09"
         }
       ]
     },
@@ -1289,15 +1266,7 @@
           "links": []
         }
       ],
-      "links": [
-        {
-          "title": "Hip adduction how to",
-          "url": "https://strengthlevel.com/exercises/hip-adduction",
-          "source": "Strength Level",
-          "type": "article",
-          "verified_on": "2026-11-07"
-        }
-      ]
+      "links": []
     },
     {
       "id": "hipabduct",
@@ -1382,15 +1351,7 @@
           "links": []
         }
       ],
-      "links": [
-        {
-          "title": "Plank how to",
-          "url": "https://strengthlevel.com/exercises/plank",
-          "source": "Strength Level",
-          "type": "article",
-          "verified_on": "2026-11-07"
-        }
-      ]
+      "links": []
     },
     {
       "id": "antirot",
@@ -1427,15 +1388,7 @@
           "links": []
         }
       ],
-      "links": [
-        {
-          "title": "Pallof press how to",
-          "url": "https://strengthlevel.com/exercises/pallof-press",
-          "source": "Strength Level",
-          "type": "article",
-          "verified_on": "2026-11-07"
-        }
-      ]
+      "links": []
     },
     {
       "id": "trunkflex",
@@ -1525,15 +1478,7 @@
           "links": []
         }
       ],
-      "links": [
-        {
-          "title": "Farmers walk how to",
-          "url": "https://strengthlevel.com/exercises/farmers-walk",
-          "source": "Strength Level",
-          "type": "article",
-          "verified_on": "2026-11-07"
-        }
-      ]
+      "links": []
     }
   ]
 }

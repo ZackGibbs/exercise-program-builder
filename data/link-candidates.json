@@ -515,5 +515,6 @@
     ],
     "hipabduct": []
   },
-  "_hipabduct_note": "No Strength Level how to page: /exercises/hip-abduction redirects to /strength-standards/hip-abduction, which teaches nothing. Checked 8 Nov 2026."
+  "_hipabduct_note": "No Strength Level how to page: /exercises/hip-abduction redirects to /strength-standards/hip-abduction, which teaches nothing. Checked 8 Nov 2026.",
+  "_recheck_2026_11_09": "Every link was refetched on 9 November 2026 with npm run check:links. Eleven of the 25 form guides were redirecting. Seven redirected to a strength standards page, which lists numbers and teaches nothing: lunge, backext, reardelt, adductor, antiext, antirot and carry. Those links were removed and those families now show no guide, like hipabduct. Four redirected to a more specific how to page and were repointed to it with verified_on 2026-11-09: latraise to dumbbell-lateral-raise, curl to barbell-curl, legcurl to seated-leg-curl, calf to machine-calf-raise. All 12 videos were live with their titles and channels unchanged. What the first check missed: it confirmed that a url resolved, not that it resolved to a how to page, and strengthlevel.com answers a missing guide with a 302 to its standards page rather than a 404. The checker now treats any redirect as a failure and reads the destination's title."
 }
