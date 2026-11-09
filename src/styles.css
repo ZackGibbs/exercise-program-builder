@@ -143,9 +143,17 @@ button,select,input,textarea{font:inherit;color:inherit}
    card is always open. The script decides the initial state from the viewport
    and then follows the reader. */
 .setup{margin-bottom:18px}
-.setup > summary{display:none}
+/* Only while it is OPEN. Hiding it unconditionally on a wide screen left a
+   closed card with no way to open it, which is how the whole settings panel
+   went missing after a narrow page was widened. A shut card always shows its
+   summary, at every width, whatever the script thinks. */
+.setup[open] > summary{display:none}
 .setup > summary::-webkit-details-marker{display:none}
 .setup .controls{margin-bottom:0}
+.setup:not([open]) > summary{display:flex;align-items:center;gap:8px;justify-content:space-between;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+  min-height:44px;cursor:pointer;list-style:none;font-size:.92rem}
+.setup:not([open]) > summary::after{content:"Change";color:var(--accent);font-weight:600;font-size:.85rem;flex:none}
 @media (max-width:960px){
   .setup > summary{display:flex;align-items:center;gap:8px;justify-content:space-between;
     background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
