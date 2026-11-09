@@ -5,12 +5,14 @@ import { catalog } from "./helpers.ts";
  * The citations approved on 8 and 9 November 2026, from
  * docs/citation-review-2026-11-08.md and docs/citation-review-2026-11-09.md.
  * Each is an open-access PubMed Central record whose abstract was read before
- * it was proposed.
+ * it was proposed. The last two arrived with the families added on 9 November
+ * so that every drawn region can be trained.
  */
 const CITED = [
   "squat", "lunge", "hinge", "hipthrust", "hpush", "incline", "dip", "vpush",
   "vpull", "hpull", "latraise", "curl", "legcurl", "calf", "adductor",
   "hipabduct", "antiext", "trunkflex", "carry", "legext", "antirot", "backext",
+  "wristext", "tibraise",
 ];
 
 /**

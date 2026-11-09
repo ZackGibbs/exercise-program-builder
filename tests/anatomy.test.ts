@@ -84,3 +84,23 @@ test("four regions are drawn in both views", () => {
   const both = catalog.regions.filter((r) => r.views.length === 2).map((r) => r.id);
   expect(both.sort()).toEqual(["gastrocnemius", "obliques", "side_delts", "upper_traps"]);
 });
+
+/**
+ * Every region the figures draw gets a tab stop and an aria label, so a region
+ * no family can train is a permanent dead end for a keyboard user. Approved on
+ * 9 November 2026: keep the regions and give each one a family, rather than
+ * stop drawing it. See docs/mapping-review-2026-11-09.md.
+ */
+test("every drawn region can be trained by at least one family", () => {
+  const named = new Set(
+    catalog.families.flatMap((f) => [...f.primary_regions, ...f.secondary_regions]),
+  );
+  const unreachable = catalog.regions.map((r) => r.id).filter((id) => !named.has(id));
+  expect(unreachable).toEqual([]);
+});
+
+test("every drawn region is some family's primary, not only a secondary", () => {
+  const primary = new Set(catalog.families.flatMap((f) => f.primary_regions));
+  const secondaryOnly = catalog.regions.map((r) => r.id).filter((id) => !primary.has(id));
+  expect(secondaryOnly).toEqual(["serratus", "lower_traps", "teres_infraspinatus"]);
+});
