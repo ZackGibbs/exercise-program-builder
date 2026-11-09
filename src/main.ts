@@ -24,7 +24,7 @@ import { controlsMarkup } from "./ui/controls.ts";
 import { dayColumnsMarkup } from "./ui/days.ts";
 import { heroMarkup, heroStatsMarkup } from "./ui/hero.ts";
 import { regionTip, renderFigures, tipMarkup } from "./ui/map.ts";
-import { barsMarkup, detailMarkup, gapsMarkup, legendMarkup, scoreMarkup } from "./ui/panel.ts";
+import { barsMarkup, detailMarkup, gapsMarkup, legendMarkup, scoreMarkup, tallyMarkup } from "./ui/panel.ts";
 import { emailCaptureMarkup, submitEmail } from "./ui/emailCapture.ts";
 import { shareUrl, takeSharedState } from "./state/share.ts";
 import type { AppState, DayCount, EquipmentChoice, Level } from "./types.ts";
@@ -50,6 +50,7 @@ export function shellMarkup(): string {
     <section class="stage lead" aria-label="Coverage">
       <header class="top" id="hero"></header>
       <p class="score" id="summary"></p>
+      <ul class="tally" id="tally" aria-label="Major muscle groups by status"></ul>
       <div id="gaps"></div>
     </section>
     <!--
@@ -182,6 +183,7 @@ export function mount(root: HTMLElement): void {
     });
     part("legend").innerHTML = legendMarkup();
     part("summary").innerHTML = scoreMarkup(volumes, catalog, state);
+    part("tally").innerHTML = tallyMarkup(volumes, catalog, state);
     part("bars").innerHTML = barsMarkup(volumes, catalog, state, state.program);
     part("detail").innerHTML = detailMarkup(selectedRegion, volumes, catalog, state, state.program);
     part("gaps").innerHTML = gapsMarkup(volumes, catalog, state, state.program);

@@ -220,6 +220,17 @@ fieldset.chips legend{padding:0;margin-bottom:6px}
 .score .num{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:clamp(5.5rem,11vw,8.5rem);line-height:.78;color:var(--accent)}
 .score .of{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:600;font-size:2.1rem;line-height:1}
 .score .what{flex:1 1 12rem;max-width:18rem;color:var(--muted);font-size:.95rem;line-height:1.35}
+/* The tally: four counts in a strip, each with its status in words and a
+   swatch of the colour the map uses for it. */
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0 0 20px;padding:10px 12px;background:var(--bg);border-radius:14px}
+.tally li{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center}
+.tally b{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.7rem;line-height:1}
+.tally span{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.tally .t-good span{color:var(--good)}
+.tally .t-low span{color:var(--low)}
+.tally .t-high span{color:var(--high)}
+.tally .t-none span{color:var(--muted)}
+.score{margin-bottom:12px}
 /* Weekly sets by muscle. Two lines a row: the words above, the bar below, so
    the name and the number never have to squeeze the track in a narrow rail. */
 #bars h3{font-size:1.25rem;margin-bottom:2px}
