@@ -249,3 +249,34 @@ describe("where the how-to opens", () => {
     expect(root.querySelector(".panel .howto")).toBeNull();
   });
 });
+
+/**
+ * Zack opened the how-to on the dumbbell bench press and found a guide for the
+ * barbell bench press. That is the family-level link convention SPEC.md chose
+ * on purpose, but inline under a row headed "How to do it: Dumbbell bench
+ * press" it reads as an error rather than a convention. So the panel now says
+ * when the guide is about the pattern rather than the rung in front of you.
+ */
+describe("a guide that is not about this exact rung", () => {
+  test("says so, naming what the guide actually covers", () => {
+    const doc = parse(howToMarkup("hpush", catalog, "Dumbbell bench press"));
+    const note = doc.querySelector(".links.form")?.nextElementSibling?.textContent ?? "";
+    expect(note).toContain("pattern");
+    expect(note).toContain("Bench press how to");
+  });
+
+  test("stays quiet when the guide is about the rung you are looking at", () => {
+    const doc = parse(howToMarkup("hpush", catalog, "Barbell bench press"));
+    expect(doc.querySelector(".pattern-note")).toBeNull();
+  });
+
+  test("stays quiet when no rung is named, since there is nothing to compare", () => {
+    const doc = parse(howToMarkup("hpush", catalog));
+    expect(doc.querySelector(".pattern-note")).toBeNull();
+  });
+
+  test("stays quiet for a family with no guide at all", () => {
+    const doc = parse(howToMarkup("hipabduct", catalog, "Hip abduction machine"));
+    expect(doc.querySelector(".pattern-note")).toBeNull();
+  });
+});
