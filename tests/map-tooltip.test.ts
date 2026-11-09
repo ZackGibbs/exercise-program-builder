@@ -120,15 +120,18 @@ describe("the order of the panel", () => {
 
   afterEach(() => root.remove());
 
-  const order = (): string[] =>
-    [...(root.querySelector(".panel")?.children ?? [])]
-      .map((el) => el.id)
-      .filter(Boolean);
+  const idsIn = (selector: string): string[] =>
+    [...(root.querySelector(selector)?.children ?? [])].map((el) => el.id).filter(Boolean);
+  const order = (): string[] => idsIn(".panel");
 
+  // Rewritten for the scoreboard layout of 9 November 2026: the figure and its
+  // detail moved out of the rail into their own card on the stage.
   test("puts the muscle detail directly below the figure and its legend", () => {
-    const ids = order();
-    expect(ids.indexOf("detail")).toBeGreaterThan(ids.indexOf("summary"));
-    expect(ids.indexOf("detail")).toBeLessThan(ids.indexOf("frequency"));
+    expect(idsIn(".mapcard")).toEqual(["figures", "tip", "legend", "detail"]);
+  });
+
+  test("keeps the figure first, since everything else answers for it", () => {
+    expect(idsIn(".mapcard")[0]).toBe("figures");
   });
 
   // The how-to left the panel on 9 November 2026 for the row it answers for.
@@ -136,7 +139,4 @@ describe("the order of the panel", () => {
     expect(order()).not.toContain("howto");
   });
 
-  test("keeps the figure first, since everything else answers for it", () => {
-    expect(order()[0]).toBe("figures");
-  });
 });

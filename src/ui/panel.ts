@@ -1,5 +1,6 @@
 import type { Catalog } from "../data/catalog.ts";
 import { pickVariation } from "../model/ladder.ts";
+import { trainingDays } from "../model/frequency.ts";
 import { fewestDay, gapsFor, suggestFor } from "../model/program.ts";
 import {
   formatSets,
@@ -39,6 +40,63 @@ export function summaryMarkup(
       statusFor(volumes.byGroup[group.id] ?? 0, settings.min, settings.max) === "good",
   ).length;
   return `${inRange} of ${majors.length} major muscle groups are in your ${settings.min} to ${settings.max} weekly set range.`;
+}
+
+/**
+ * The score: the summary sentence with its count pulled out as the biggest
+ * thing on the page. The text still reads as the same sentence, so nothing is
+ * lost to a screen reader or to anyone who copies it.
+ */
+export function scoreMarkup(
+  volumes: VolumeResult,
+  catalog: Catalog,
+  settings: Settings,
+): string {
+  const majors = catalog.groups.filter((group) => group.major);
+  const inRange = majors.filter(
+    (group) =>
+      statusFor(volumes.byGroup[group.id] ?? 0, settings.min, settings.max) === "good",
+  ).length;
+  return `<b class="num">${inRange}</b> <span class="of">of ${majors.length}</span> <span class="what">major muscle groups are in your ${settings.min} to ${settings.max} weekly set range.</span>`;
+}
+
+/**
+ * One bar per major muscle group against the target band. The number, the
+ * status in words and the day count all print beside the bar, so the colour is
+ * a second signal and never the only one.
+ *
+ * The scale grows with the week: a quarter above the target's top, or the
+ * biggest group if that is larger, so no bar can outrun its track.
+ */
+export function barsMarkup(
+  volumes: VolumeResult,
+  catalog: Catalog,
+  settings: Settings,
+  program: Program,
+): string {
+  const majors = catalog.groups.filter((group) => group.major);
+  const biggest = Math.max(0, ...majors.map((group) => volumes.byGroup[group.id] ?? 0));
+  const scale = Math.max(settings.max * 1.25, biggest, 1);
+  const pct = (sets: number): string => `${Math.min(100, (sets / scale) * 100).toFixed(1)}%`;
+  const days = trainingDays(program, catalog);
+
+  const rows = majors
+    .map((group) => {
+      const sets = volumes.byGroup[group.id] ?? 0;
+      const status = statusFor(sets, settings.min, settings.max);
+      const count = days[group.id]?.length ?? 0;
+      return `<div class="bar-row">
+      <span class="bar-name">${escapeHtml(group.name)}</span>
+      <span class="bar-track" aria-hidden="true"><i class="bar-band" style="left: ${pct(settings.min)}; width: ${pct(settings.max - settings.min)}"></i><i class="bar-fill st-${status}" style="width: ${pct(sets)}"></i></span>
+      <span class="bar-val"><b>${formatSets(sets)}</b> ${STATUS_TEXT[status].toLowerCase()}</span>
+      <span class="bar-days">${count} ${count === 1 ? "day" : "days"}</span>
+    </div>`;
+    })
+    .join("");
+
+  return `<h3>Weekly sets by muscle</h3>
+    <p class="meta">The shaded band is your ${settings.min} to ${settings.max} set target.</p>
+    <div class="bars">${rows}</div>`;
 }
 
 function suggestButton(
@@ -117,7 +175,15 @@ export function gapsMarkup(
       const sets = formatSets(volumes.byGroup[groupId] ?? 0);
       return `<div class="gap"><span><strong>${escapeHtml(group.name)}</strong>: ${sets} of ${settings.min} sets</span>${button}</div>`;
     })
-    .join("");
+    .filter(Boolean);
 
-  return `<h3>Gaps</h3>${rows}`;
+  // Three up front, the rest one tap away. A new program can be short on most
+  // groups at once, and a dozen rows above the lifts buries the lifts; folding
+  // rather than cutting means nothing is hidden without saying so.
+  const SHOWN = 3;
+  const rest = rows.slice(SHOWN);
+  const more = rest.length > 0
+    ? `<details class="more-gaps"><summary>${rest.length} more ${rest.length === 1 ? "gap" : "gaps"}</summary>${rest.join("")}</details>`
+    : "";
+  return `<h3>Gaps</h3>${rows.slice(0, SHOWN).join("")}${more}`;
 }
