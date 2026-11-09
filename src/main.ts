@@ -111,6 +111,12 @@ export function mount(root: HTMLElement): void {
    * serializable object that a future sync would carry.
    */
   let visibleDay = 0;
+  /**
+   * Whether the settings card is unfolded. Starts open on a wide screen and
+   * closed on a phone, then follows whatever the reader does with it, so a
+   * re-render never folds the card back up under their hands.
+   */
+  let setupOpen = !(window.matchMedia?.("(max-width: 960px)").matches ?? false);
 
   root.innerHTML = shellMarkup();
   // The hero reads only the catalog, which cannot change while the page is
@@ -202,7 +208,7 @@ export function mount(root: HTMLElement): void {
 
   function render(): void {
     const focus = focusedSelector();
-    part("controls").innerHTML = controlsMarkup(state);
+    part("controls").innerHTML = controlsMarkup(state, catalog.goals, catalog.placementQuestions, setupOpen);
     // Clamped here rather than at every edit: the program is the only thing that
     // can invalidate it, and it is rebuilt from scratch on every render anyway.
     if (visibleDay >= state.program.length) visibleDay = 0;
@@ -517,6 +523,17 @@ export function mount(root: HTMLElement): void {
     const tip = part("tip");
     if (!tip.hidden) tip.hidden = true;
   }
+
+  root.addEventListener(
+    "toggle",
+    (event) => {
+      const el = event.target as HTMLElement | null;
+      if (el instanceof HTMLDetailsElement && el.classList.contains("setup")) {
+        setupOpen = el.open;
+      }
+    },
+    true,
+  );
 
   figures.addEventListener("pointerover", (event) => {
     const region = (event.target as Element | null)?.closest?.("[data-region]");
