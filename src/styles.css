@@ -117,9 +117,26 @@ button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
 .wrap{max-width:1240px;margin:0 auto;padding:24px 20px 48px}
-.top{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:18px}
-.top h1{font-size:2.4rem}
-.top p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+/* The hero. One column: the headline asks, the lede answers, the button starts,
+   and the counts are the proof. Sizes step down on a phone rather than wrapping
+   a 3rem headline into five lines. */
+.top{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-bottom:22px}
+.top h1{font-size:clamp(2.1rem,5.2vw,3.25rem);letter-spacing:-.01em;max-width:18ch}
+.top .eyebrow{display:flex;align-items:center;gap:8px;margin:0;font-size:.78rem;font-weight:600;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.top .eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--good);flex:none}
+.top .lede{margin:0;color:var(--muted);max-width:62ch;font-size:1.05rem;line-height:1.5}
+.top .cta{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 0}
+/* 44px, the touch target floor. The app's other buttons sit at 38px, which is
+   fine for a control you aim at with a cursor beside its label, but these two
+   are the first thing a thumb lands on. */
+.top .cta .btn{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.top .cta .btn:hover{text-decoration:none}
+.top .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 20px;
+  list-style:none;margin:8px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+.top .stats li{display:flex;flex-direction:column;gap:2px}
+.top .stats b{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:2rem;line-height:1}
+.top .stats span{font-size:.85rem;color:var(--muted)}
 
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:16px 20px;align-items:start;background:var(--surface);
   border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
