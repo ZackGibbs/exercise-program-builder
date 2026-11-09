@@ -138,6 +138,23 @@ button,select,input,textarea{font:inherit;color:inherit}
 .top .stats b{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:2rem;line-height:1}
 .top .stats span{font-size:.85rem;color:var(--muted)}
 
+/* The settings card, folded on a phone. On a wide screen the summary would
+   only restate the controls sitting right under it, so it is hidden and the
+   card is always open. The script decides the initial state from the viewport
+   and then follows the reader. */
+.setup{margin-bottom:18px}
+.setup > summary{display:none}
+.setup > summary::-webkit-details-marker{display:none}
+.setup .controls{margin-bottom:0}
+@media (max-width:960px){
+  .setup > summary{display:flex;align-items:center;gap:8px;justify-content:space-between;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+    min-height:44px;cursor:pointer;list-style:none;font-size:.92rem}
+  .setup > summary::after{content:"Change";color:var(--accent);font-weight:600;font-size:.85rem;flex:none}
+  .setup[open] > summary{border-radius:14px 14px 0 0;margin-bottom:-1px}
+  .setup[open] > summary::after{content:"Done"}
+  .setup[open] .controls{border-radius:0 0 14px 14px}
+}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:16px 20px;align-items:start;background:var(--surface);
   border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
 .field{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--muted)}
@@ -249,7 +266,15 @@ textarea{width:100%;min-height:200px;margin-top:8px;background:var(--bg);color:v
 
 @media (max-width:960px){
   .layout{grid-template-columns:1fr}
-  .panel{order:-1}
+  /* The program first, the map after it. The panel used to be hoisted above the
+     days, which put the figure, the legend, the summary, the muscle detail, the
+     how-to, the frequency grid and the gaps between the settings and the lifts.
+     The program is the output; the map is the check on it, and a check belongs
+     after the thing it checks. Done with order rather than by moving the
+     markup, so the reading order for a screen reader follows the visual one and
+     the wide layout is untouched. */
+  .days{order:1}
+  .panel{order:2}
   .fig svg{max-height:300px}
   .actions{margin-left:0}
 }

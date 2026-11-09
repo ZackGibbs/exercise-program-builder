@@ -65,10 +65,33 @@ function placementMarkup(settings: Settings, questions: PlacementQuestion[]): st
   </details>`;
 }
 
+/**
+ * One line naming what the settings currently say, shown on the folded card so
+ * a phone reader knows what they are opening without opening it. Built from the
+ * same option labels the controls use, lower cased mid-sentence, so the summary
+ * and the dropdowns can never disagree.
+ */
+export function setupSummary(settings: Settings, goals: Goal[]): string {
+  const lower = (text: string): string => text.charAt(0).toLowerCase() + text.slice(1);
+  const label = <T,>(options: Array<[T, string]>, value: T): string =>
+    lower(options.find(([v]) => v === value)?.[1] ?? "");
+
+  const parts = [
+    `${settings.days} days a week`,
+    label(EQUIPMENT_OPTIONS, settings.equipment),
+    lower(goals.find((g) => g.id === settings.goal)?.name ?? ""),
+    settings.intensity === "custom"
+      ? `${settings.min} to ${settings.max} sets a week`
+      : label(INTENSITY_OPTIONS, settings.intensity),
+  ];
+  return parts.filter(Boolean).join(", ");
+}
+
 export function controlsMarkup(
   settings: Settings,
   goals: Goal[] = loadCatalog().goals,
   questions: PlacementQuestion[] = loadCatalog().placementQuestions,
+  setupOpen = true,
 ): string {
   const days = DAY_COUNTS.map(
     (n) =>
@@ -104,7 +127,9 @@ export function controlsMarkup(
       `<button data-action="figure" data-figure="${value}" aria-pressed="${settings.figure === value}">${label}</button>`,
   ).join("");
 
-  return `<section class="controls" aria-label="Program settings">
+  return `<details class="setup"${setupOpen ? " open" : ""}>
+<summary>${escapeHtml(setupSummary(settings, goals))}</summary>
+<section class="controls" aria-label="Program settings">
   <div class="field">Days per week
     <div class="seg" role="group" aria-label="Days per week">${days}</div>
   </div>
@@ -131,5 +156,6 @@ export function controlsMarkup(
     <button class="btn" data-action="clear">Clear</button>
   </div>
 </section>
+</details>
 ${placementMarkup(settings, questions)}`;
 }
