@@ -58,15 +58,38 @@ function rowMarkup(
   </li>`;
 }
 
+/**
+ * The day switcher, drawn only below 960px by the stylesheet. One day at a time
+ * is both shorter to scroll and closer to the moment it is read in: standing in
+ * a gym, today is the only day that matters. A one day program gets no
+ * switcher, because there is nothing to switch between.
+ *
+ * Buttons with aria-pressed rather than a tablist: on a wide screen every day is
+ * visible at once and the switcher is gone, so calling these tabs would promise
+ * a relationship the layout does not keep.
+ */
+function daySwitcherMarkup(dayCount: number, visibleDay: number): string {
+  if (dayCount < 2) return "";
+  const buttons = Array.from({ length: dayCount }, (_, index) => {
+    const on = index === visibleDay;
+    return `<button class="mini${on ? " on" : ""}" data-action="day" data-d="${index}" aria-pressed="${on}" aria-label="Show day ${index + 1}">Day ${index + 1}</button>`;
+  }).join("");
+  return `<div class="day-tabs" role="group" aria-label="Which day to show">${buttons}</div>`;
+}
+
 export function dayColumnsMarkup(
   program: Program,
   catalog: Catalog,
   settings: Settings,
   openFamily: string | null = null,
+  visibleDay = 0,
 ): string {
   const options = addOptionsMarkup(catalog, settings);
+  // A day index from state can outlive the program it pointed into, when the day
+  // count drops. Falling back to the first day beats rendering nothing at all.
+  const shownDay = visibleDay >= 0 && visibleDay < program.length ? visibleDay : 0;
 
-  return program
+  return daySwitcherMarkup(program.length, shownDay) + program
     .map((day, dayIndex) => {
       const shown = day
         .map((entry, index) => ({ entry, index }))
@@ -79,7 +102,7 @@ export function dayColumnsMarkup(
         .join("");
       const body = rows || `<li class="empty">Add exercises below, or load a starter template.</li>`;
 
-      return `<article class="day">
+      return `<article class="day${dayIndex === shownDay ? " on" : ""}">
   <h2>Day ${dayIndex + 1}<span>${plural(shown.length, "exercise", "exercises")}, ${plural(sets, "set")}</span></h2>
   <ul class="items">${body}</ul>
   <div class="add">

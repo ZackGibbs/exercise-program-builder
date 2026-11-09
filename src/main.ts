@@ -105,6 +105,12 @@ export function mount(root: HTMLElement): void {
   let howToFamily: string | null = null;
   /** Set by a How click, cleared once the panel has been brought into view. */
   let revealHowTo = false;
+  /**
+   * Which day the narrow layout shows. View state, not program state: it is
+   * nobody's business but this browser tab's, so it stays out of the one
+   * serializable object that a future sync would carry.
+   */
+  let visibleDay = 0;
 
   root.innerHTML = shellMarkup();
   // The hero reads only the catalog, which cannot change while the page is
@@ -197,7 +203,10 @@ export function mount(root: HTMLElement): void {
   function render(): void {
     const focus = focusedSelector();
     part("controls").innerHTML = controlsMarkup(state);
-    days.innerHTML = dayColumnsMarkup(state.program, catalog, state, howToFamily);
+    // Clamped here rather than at every edit: the program is the only thing that
+    // can invalidate it, and it is rebuilt from scratch on every render anyway.
+    if (visibleDay >= state.program.length) visibleDay = 0;
+    days.innerHTML = dayColumnsMarkup(state.program, catalog, state, howToFamily, visibleDay);
     part("emailCapture").innerHTML = emailCaptureMarkup();
     renderPanel();
     saveState(state);
@@ -346,6 +355,13 @@ export function mount(root: HTMLElement): void {
           state,
         );
         track("gap_fixed", { group: button.getAttribute("data-group") ?? "" });
+        break;
+      }
+      case "day": {
+        const picked = Number(button.getAttribute("data-d"));
+        if (Number.isInteger(picked) && picked >= 0 && picked < state.program.length) {
+          visibleDay = picked;
+        }
         break;
       }
       case "howto":

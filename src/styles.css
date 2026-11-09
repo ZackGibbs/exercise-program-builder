@@ -170,6 +170,25 @@ button,select,input,textarea{font:inherit;color:inherit}
 .mini:disabled{opacity:.4;cursor:default}
 /* The open How button. Weight and border carry it as well as colour, so the
    pressed state survives a reader who cannot tell the two fills apart. */
+/* The day switcher. Hidden on a wide screen, where every day is already
+   visible, so it only exists where it changes the layout. */
+.day-tabs{display:none;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.day-tabs .mini{flex:1 1 auto;min-width:88px;text-align:center}
+@media (max-width:960px){
+  .day-tabs{display:flex}
+  /* One day at a time below 960px. On a wide screen this selector never
+     applies, so every column stays visible and the switcher stays hidden. */
+  .day:not(.on){display:none}
+}
+/* A finger is not a cursor. The row controls, sets up and down, easier, harder,
+   How and remove, are the whole interaction on a phone, and 30px is under the
+   44px target. Keyed on the pointer rather than the width, so a touch laptop
+   gets it too. */
+@media (pointer: coarse){
+  .mini{min-height:44px;padding:4px 12px}
+  .remove{min-height:44px;min-width:44px}
+  .add select,.field select,.range input,.seg button,.btn{min-height:44px}
+}
 .mini.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
 .sets{display:inline-flex;align-items:center;gap:6px;margin-right:6px}
 .sets b{min-width:2ch;text-align:center}
