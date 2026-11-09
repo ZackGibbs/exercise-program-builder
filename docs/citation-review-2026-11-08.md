@@ -1,8 +1,18 @@
 # Citation review, 8 November 2026
 
-**Nothing in `data/exercises.json` has been edited.** HANDOFF.md prompt 4 asks for
-proposals first, so this is the proposal. Every family still carries
-`"citations": []` and `mapping_status: "draft"`, and will until you approve.
+**Approved by Zack on 8 November 2026 and applied.** The 19 citations below and
+the `calf` correction are now in `data/exercises.json`; those families carry
+`mapping_status: "cited: primary regions traced to the sources listed"`. The
+families under "nothing good enough" keep `"citations": []` and stay draft.
+
+**One family was missing from this review: `antirot`.** The table covers 19
+families and the uncited list covers 6, which is 25 of 26. The anti-rotation
+family was never searched for. It stays draft and uncited, and it is the first
+thing to pick up in the second pass.
+
+Citations are stored as the PubMed Central id and title, with no url. The
+records were confirmed through NCBI's eutils API rather than by fetching each
+article page, and CLAUDE.md allows no url that was not fetched and confirmed.
 
 ## How these were found
 

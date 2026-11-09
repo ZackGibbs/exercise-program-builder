@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { shellMarkup } from "../src/main.ts";
+import { catalog } from "./helpers.ts";
 
 import { join } from "node:path";
 
@@ -37,8 +38,15 @@ describe("the How this works page", () => {
     expect(html).toContain("once per muscle group");
   });
 
-  test("says the mappings are not yet cited, rather than implying they are", () => {
-    expect(page()).toMatch(/draft/i);
+  test("reports how many mappings are cited and how many are still draft", () => {
+    const html = page();
+    const cited = catalog.families.filter((f) => f.citations.length > 0).length;
+    const draft = catalog.families.length - cited;
+    expect(html).toMatch(/draft/i);
+    // The counts are written into the copy, so the page cannot quietly drift
+    // from the data the way it would if it only said "some".
+    expect(html).toContain(`${cited} of the ${catalog.families.length}`);
+    expect(html).toContain(`other ${draft}`);
   });
 
   test("keeps the medical note and a way back to the builder", () => {
