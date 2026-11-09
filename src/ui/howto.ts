@@ -74,7 +74,7 @@ function section(title: string, kind: string, links: Link[], familyId: string): 
  * conditional, and a row never shows a guess.
  */
 export function howToMarkup(
-  familyId: string | null,
+  familyId: string,
   catalog: Catalog,
   exerciseName: string | null = null,
 ): string {
@@ -84,10 +84,6 @@ export function howToMarkup(
   const heading = exerciseName
     ? `<h3>How to do it: ${escapeHtml(exerciseName)}</h3>`
     : `<h3>How to do it</h3>`;
-
-  if (familyId === null) {
-    return `<h3>How to do it</h3><p class="meta">Choose How on an exercise to see what it trains and where to learn the movement.</p>`;
-  }
 
   const family = catalog.familyById.get(familyId);
   if (!family) {

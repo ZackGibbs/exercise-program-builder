@@ -80,7 +80,9 @@ describe("the app, once the how-to panel exists", () => {
   const click = (el: Element | null | undefined) =>
     el?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   const howButtons = () => [...root.querySelectorAll('[data-action="howto"]')];
-  const panelText = () => root.querySelector("#howto")?.textContent ?? "";
+  // The how-to moved into the open row on 9 November 2026, so there is no
+  // panel to read: its text is whatever the one open block says.
+  const panelText = () => root.querySelector(".howto")?.textContent ?? "";
 
   beforeEach(() => {
     localStorage.clear();
@@ -95,8 +97,11 @@ describe("the app, once the how-to panel exists", () => {
     root.remove();
   });
 
-  test("announces the panel, so pressing How is not silent", () => {
-    expect(root.querySelector("#howto")?.getAttribute("role")).toBe("status");
+  test("ties the pressed control to the block it opened, so it is not silent", () => {
+    click(howButtons()[0]);
+    const controls = howButtons()[0]?.getAttribute("aria-controls");
+    expect(controls).toBeTruthy();
+    expect(root.querySelector(`#${controls}`)).not.toBeNull();
   });
 
   test("marks the open control as expanded", () => {
@@ -120,17 +125,20 @@ describe("the app, once the how-to panel exists", () => {
     }
   });
 
-  test("closes the panel when its exercise is removed", () => {
+  // Inline, closing is the block going away: there is no panel left to fall back
+  // to a prompt, and a how-to for an exercise that is no longer there would be
+  // answering a question nobody can see.
+  test("takes the how-to away with the exercise it belonged to", () => {
     click(howButtons()[0]);
     expect(panelText()).toContain("Trains");
     click(root.querySelector('[data-action="remove"]'));
-    expect(panelText()).toContain("Choose How on an exercise");
+    expect(root.querySelectorAll(".howto")).toHaveLength(0);
   });
 
-  test("closes the panel when the program is cleared", () => {
+  test("takes it away when the program is cleared", () => {
     click(howButtons()[0]);
     click(root.querySelector('[data-action="clear"]'));
-    expect(panelText()).toContain("Choose How on an exercise");
+    expect(root.querySelectorAll(".howto")).toHaveLength(0);
   });
 
   test("names the dropped exercises when a full gym program moves to a cable gym", () => {
