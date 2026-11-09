@@ -294,3 +294,10 @@ describe("switching days in the running app", () => {
     expect(shown()).toBe(0);
   });
 });
+
+// Found in a 752px pane on 9 November 2026: the days container is a grid, so the
+// switcher rendered as tall columns beside the day card instead of a row above it.
+test("the day switcher spans the days grid rather than sitting in one cell", () => {
+  const css = readFileSync("src/styles.css", "utf8");
+  expect(css).toMatch(/\.day-tabs\{[^}]*grid-column:1\/-1/);
+});
