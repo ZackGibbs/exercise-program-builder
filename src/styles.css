@@ -238,6 +238,11 @@ textarea{width:100%;min-height:200px;margin-top:8px;background:var(--bg);color:v
 
 /* Content pages. The builder never imports contentPage.ts, so it has no ad slot. */
 .content h2{font-size:1.4rem;margin:18px 0 4px}
+/* A licence reproduced in full: long, pre-wrapped, and not meant to be pretty.
+   It wraps rather than scrolling sideways, because a licence that needs a
+   horizontal scrollbar on a phone has not really been given to the reader. */
+.licence{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;line-height:1.45;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 0}
 .content-body{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;max-width:70ch}
 .content-body p{margin:6px 0}
 .content-layout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}

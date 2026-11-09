@@ -75,10 +75,11 @@ export function shellMarkup(): string {
           <p>Each exercise adds a full set to the muscle groups it trains directly and half a set to the groups it trains indirectly, a fractional-counting approach used in recent training-volume research. An exercise counts once per muscle group, however many regions of that group it works.</p>
           <p>The default target of 10 to 20 weekly sets per muscle reflects the dose-response findings summarized by Schoenfeld, Ogborn and Krieger (2017). Newer lifters often grow well on less, so adjust the target to fit you.</p>
           <p>Training frequency is shown separately from volume because they are different things: ten sets spread over two days is not the same week as ten sets in one. Schoenfeld, Ogborn and Krieger (2016) is the review behind showing it. The grid reports what your week does and sets no target.</p>
-        <p>Muscle mappings are hand-curated from general exercise science and still need per-exercise citations.</p>
+        <p>Most muscle mappings now trace to an open-access study, and the few that do not are marked draft in the data. <a href="/how-it-works.html">How this works</a> says which, and what each source does and does not cover.</p>
         <p>Exercises marked <b>Core lift</b> are well studied compound patterns that make sensible defaults to build a week around. The mark does not say they suit you better than the alternatives, or that swapping one out is a mistake. Treat it as a starting point, not a ranking.</p>
         </details>
         <p class="meta"><a href="/how-it-works.html">How this works: the counting rules and their sources</a></p>
+        <p class="meta"><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/attributions.html">Attributions</a></p>
         <p class="note">General education, not medical advice.</p>
       </div>
     </aside>
