@@ -153,10 +153,25 @@ describe("every link in the data", () => {
     }
   });
 
-  test("stays on the family, since per variation links are deferred", () => {
+  /**
+   * Per variation links were deferred until 9 November 2026, when 11 rungs that
+   * have a Strength Level page of their own were approved. The other 107 still
+   * carry none, because no page exists to link to. tests/rung-guides.test.ts
+   * pins which 11; this one pins that nothing else sprouts a link quietly.
+   */
+  test("stays on the family for every rung but the eleven approved ones", () => {
+    const carrying = catalog.families.flatMap((family) =>
+      family.variations.filter((v) => v.links.length > 0).map((v) => `${family.id}/${v.id}`),
+    );
+    expect(carrying).toHaveLength(11);
+  });
+
+  test("gives a rung a written guide only, never a video of its own", () => {
     for (const family of catalog.families) {
       for (const variation of family.variations) {
-        expect(variation.links, `${family.id}/${variation.id}`).toHaveLength(0);
+        for (const link of variation.links) {
+          expect(link.type, `${family.id}/${variation.id}`).toBe("article");
+        }
       }
     }
   });

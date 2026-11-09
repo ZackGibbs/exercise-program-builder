@@ -56,15 +56,34 @@ async function checkVideo(url) {
   return { ok: true, note: `${data.author_name}: ${data.title}` };
 }
 
+/**
+ * Every link in the data, family level and rung level alike. The rung ones
+ * arrived on 9 November 2026 and this loop originally walked only families, so
+ * for one commit the checker reported "all 30 links" while quietly ignoring 11
+ * of them. A checker that does not check everything is worse than none.
+ */
+function everyLink(cat) {
+  const all = [];
+  for (const family of cat.families) {
+    for (const link of family.links) all.push({ where: family.id, link });
+    for (const variation of family.variations) {
+      for (const link of variation.links) {
+        all.push({ where: `${family.id}/${variation.id}`, link });
+      }
+    }
+  }
+  return all;
+}
+
 const problems = [];
-for (const family of catalog.families) {
-  for (const link of family.links) {
+{
+  for (const { where: family, link } of everyLink(catalog)) {
     const result = link.type === "article"
       ? await checkArticle(link.url)
       : await checkVideo(link.url);
     const mark = result.ok ? "ok  " : "BAD ";
-    console.log(`${mark} ${family.id.padEnd(10)} ${link.type.padEnd(7)} ${result.note}`);
-    if (!result.ok) problems.push({ family: family.id, url: link.url, note: result.note });
+    console.log(`${mark} ${family.padEnd(28)} ${link.type.padEnd(7)} ${result.note}`);
+    if (!result.ok) problems.push({ family, url: link.url, note: result.note });
     // Courtesy to someone else's server; this runs over about 25 links.
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
@@ -72,7 +91,7 @@ for (const family of catalog.families) {
 
 console.log("");
 if (problems.length === 0) {
-  console.log(`All ${catalog.families.flatMap((f) => f.links).length} links still do what the data says.`);
+  console.log(`All ${everyLink(catalog).length} links still do what the data says.`);
 } else {
   console.log(`${problems.length} link(s) need a human:`);
   for (const p of problems) console.log(`  ${p.family}: ${p.url}\n    ${p.note}`);

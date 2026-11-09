@@ -110,6 +110,7 @@ export function howToMarkup(
   familyId: string,
   catalog: Catalog,
   exerciseName: string | null = null,
+  variationId: string | null = null,
 ): string {
   // Naming the rung is what ties the panel to the button that opened it. The
   // panel sits in the far column, so without it the reader has to guess which
@@ -123,7 +124,16 @@ export function howToMarkup(
     return `<h3>How to do it</h3><p class="meta">That exercise is not in the data.</p>`;
   }
 
-  const guides = family.links.filter((l) => l.type === "article");
+  // A rung's own guide wins over the family's. SPEC.md kept Variation.links for
+  // exactly this, and 11 rungs have a Strength Level page of their own, approved
+  // on 9 November 2026. Videos stay on the family: nobody approved per rung ones.
+  const rungLinks = variationId
+    ? (catalog.variationById(familyId, variationId)?.links ?? [])
+    : [];
+  const rungGuides = rungLinks.filter((l) => l.type === "article");
+  const guides = rungGuides.length > 0
+    ? rungGuides
+    : family.links.filter((l) => l.type === "article");
   const sections =
     section("Form guide", "form", guides, family.id) +
     patternNote(guides, exerciseName) +
