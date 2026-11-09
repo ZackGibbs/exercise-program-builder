@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { buildCatalog } from "../src/data/catalog.ts";
 import { clearEvents, recentEvents } from "../src/analytics/events.ts";
@@ -129,5 +130,96 @@ describe("following a how-to link", () => {
     const event = recentEvents().at(-1);
     expect(event?.name).toBe("outbound_link_clicked");
     expect(event?.props).toEqual({ family: "squat" });
+  });
+});
+
+/**
+ * Zack could not tell the How button had done anything: the panel sits in the
+ * far column, it was headed "How to do it" with no exercise named, and the
+ * button it came from looked untouched. Three fixes, 9 November 2026.
+ */
+describe("making the How button's effect obvious", () => {
+  test("the panel names the exercise it is answering for", () => {
+    const doc = parse(howToMarkup("squat", catalog, "Leg press"));
+    expect(doc.querySelector("h3")?.textContent).toBe("How to do it: Leg press");
+  });
+
+  test("falls back to the plain heading when no exercise is named", () => {
+    const doc = parse(howToMarkup("squat", catalog, null));
+    expect(doc.querySelector("h3")?.textContent).toBe("How to do it");
+  });
+
+  test("the prompt still says what to do before anything is chosen", () => {
+    const doc = parse(howToMarkup(null, catalog, null));
+    expect(doc.querySelector("h3")?.textContent).toBe("How to do it");
+    expect(doc.textContent).toContain("Choose How on an exercise");
+  });
+
+  test("the open row's button is marked pressed, not just expanded", () => {
+    const markup = parse(dayColumnsMarkup(row("squat", "leg-press"), catalog, settings, "squat"));
+    const button = markup.querySelector('[data-action="howto"]');
+    expect(button?.getAttribute("aria-expanded")).toBe("true");
+    expect(button?.getAttribute("class")).toContain("on");
+  });
+
+  test("a closed row's button carries no pressed state", () => {
+    const markup = parse(dayColumnsMarkup(row("squat", "leg-press"), catalog, settings, null));
+    const button = markup.querySelector('[data-action="howto"]');
+    expect(button?.getAttribute("class")).not.toContain("on");
+  });
+
+  test("the pressed state is more than a colour change", () => {
+    const css = readFileSync("src/styles.css", "utf8");
+    const rule = css.match(/\.mini\.on\{([^}]*)\}/)?.[1] ?? "";
+    expect(rule, "no .mini.on rule in the stylesheet").not.toBe("");
+    expect(rule).toContain("font-weight");
+  });
+});
+
+describe("bringing the panel into view", () => {
+  let root: HTMLElement;
+  let scrolled: string[];
+
+  beforeEach(() => {
+    localStorage.clear();
+    clearEvents();
+    resetFlags();
+    scrolled = [];
+    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) {
+      scrolled.push(this.id);
+    };
+    root = document.createElement("div");
+    document.body.appendChild(root);
+  });
+
+  afterEach(() => root.remove());
+
+  const clickHow = (): void => {
+    const button = root.querySelector<HTMLButtonElement>('[data-action="howto"]');
+    if (!button) throw new Error("no How button rendered");
+    button.click();
+  };
+
+  test("scrolls the how-to into view when a How button opens it", () => {
+    mount(root);
+    clickHow();
+    expect(scrolled).toContain("howto");
+  });
+
+  test("leaves the page where it is when the same button closes it again", () => {
+    mount(root);
+    clickHow();
+    scrolled = [];
+    clickHow();
+    expect(scrolled).toEqual([]);
+  });
+
+  test("names the chosen exercise in the panel, so the click has a visible result", () => {
+    mount(root);
+    const button = root.querySelector<HTMLButtonElement>('[data-action="howto"]');
+    const name = button?.closest("li")?.querySelector(".name")?.textContent ?? "";
+    button?.click();
+    expect(name).not.toBe("");
+    expect(root.querySelector("#howto h3")?.textContent).toBe(`How to do it: ${name}`);
   });
 });

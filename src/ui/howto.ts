@@ -73,7 +73,18 @@ function section(title: string, kind: string, links: Link[], familyId: string): 
  * link still opens something worth reading. Only the link sections are
  * conditional, and a row never shows a guess.
  */
-export function howToMarkup(familyId: string | null, catalog: Catalog): string {
+export function howToMarkup(
+  familyId: string | null,
+  catalog: Catalog,
+  exerciseName: string | null = null,
+): string {
+  // Naming the rung is what ties the panel to the button that opened it. The
+  // panel sits in the far column, so without it the reader has to guess which
+  // row they are reading about.
+  const heading = exerciseName
+    ? `<h3>How to do it: ${escapeHtml(exerciseName)}</h3>`
+    : `<h3>How to do it</h3>`;
+
   if (familyId === null) {
     return `<h3>How to do it</h3><p class="meta">Choose How on an exercise to see what it trains and where to learn the movement.</p>`;
   }
@@ -87,7 +98,7 @@ export function howToMarkup(familyId: string | null, catalog: Catalog): string {
     section("Form guide", "form", family.links.filter((l) => l.type === "article"), family.id) +
     section("Watch it", "watch", family.links.filter((l) => l.type === "video"), family.id);
 
-  return `<h3>How to do it</h3>
+  return `${heading}
     <p>${escapeHtml(muscleSentence(family, catalog))}</p>
     <p class="meta">Reps: ${escapeHtml(family.reps)}. The map outlines what it works.</p>
     ${sections || `<p class="meta">No form link has been checked and approved for this one yet.</p>`}`;
