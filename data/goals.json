@@ -1,5 +1,5 @@
 {
-  "_note": "Goal presets. Each goal carries its own [family_id, sets] program per day count, the same shape as templates.json. The general goal has no programs of its own: it uses templates.json, so there is one source of truth for the balanced week. Families with no variation for the chosen equipment are skipped when the program is built. Set counts are hand-curated and calibrated so that no muscle group passes the default weekly maximum of 20 at any day count.",
+  "_note": "Goal presets. Each goal carries its own [family_id, sets] program per day count, the same shape as templates.json. The general goal has no programs of its own: it uses templates.json, so there is one source of truth for the balanced week. Families with no variation for the chosen equipment are skipped when the program is built. Retuned on 9 November 2026 against the rebuilt balanced week, by the same search over the app's counting rule: each goal trains every one of its focus groups harder than the balanced week and keeps them inside the 10 to 20 range, puts as many of the other major groups in range as its sessions allow, and keeps its own character, hip thrust, hinge and squat in the glute week, trunk work in every core session, no lunge, dip, carry or hinge in the supported week, four or five big lifts a day in the short one. No muscle group passes the default weekly maximum of 20 at any day count. Coverage optimised, not outcome tested: the set counts are not traced to a source.",
   "_sources": {
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/": {
       "title": "A Systematic Review of The Effects of Different Resistance Training Volumes on Muscle Hypertrophy",
@@ -44,7 +44,7 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/"
       ],
-      "status": "draft: hand-curated, set counts not yet traced to a source",
+      "status": "draft: coverage optimised against the counting rule, set counts not traced to a source",
       "programs": {
         "1": [
           [
@@ -53,12 +53,20 @@
               4
             ],
             [
-              "squat",
-              3
+              "hinge",
+              4
             ],
             [
-              "hinge",
-              3
+              "squat",
+              2
+            ],
+            [
+              "lunge",
+              4
+            ],
+            [
+              "legcurl",
+              4
             ],
             [
               "hpush",
@@ -69,7 +77,7 @@
               2
             ],
             [
-              "antiext",
+              "backext",
               2
             ]
           ]
@@ -78,108 +86,76 @@
           [
             [
               "hipthrust",
-              4
+              3
             ],
             [
-              "squat",
+              "hinge",
               4
             ],
             [
               "legcurl",
+              4
+            ],
+            [
+              "legext",
               3
             ],
             [
-              "adductor",
-              2
-            ],
-            [
-              "hpush",
+              "incline",
               3
             ],
             [
               "hpull",
               3
+            ],
+            [
+              "dip",
+              2
+            ],
+            [
+              "trunkflex",
+              2
             ]
           ],
           [
             [
+              "hipthrust",
+              3
+            ],
+            [
               "hinge",
-              4
+              2
+            ],
+            [
+              "squat",
+              3
             ],
             [
               "lunge",
               3
             ],
             [
-              "calf",
+              "legcurl",
               4
             ],
             [
-              "legext",
-              2
+              "incline",
+              3
             ],
             [
               "vpush",
-              3
-            ],
-            [
-              "vpull",
-              3
-            ],
-            [
-              "antiext",
               2
+            ],
+            [
+              "dip",
+              4
             ]
           ]
         ],
         "3": [
           [
             [
-              "hipthrust",
-              5
-            ],
-            [
               "hinge",
-              4
-            ],
-            [
-              "legcurl",
-              3
-            ],
-            [
-              "calf",
-              3
-            ],
-            [
-              "antiext",
-              2
-            ]
-          ],
-          [
-            [
-              "hpush",
-              4
-            ],
-            [
-              "vpull",
-              4
-            ],
-            [
-              "latraise",
-              3
-            ],
-            [
-              "curl",
-              3
-            ],
-            [
-              "triext",
-              3
-            ]
-          ],
-          [
-            [
-              "squat",
               4
             ],
             [
@@ -187,45 +163,11 @@
               3
             ],
             [
-              "adductor",
-              3
+              "legcurl",
+              2
             ],
             [
               "legext",
-              3
-            ],
-            [
-              "calf",
-              4
-            ],
-            [
-              "antirot",
-              2
-            ]
-          ]
-        ],
-        "4": [
-          [
-            [
-              "hipthrust",
-              5
-            ],
-            [
-              "hinge",
-              4
-            ],
-            [
-              "legcurl",
-              3
-            ],
-            [
-              "calf",
-              3
-            ]
-          ],
-          [
-            [
-              "hpush",
               4
             ],
             [
@@ -237,147 +179,55 @@
               4
             ],
             [
-              "latraise",
-              3
-            ],
-            [
               "triext",
-              3
-            ]
-          ],
-          [
-            [
-              "squat",
-              4
-            ],
-            [
-              "lunge",
-              3
-            ],
-            [
-              "adductor",
-              3
-            ],
-            [
-              "legext",
-              3
-            ],
-            [
-              "calf",
-              4
-            ]
-          ],
-          [
-            [
-              "hipthrust",
-              3
-            ],
-            [
-              "legcurl",
-              4
-            ],
-            [
-              "hpull",
-              4
-            ],
-            [
-              "curl",
-              3
-            ],
-            [
-              "antiext",
-              3
-            ],
-            [
-              "antirot",
               2
             ]
-          ]
-        ],
-        "5": [
+          ],
           [
             [
               "hipthrust",
-              4
+              2
             ],
             [
               "hinge",
-              4
-            ],
-            [
-              "legcurl",
               3
             ],
             [
-              "calf",
-              3
-            ]
-          ],
-          [
-            [
-              "hpush",
+              "squat",
               4
             ],
             [
               "incline",
-              3
-            ],
-            [
-              "vpull",
               4
             ],
             [
-              "latraise",
+              "dip",
               3
             ],
             [
-              "triext",
-              3
-            ]
-          ],
-          [
-            [
-              "squat",
-              4
-            ],
-            [
-              "lunge",
-              3
-            ],
-            [
-              "adductor",
-              3
-            ],
-            [
-              "legext",
-              3
-            ],
-            [
-              "calf",
-              4
-            ]
-          ],
-          [
-            [
-              "hipthrust",
-              3
-            ],
-            [
-              "legcurl",
-              4
+              "curl",
+              2
             ],
             [
               "backext",
-              2
-            ],
-            [
-              "antiext",
-              3
+              4
             ]
           ],
           [
             [
-              "fly",
+              "hinge",
+              2
+            ],
+            [
+              "legcurl",
+              4
+            ],
+            [
+              "vpull",
+              3
+            ],
+            [
+              "hpull",
               3
             ],
             [
@@ -385,20 +235,266 @@
               3
             ],
             [
+              "curl",
+              3
+            ],
+            [
+              "trunkflex",
+              4
+            ]
+          ]
+        ],
+        "4": [
+          [
+            [
+              "hinge",
+              2
+            ],
+            [
+              "legcurl",
+              3
+            ],
+            [
+              "calf",
+              4
+            ],
+            [
+              "hpull",
+              2
+            ],
+            [
+              "dip",
+              3
+            ],
+            [
+              "curl",
+              2
+            ],
+            [
+              "antiext",
+              4
+            ]
+          ],
+          [
+            [
+              "hinge",
+              3
+            ],
+            [
+              "squat",
+              4
+            ],
+            [
+              "legcurl",
+              3
+            ],
+            [
+              "legext",
+              4
+            ],
+            [
+              "vpush",
+              2
+            ],
+            [
+              "reardelt",
+              2
+            ],
+            [
+              "trunkflex",
+              2
+            ]
+          ],
+          [
+            [
+              "squat",
+              3
+            ],
+            [
+              "lunge",
+              2
+            ],
+            [
+              "legcurl",
+              4
+            ],
+            [
+              "incline",
+              2
+            ],
+            [
               "hpull",
               4
+            ],
+            [
+              "dip",
+              3
+            ],
+            [
+              "curl",
+              2
+            ]
+          ],
+          [
+            [
+              "hipthrust",
+              2
+            ],
+            [
+              "squat",
+              2
+            ],
+            [
+              "legcurl",
+              2
+            ],
+            [
+              "incline",
+              4
+            ],
+            [
+              "hpull",
+              4
+            ],
+            [
+              "curl",
+              2
+            ],
+            [
+              "trunkflex",
+              4
+            ]
+          ]
+        ],
+        "5": [
+          [
+            [
+              "squat",
+              3
+            ],
+            [
+              "lunge",
+              4
+            ],
+            [
+              "legcurl",
+              4
+            ],
+            [
+              "incline",
+              2
+            ],
+            [
+              "hpull",
+              2
+            ],
+            [
+              "curl",
+              3
+            ]
+          ],
+          [
+            [
+              "hinge",
+              2
+            ],
+            [
+              "squat",
+              2
+            ],
+            [
+              "legcurl",
+              2
+            ],
+            [
+              "calf",
+              4
+            ],
+            [
+              "incline",
+              4
+            ],
+            [
+              "trunkflex",
+              4
+            ]
+          ],
+          [
+            [
+              "hinge",
+              3
+            ],
+            [
+              "legcurl",
+              2
+            ],
+            [
+              "legext",
+              4
+            ],
+            [
+              "calf",
+              2
+            ],
+            [
+              "vpull",
+              4
+            ],
+            [
+              "trunkflex",
+              3
+            ]
+          ],
+          [
+            [
+              "hinge",
+              4
+            ],
+            [
+              "incline",
+              2
+            ],
+            [
+              "vpull",
+              3
+            ],
+            [
+              "hpull",
+              2
+            ],
+            [
+              "vpush",
+              3
+            ],
+            [
+              "latraise",
+              4
+            ]
+          ],
+          [
+            [
+              "hipthrust",
+              2
+            ],
+            [
+              "incline",
+              3
+            ],
+            [
+              "vpull",
+              3
+            ],
+            [
+              "dip",
+              3
             ],
             [
               "reardelt",
               3
             ],
             [
-              "curl",
-              3
-            ],
-            [
-              "antirot",
-              2
+              "trunkflex",
+              4
             ]
           ]
         ]
@@ -412,7 +508,7 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/"
       ],
-      "status": "draft: hand-curated, set counts not yet traced to a source",
+      "status": "draft: coverage optimised against the counting rule, set counts not traced to a source",
       "programs": {
         "1": [
           [
@@ -421,31 +517,27 @@
               4
             ],
             [
-              "hpull",
+              "incline",
               4
             ],
             [
-              "vpush",
+              "hpull",
               3
             ],
             [
-              "vpull",
+              "vpush",
+              4
+            ],
+            [
+              "dip",
+              4
+            ],
+            [
+              "fly",
               3
             ],
             [
               "curl",
-              2
-            ],
-            [
-              "triext",
-              2
-            ],
-            [
-              "hinge",
-              2
-            ],
-            [
-              "antiext",
               2
             ]
           ]
@@ -453,11 +545,19 @@
         "2": [
           [
             [
+              "squat",
+              2
+            ],
+            [
+              "hinge",
+              2
+            ],
+            [
               "hpush",
               4
             ],
             [
-              "incline",
+              "hpull",
               3
             ],
             [
@@ -465,45 +565,49 @@
               3
             ],
             [
-              "latraise",
-              3
+              "dip",
+              4
             ],
             [
-              "triext",
-              3
+              "curl",
+              4
             ],
             [
-              "antiext",
+              "antirot",
               2
             ]
           ],
           [
+            [
+              "hpush",
+              4
+            ],
+            [
+              "incline",
+              2
+            ],
             [
               "vpull",
               4
             ],
             [
               "hpull",
+              3
+            ],
+            [
+              "vpush",
+              2
+            ],
+            [
+              "dip",
               4
             ],
             [
-              "reardelt",
-              3
+              "legcurl",
+              2
             ],
             [
               "curl",
-              3
-            ],
-            [
-              "hinge",
-              3
-            ],
-            [
-              "squat",
-              3
-            ],
-            [
-              "calf",
               3
             ]
           ]
@@ -511,71 +615,87 @@
         "3": [
           [
             [
-              "hpush",
+              "squat",
               4
             ],
             [
-              "incline",
-              3
+              "hinge",
+              2
             ],
             [
-              "fly",
+              "hpush",
               3
             ],
-            [
-              "triext",
-              3
-            ],
-            [
-              "vpush",
-              3
-            ]
-          ],
-          [
             [
               "vpull",
-              4
+              3
             ],
             [
               "hpull",
               4
             ],
             [
-              "reardelt",
+              "dip",
+              4
+            ],
+            [
+              "legcurl",
+              2
+            ]
+          ],
+          [
+            [
+              "hpush",
               3
             ],
             [
+              "incline",
+              4
+            ],
+            [
+              "hpull",
+              3
+            ],
+            [
+              "vpush",
+              4
+            ],
+            [
               "curl",
+              4
+            ],
+            [
+              "trunkflex",
               4
             ]
           ],
           [
             [
-              "squat",
-              3
+              "hpush",
+              2
             ],
             [
-              "hinge",
-              3
+              "hpull",
+              4
             ],
             [
-              "latraise",
+              "vpush",
               4
             ],
             [
               "dip",
-              3
-            ],
-            [
-              "curl",
               2
             ],
             [
-              "calf",
-              3
+              "lunge",
+              4
             ],
             [
-              "antiext",
+              "curl",
+              4
+            ],
+            [
+              "triext",
               2
             ]
           ]
@@ -583,165 +703,75 @@
         "4": [
           [
             [
-              "hpush",
-              4
+              "squat",
+              2
             ],
-            [
-              "incline",
-              3
-            ],
-            [
-              "fly",
-              3
-            ],
-            [
-              "triext",
-              3
-            ]
-          ],
-          [
             [
               "vpull",
-              4
-            ],
-            [
-              "hpull",
-              4
-            ],
-            [
-              "reardelt",
               3
             ],
             [
-              "curl",
-              4
-            ]
-          ],
-          [
-            [
               "vpush",
-              4
-            ],
-            [
-              "latraise",
-              4
+              3
             ],
             [
               "dip",
-              3
+              4
             ],
             [
-              "triext",
-              3
-            ]
-          ],
-          [
-            [
-              "squat",
-              3
-            ],
-            [
-              "hinge",
-              3
-            ],
-            [
-              "hpull",
-              3
+              "legcurl",
+              2
             ],
             [
               "curl",
-              3
+              4
             ],
             [
-              "calf",
-              3
-            ],
-            [
-              "antiext",
+              "antirot",
               2
             ]
-          ]
-        ],
-        "5": [
+          ],
           [
+            [
+              "squat",
+              2
+            ],
+            [
+              "hinge",
+              2
+            ],
             [
               "hpush",
               4
             ],
             [
-              "incline",
-              4
-            ],
-            [
-              "fly",
-              3
-            ],
-            [
-              "triext",
-              3
-            ]
-          ],
-          [
-            [
               "vpull",
-              4
+              3
             ],
             [
               "hpull",
-              4
+              2
             ],
-            [
-              "reardelt",
-              3
-            ],
-            [
-              "curl",
-              4
-            ]
-          ],
-          [
             [
               "vpush",
-              4
-            ],
-            [
-              "latraise",
-              4
+              3
             ],
             [
               "dip",
-              3
-            ],
-            [
-              "triext",
-              3
+              4
             ]
           ],
           [
             [
               "incline",
-              3
+              4
             ],
             [
               "hpull",
-              4
+              2
             ],
             [
-              "curl",
-              4
-            ],
-            [
-              "reardelt",
-              3
-            ]
-          ],
-          [
-            [
-              "squat",
-              3
-            ],
-            [
-              "hinge",
+              "vpush",
               3
             ],
             [
@@ -749,7 +779,7 @@
               2
             ],
             [
-              "calf",
+              "curl",
               3
             ],
             [
@@ -757,8 +787,170 @@
               2
             ],
             [
-              "antirot",
+              "trunkflex",
+              4
+            ]
+          ],
+          [
+            [
+              "hpush",
               2
+            ],
+            [
+              "vpull",
+              4
+            ],
+            [
+              "legext",
+              2
+            ],
+            [
+              "reardelt",
+              3
+            ],
+            [
+              "curl",
+              4
+            ],
+            [
+              "trunkflex",
+              2
+            ],
+            [
+              "carry",
+              3
+            ]
+          ]
+        ],
+        "5": [
+          [
+            [
+              "squat",
+              2
+            ],
+            [
+              "hpush",
+              2
+            ],
+            [
+              "hpull",
+              2
+            ],
+            [
+              "dip",
+              4
+            ],
+            [
+              "latraise",
+              4
+            ],
+            [
+              "curl",
+              4
+            ]
+          ],
+          [
+            [
+              "squat",
+              2
+            ],
+            [
+              "hpull",
+              4
+            ],
+            [
+              "dip",
+              4
+            ],
+            [
+              "lunge",
+              3
+            ],
+            [
+              "curl",
+              3
+            ],
+            [
+              "antiext",
+              2
+            ]
+          ],
+          [
+            [
+              "incline",
+              3
+            ],
+            [
+              "vpull",
+              3
+            ],
+            [
+              "vpush",
+              3
+            ],
+            [
+              "dip",
+              3
+            ],
+            [
+              "legcurl",
+              2
+            ],
+            [
+              "latraise",
+              4
+            ]
+          ],
+          [
+            [
+              "hinge",
+              4
+            ],
+            [
+              "vpull",
+              2
+            ],
+            [
+              "dip",
+              3
+            ],
+            [
+              "curl",
+              3
+            ],
+            [
+              "antiext",
+              4
+            ],
+            [
+              "trunkflex",
+              2
+            ]
+          ],
+          [
+            [
+              "hpull",
+              2
+            ],
+            [
+              "vpush",
+              4
+            ],
+            [
+              "lunge",
+              2
+            ],
+            [
+              "legcurl",
+              4
+            ],
+            [
+              "curl",
+              2
+            ],
+            [
+              "antirot",
+              4
             ]
           ]
         ]
@@ -772,7 +964,7 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/"
       ],
-      "status": "draft: hand-curated, set counts not yet traced to a source",
+      "status": "draft: coverage optimised against the counting rule, set counts not traced to a source",
       "programs": {
         "1": [
           [
@@ -785,20 +977,24 @@
               4
             ],
             [
-              "hinge",
-              3
-            ],
-            [
               "reardelt",
+              4
+            ],
+            [
+              "hinge",
               2
             ],
             [
-              "hpush",
+              "vpush",
+              4
+            ],
+            [
+              "shrug",
               2
             ],
             [
-              "squat",
-              2
+              "carry",
+              4
             ]
           ]
         ],
@@ -817,42 +1013,54 @@
               3
             ],
             [
-              "curl",
+              "hinge",
               3
             ],
             [
-              "antiext",
+              "backext",
+              2
+            ],
+            [
+              "incline",
+              3
+            ],
+            [
+              "vpush",
+              3
+            ],
+            [
+              "legcurl",
               2
             ]
           ],
           [
             [
-              "hinge",
+              "vpull",
               4
             ],
             [
-              "backext",
-              3
-            ],
-            [
               "hpull",
-              3
+              4
             ],
             [
-              "latraise",
-              3
+              "reardelt",
+              4
             ],
             [
-              "hpush",
-              3
+              "incline",
+              4
             ],
             [
-              "squat",
-              3
+              "vpush",
+              2
             ],
             [
-              "calf",
-              3
+              "dip",
+              4
+            ],
+            [
+              "trunkflex",
+              2
             ]
           ]
         ],
@@ -867,37 +1075,23 @@
               4
             ],
             [
-              "reardelt",
-              3
-            ],
-            [
-              "curl",
-              3
-            ],
-            [
-              "latraise",
-              2
-            ]
-          ],
-          [
-            [
               "hinge",
-              4
+              3
             ],
             [
               "backext",
-              3
+              2
             ],
             [
-              "squat",
+              "dip",
+              4
+            ],
+            [
+              "legcurl",
               3
             ],
             [
               "calf",
-              3
-            ],
-            [
-              "antiext",
               2
             ]
           ],
@@ -907,24 +1101,58 @@
               4
             ],
             [
-              "hpull",
-              3
-            ],
-            [
               "reardelt",
-              3
+              4
             ],
             [
-              "hpush",
-              3
-            ],
-            [
-              "triext",
+              "incline",
               2
             ],
             [
-              "antirot",
+              "vpush",
               2
+            ],
+            [
+              "dip",
+              4
+            ],
+            [
+              "lunge",
+              3
+            ],
+            [
+              "legcurl",
+              3
+            ]
+          ],
+          [
+            [
+              "vpull",
+              4
+            ],
+            [
+              "hpull",
+              4
+            ],
+            [
+              "squat",
+              4
+            ],
+            [
+              "vpush",
+              2
+            ],
+            [
+              "lunge",
+              2
+            ],
+            [
+              "antiext",
+              3
+            ],
+            [
+              "trunkflex",
+              3
             ]
           ]
         ],
@@ -935,29 +1163,45 @@
               4
             ],
             [
-              "hpull",
+              "incline",
+              3
+            ],
+            [
+              "dip",
+              2
+            ],
+            [
+              "legcurl",
               4
             ],
             [
-              "reardelt",
+              "latraise",
               3
             ],
             [
-              "curl",
-              3
+              "antiext",
+              2
+            ],
+            [
+              "trunkflex",
+              2
             ]
           ],
           [
             [
-              "hinge",
-              4
-            ],
-            [
-              "backext",
+              "vpull",
               3
             ],
             [
-              "squat",
+              "hpull",
+              2
+            ],
+            [
+              "hinge",
+              2
+            ],
+            [
+              "incline",
               3
             ],
             [
@@ -965,7 +1209,11 @@
               3
             ],
             [
-              "calf",
+              "fly",
+              4
+            ],
+            [
+              "trunkflex",
               3
             ]
           ],
@@ -976,6 +1224,32 @@
             ],
             [
               "hpull",
+              4
+            ],
+            [
+              "reardelt",
+              3
+            ],
+            [
+              "incline",
+              2
+            ],
+            [
+              "lunge",
+              3
+            ],
+            [
+              "legcurl",
+              2
+            ],
+            [
+              "calf",
+              2
+            ]
+          ],
+          [
+            [
+              "hpull",
               3
             ],
             [
@@ -983,34 +1257,24 @@
               3
             ],
             [
-              "latraise",
-              3
-            ]
-          ],
-          [
+              "backext",
+              2
+            ],
             [
-              "hpush",
+              "incline",
+              2
+            ],
+            [
+              "dip",
+              3
+            ],
+            [
+              "lunge",
               4
             ],
             [
-              "vpush",
+              "trunkflex",
               3
-            ],
-            [
-              "fly",
-              2
-            ],
-            [
-              "triext",
-              3
-            ],
-            [
-              "antiext",
-              2
-            ],
-            [
-              "antirot",
-              2
             ]
           ]
         ],
@@ -1021,37 +1285,75 @@
               4
             ],
             [
-              "hpull",
-              4
-            ],
-            [
-              "reardelt",
-              3
-            ],
-            [
-              "curl",
-              3
-            ]
-          ],
-          [
-            [
-              "hinge",
-              4
-            ],
-            [
               "backext",
-              3
+              2
             ],
             [
               "squat",
               3
             ],
             [
+              "dip",
+              4
+            ],
+            [
               "legcurl",
               3
             ],
             [
+              "legext",
+              2
+            ]
+          ],
+          [
+            [
+              "vpull",
+              2
+            ],
+            [
+              "reardelt",
+              3
+            ],
+            [
+              "vpush",
+              3
+            ],
+            [
+              "fly",
+              4
+            ],
+            [
+              "latraise",
+              2
+            ],
+            [
+              "trunkflex",
+              4
+            ]
+          ],
+          [
+            [
+              "vpull",
+              4
+            ],
+            [
+              "hpush",
+              2
+            ],
+            [
+              "incline",
+              2
+            ],
+            [
+              "legcurl",
+              4
+            ],
+            [
               "calf",
+              3
+            ],
+            [
+              "trunkflex",
               3
             ]
           ],
@@ -1061,55 +1363,49 @@
               4
             ],
             [
-              "hpull",
+              "latraise",
               2
             ],
             [
-              "reardelt",
-              3
-            ],
-            [
-              "latraise",
-              3
-            ]
-          ],
-          [
-            [
-              "hpush",
-              4
-            ],
-            [
-              "vpush",
-              3
-            ],
-            [
-              "fly",
+              "curl",
               2
             ],
             [
               "triext",
               3
-            ]
-          ],
-          [
-            [
-              "lunge",
-              3
             ],
             [
-              "hipthrust",
-              3
-            ],
-            [
-              "carry",
-              2
+              "calf",
+              4
             ],
             [
               "antiext",
               3
+            ]
+          ],
+          [
+            [
+              "vpull",
+              4
             ],
             [
-              "antirot",
+              "reardelt",
+              4
+            ],
+            [
+              "hinge",
+              4
+            ],
+            [
+              "dip",
+              2
+            ],
+            [
+              "lunge",
+              2
+            ],
+            [
+              "shrug",
               2
             ]
           ]
@@ -1124,7 +1420,7 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/"
       ],
-      "status": "draft: hand-curated, set counts not yet traced to a source",
+      "status": "draft: coverage optimised against the counting rule, set counts not traced to a source",
       "programs": {
         "1": [
           [
@@ -1134,26 +1430,26 @@
             ],
             [
               "antirot",
-              3
+              4
             ],
             [
-              "squat",
-              3
-            ],
-            [
-              "hpush",
-              3
-            ],
-            [
-              "hpull",
-              3
-            ],
-            [
-              "hinge",
-              3
+              "trunkflex",
+              4
             ],
             [
               "carry",
+              4
+            ],
+            [
+              "hinge",
+              2
+            ],
+            [
+              "hpull",
+              4
+            ],
+            [
+              "dip",
               2
             ]
           ]
@@ -1166,48 +1462,64 @@
             ],
             [
               "antirot",
-              3
+              4
+            ],
+            [
+              "trunkflex",
+              4
             ],
             [
               "squat",
               3
             ],
             [
-              "hpush",
+              "hpull",
+              2
+            ],
+            [
+              "vpush",
+              2
+            ],
+            [
+              "dip",
               3
             ],
             [
-              "vpull",
-              3
-            ],
-            [
-              "curl",
+              "legcurl",
               2
             ]
           ],
           [
             [
               "antiext",
-              3
+              4
             ],
             [
               "antirot",
+              4
+            ],
+            [
+              "carry",
               3
             ],
             [
               "hinge",
-              3
+              2
             ],
             [
-              "vpush",
-              3
+              "incline",
+              4
             ],
             [
               "hpull",
-              3
+              2
             ],
             [
-              "calf",
+              "vpush",
+              2
+            ],
+            [
+              "dip",
               3
             ]
           ]
@@ -1216,22 +1528,30 @@
           [
             [
               "antiext",
-              4
+              2
             ],
             [
               "antirot",
               3
             ],
             [
-              "squat",
-              3
+              "trunkflex",
+              4
             ],
             [
-              "hpush",
-              3
+              "squat",
+              4
             ],
             [
               "vpull",
+              3
+            ],
+            [
+              "dip",
+              3
+            ],
+            [
+              "legcurl",
               3
             ]
           ],
@@ -1241,24 +1561,28 @@
               4
             ],
             [
-              "carry",
-              3
+              "trunkflex",
+              2
             ],
             [
               "hinge",
-              3
+              4
             ],
             [
-              "vpush",
-              3
+              "vpull",
+              4
             ],
             [
-              "hpull",
-              3
+              "dip",
+              4
             ],
             [
-              "latraise",
-              3
+              "legext",
+              2
+            ],
+            [
+              "reardelt",
+              2
             ]
           ],
           [
@@ -1268,11 +1592,11 @@
             ],
             [
               "antirot",
-              3
+              4
             ],
             [
-              "lunge",
-              3
+              "trunkflex",
+              2
             ],
             [
               "incline",
@@ -1283,12 +1607,12 @@
               3
             ],
             [
-              "curl",
-              3
+              "vpush",
+              4
             ],
             [
-              "calf",
-              3
+              "hipthrust",
+              2
             ]
           ]
         ],
@@ -1296,23 +1620,31 @@
           [
             [
               "antiext",
-              4
+              2
             ],
             [
-              "antirot",
+              "hinge",
               3
             ],
             [
-              "hpush",
-              4
+              "vpull",
+              2
             ],
             [
-              "hpull",
-              4
+              "dip",
+              3
+            ],
+            [
+              "legcurl",
+              3
+            ],
+            [
+              "latraise",
+              3
             ],
             [
               "curl",
-              3
+              4
             ]
           ],
           [
@@ -1325,64 +1657,80 @@
               3
             ],
             [
-              "squat",
-              4
-            ],
-            [
-              "legcurl",
-              3
-            ],
-            [
-              "calf",
-              3
-            ]
-          ],
-          [
-            [
-              "antiext",
-              3
-            ],
-            [
-              "antirot",
-              3
-            ],
-            [
               "incline",
-              3
+              4
             ],
             [
               "vpull",
               4
             ],
             [
-              "triext",
+              "lunge",
+              2
+            ],
+            [
+              "legcurl",
+              4
+            ]
+          ],
+          [
+            [
+              "antiext",
+              2
+            ],
+            [
+              "antirot",
+              4
+            ],
+            [
+              "trunkflex",
+              2
+            ],
+            [
+              "hpull",
+              4
+            ],
+            [
+              "vpush",
+              2
+            ],
+            [
+              "dip",
+              3
+            ],
+            [
+              "lunge",
               3
             ]
           ],
           [
             [
               "antiext",
-              3
+              2
             ],
             [
               "antirot",
-              3
-            ],
-            [
-              "hinge",
               4
             ],
             [
-              "vpush",
+              "trunkflex",
               3
             ],
             [
-              "latraise",
+              "hpull",
+              2
+            ],
+            [
+              "vpush",
+              2
+            ],
+            [
+              "lunge",
               3
             ],
             [
               "reardelt",
-              3
+              4
             ]
           ]
         ],
@@ -1390,40 +1738,74 @@
           [
             [
               "antiext",
-              3
-            ],
-            [
-              "antirot",
-              3
-            ],
-            [
-              "hpush",
               4
             ],
             [
-              "fly",
-              3
+              "trunkflex",
+              2
             ],
             [
-              "triext",
-              3
+              "hpush",
+              2
+            ],
+            [
+              "hpull",
+              4
+            ],
+            [
+              "vpush",
+              4
+            ],
+            [
+              "hipthrust",
+              2
             ]
           ],
           [
             [
               "antirot",
-              3
+              4
             ],
             [
-              "carry",
-              3
-            ],
-            [
-              "vpull",
+              "incline",
               4
             ],
             [
               "hpull",
+              3
+            ],
+            [
+              "lunge",
+              2
+            ],
+            [
+              "reardelt",
+              2
+            ],
+            [
+              "calf",
+              3
+            ]
+          ],
+          [
+            [
+              "antiext",
+              3
+            ],
+            [
+              "antirot",
+              3
+            ],
+            [
+              "hinge",
+              2
+            ],
+            [
+              "incline",
+              3
+            ],
+            [
+              "vpull",
               4
             ],
             [
@@ -1433,16 +1815,46 @@
           ],
           [
             [
-              "antiext",
-              3
-            ],
-            [
               "antirot",
               3
             ],
             [
+              "trunkflex",
+              4
+            ],
+            [
               "squat",
               4
+            ],
+            [
+              "incline",
+              2
+            ],
+            [
+              "vpull",
+              2
+            ],
+            [
+              "legcurl",
+              3
+            ]
+          ],
+          [
+            [
+              "trunkflex",
+              2
+            ],
+            [
+              "hpull",
+              4
+            ],
+            [
+              "dip",
+              3
+            ],
+            [
+              "hipthrust",
+              2
             ],
             [
               "legcurl",
@@ -1451,58 +1863,6 @@
             [
               "calf",
               4
-            ]
-          ],
-          [
-            [
-              "antiext",
-              2
-            ],
-            [
-              "antirot",
-              2
-            ],
-            [
-              "incline",
-              3
-            ],
-            [
-              "latraise",
-              3
-            ],
-            [
-              "reardelt",
-              3
-            ],
-            [
-              "vpush",
-              3
-            ]
-          ],
-          [
-            [
-              "antiext",
-              2
-            ],
-            [
-              "antirot",
-              2
-            ],
-            [
-              "hinge",
-              4
-            ],
-            [
-              "lunge",
-              3
-            ],
-            [
-              "hpull",
-              3
-            ],
-            [
-              "calf",
-              3
             ]
           ]
         ]
@@ -1516,36 +1876,36 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/"
       ],
-      "status": "draft: hand-curated, set counts not yet traced to a source",
+      "status": "draft: coverage optimised against the counting rule, set counts not traced to a source",
       "programs": {
         "1": [
           [
             [
-              "squat",
-              3
-            ],
-            [
-              "hipthrust",
-              3
-            ],
-            [
               "hpush",
-              3
+              4
             ],
             [
-              "hpull",
-              3
+              "incline",
+              4
             ],
             [
               "vpull",
+              4
+            ],
+            [
+              "hpull",
+              4
+            ],
+            [
+              "vpush",
+              4
+            ],
+            [
+              "hipthrust",
               2
             ],
             [
-              "calf",
-              2
-            ],
-            [
-              "antiext",
+              "fly",
               2
             ]
           ]
@@ -1557,49 +1917,65 @@
               4
             ],
             [
-              "legext",
-              3
+              "incline",
+              4
             ],
             [
-              "hpush",
-              3
+              "vpull",
+              4
             ],
             [
               "hpull",
-              3
+              2
             ],
             [
-              "calf",
-              3
+              "legcurl",
+              4
             ],
             [
-              "antiext",
+              "fly",
+              2
+            ],
+            [
+              "reardelt",
+              2
+            ],
+            [
+              "trunkflex",
               2
             ]
           ],
           [
             [
-              "hipthrust",
+              "squat",
               4
             ],
             [
-              "legcurl",
-              3
+              "incline",
+              4
+            ],
+            [
+              "hpull",
+              4
             ],
             [
               "vpush",
               3
             ],
             [
-              "vpull",
-              3
-            ],
-            [
-              "latraise",
+              "hipthrust",
               2
             ],
             [
-              "curl",
+              "reardelt",
+              3
+            ],
+            [
+              "calf",
+              2
+            ],
+            [
+              "trunkflex",
               2
             ]
           ]
@@ -1607,72 +1983,92 @@
         "3": [
           [
             [
-              "squat",
-              5
-            ],
-            [
-              "legext",
-              4
-            ],
-            [
-              "legcurl",
-              3
-            ],
-            [
-              "calf",
-              4
-            ],
-            [
-              "antiext",
-              3
-            ]
-          ],
-          [
-            [
-              "hpush",
-              4
-            ],
-            [
-              "incline",
+              "hpull",
               3
             ],
             [
               "vpush",
-              3
+              2
             ],
-            [
-              "latraise",
-              3
-            ],
-            [
-              "triext",
-              3
-            ]
-          ],
-          [
             [
               "hipthrust",
               4
             ],
             [
-              "backext",
+              "legcurl",
+              4
+            ],
+            [
+              "reardelt",
+              2
+            ],
+            [
+              "triext",
               3
+            ],
+            [
+              "trunkflex",
+              4
+            ]
+          ],
+          [
+            [
+              "squat",
+              3
+            ],
+            [
+              "incline",
+              4
             ],
             [
               "vpull",
               4
             ],
             [
-              "hpull",
+              "legcurl",
               4
+            ],
+            [
+              "legext",
+              2
             ],
             [
               "reardelt",
               3
             ],
             [
-              "curl",
+              "antiext",
+              2
+            ]
+          ],
+          [
+            [
+              "squat",
               3
+            ],
+            [
+              "incline",
+              4
+            ],
+            [
+              "vpull",
+              3
+            ],
+            [
+              "hpull",
+              2
+            ],
+            [
+              "vpush",
+              4
+            ],
+            [
+              "fly",
+              2
+            ],
+            [
+              "antiext",
+              4
             ]
           ]
         ],
@@ -1680,76 +2076,22 @@
           [
             [
               "squat",
-              4
-            ],
-            [
-              "legext",
               3
             ],
             [
-              "calf",
-              4
+              "vpull",
+              2
             ],
             [
-              "antiext",
-              3
-            ]
-          ],
-          [
-            [
-              "hpush",
-              4
-            ],
-            [
-              "incline",
-              3
-            ],
-            [
-              "fly",
-              3
-            ],
-            [
-              "triext",
-              3
-            ]
-          ],
-          [
-            [
-              "hipthrust",
-              4
-            ],
-            [
-              "squat",
+              "vpush",
               3
             ],
             [
               "legcurl",
-              4
-            ],
-            [
-              "backext",
-              3
-            ],
-            [
-              "calf",
-              3
-            ]
-          ],
-          [
-            [
-              "vpull",
-              4
-            ],
-            [
-              "hpull",
-              4
+              2
             ],
             [
               "reardelt",
-              3
-            ],
-            [
-              "latraise",
               3
             ],
             [
@@ -1757,7 +2099,97 @@
               3
             ],
             [
+              "calf",
+              4
+            ]
+          ],
+          [
+            [
+              "incline",
+              3
+            ],
+            [
+              "vpull",
+              4
+            ],
+            [
               "vpush",
+              3
+            ],
+            [
+              "hipthrust",
+              2
+            ],
+            [
+              "calf",
+              2
+            ],
+            [
+              "antiext",
+              2
+            ],
+            [
+              "trunkflex",
+              4
+            ]
+          ],
+          [
+            [
+              "squat",
+              2
+            ],
+            [
+              "hpush",
+              3
+            ],
+            [
+              "incline",
+              4
+            ],
+            [
+              "vpull",
+              2
+            ],
+            [
+              "vpush",
+              3
+            ],
+            [
+              "legcurl",
+              4
+            ],
+            [
+              "antiext",
+              2
+            ]
+          ],
+          [
+            [
+              "squat",
+              3
+            ],
+            [
+              "hpush",
+              2
+            ],
+            [
+              "vpull",
+              3
+            ],
+            [
+              "hpull",
+              3
+            ],
+            [
+              "legcurl",
+              4
+            ],
+            [
+              "latraise",
+              2
+            ],
+            [
+              "antiext",
               3
             ]
           ]
@@ -1766,99 +2198,131 @@
           [
             [
               "squat",
-              4
-            ],
-            [
-              "legext",
-              3
-            ],
-            [
-              "calf",
-              4
-            ],
-            [
-              "antiext",
-              3
-            ]
-          ],
-          [
-            [
-              "hpush",
-              4
+              2
             ],
             [
               "incline",
-              3
+              2
             ],
-            [
-              "fly",
-              3
-            ],
-            [
-              "triext",
-              3
-            ]
-          ],
-          [
             [
               "vpull",
               4
             ],
             [
-              "hpull",
-              4
+              "legcurl",
+              3
             ],
             [
               "reardelt",
               3
             ],
             [
-              "curl",
-              3
-            ]
-          ],
-          [
-            [
-              "hipthrust",
-              4
-            ],
-            [
-              "squat",
-              3
-            ],
-            [
-              "legcurl",
-              4
-            ],
-            [
-              "adductor",
-              3
-            ],
-            [
               "calf",
               3
             ]
           ],
           [
             [
-              "vpush",
-              4
-            ],
-            [
-              "latraise",
-              4
+              "squat",
+              2
             ],
             [
               "incline",
               3
             ],
             [
-              "hpull",
+              "vpull",
+              4
+            ],
+            [
+              "vpush",
+              4
+            ],
+            [
+              "latraise",
+              2
+            ],
+            [
+              "trunkflex",
+              2
+            ]
+          ],
+          [
+            [
+              "vpull",
+              2
+            ],
+            [
+              "vpush",
               3
             ],
             [
-              "antirot",
+              "hipthrust",
+              3
+            ],
+            [
+              "latraise",
+              3
+            ],
+            [
+              "antiext",
               2
+            ],
+            [
+              "trunkflex",
+              4
+            ]
+          ],
+          [
+            [
+              "squat",
+              3
+            ],
+            [
+              "hpush",
+              2
+            ],
+            [
+              "hpull",
+              2
+            ],
+            [
+              "vpush",
+              4
+            ],
+            [
+              "legcurl",
+              3
+            ],
+            [
+              "trunkflex",
+              3
+            ]
+          ],
+          [
+            [
+              "incline",
+              3
+            ],
+            [
+              "hpull",
+              2
+            ],
+            [
+              "hipthrust",
+              2
+            ],
+            [
+              "legcurl",
+              3
+            ],
+            [
+              "curl",
+              3
+            ],
+            [
+              "calf",
+              4
             ]
           ]
         ]
@@ -1872,12 +2336,12 @@
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC8884877/",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/"
       ],
-      "status": "draft: hand-curated, set counts not yet traced to a source",
+      "status": "draft: coverage optimised against the counting rule, set counts not traced to a source",
       "programs": {
         "1": [
           [
             [
-              "squat",
+              "hinge",
               4
             ],
             [
@@ -1885,48 +2349,26 @@
               4
             ],
             [
+              "incline",
+              4
+            ],
+            [
               "hpull",
               4
             ],
             [
-              "hinge",
-              3
-            ],
-            [
               "vpush",
-              3
+              4
             ],
             [
-              "vpull",
-              3
+              "dip",
+              4
             ]
           ]
         ],
         "2": [
           [
             [
-              "squat",
-              4
-            ],
-            [
-              "hpush",
-              4
-            ],
-            [
-              "hpull",
-              4
-            ],
-            [
-              "vpush",
-              3
-            ],
-            [
-              "calf",
-              3
-            ]
-          ],
-          [
-            [
               "hinge",
               4
             ],
@@ -1935,49 +2377,57 @@
               4
             ],
             [
+              "vpush",
+              4
+            ],
+            [
+              "dip",
+              4
+            ],
+            [
+              "calf",
+              4
+            ]
+          ],
+          [
+            [
+              "squat",
+              4
+            ],
+            [
+              "hpush",
+              4
+            ],
+            [
               "incline",
               4
             ],
             [
-              "lunge",
-              3
+              "hpull",
+              4
             ],
             [
               "carry",
-              2
+              4
             ]
           ]
         ],
         "3": [
           [
             [
-              "squat",
-              4
-            ],
-            [
-              "hpush",
-              4
-            ],
-            [
-              "hpull",
-              4
-            ],
-            [
-              "vpush",
-              3
-            ]
-          ],
-          [
-            [
               "hinge",
-              4
+              3
             ],
             [
               "vpull",
               4
             ],
             [
-              "incline",
+              "vpush",
+              4
+            ],
+            [
+              "dip",
               4
             ],
             [
@@ -1987,11 +2437,37 @@
           ],
           [
             [
-              "lunge",
+              "hinge",
               3
             ],
             [
-              "hipthrust",
+              "incline",
+              3
+            ],
+            [
+              "vpull",
+              4
+            ],
+            [
+              "calf",
+              4
+            ],
+            [
+              "carry",
+              4
+            ]
+          ],
+          [
+            [
+              "squat",
+              4
+            ],
+            [
+              "hinge",
+              4
+            ],
+            [
+              "vpull",
               4
             ],
             [
@@ -1999,36 +2475,28 @@
               3
             ],
             [
-              "hpull",
+              "calf",
               3
-            ],
-            [
-              "vpull",
-              3
-            ],
-            [
-              "carry",
-              2
             ]
           ]
         ],
         "4": [
           [
             [
-              "squat",
+              "vpull",
               4
             ],
             [
-              "hpush",
+              "vpush",
               4
             ],
             [
-              "hpull",
-              4
+              "lunge",
+              3
             ],
             [
               "calf",
-              3
+              4
             ]
           ],
           [
@@ -2041,35 +2509,39 @@
               4
             ],
             [
-              "incline",
-              4
+              "dip",
+              3
             ],
             [
-              "vpush",
-              3
+              "carry",
+              4
             ]
           ],
           [
             [
-              "lunge",
-              3
-            ],
-            [
-              "hipthrust",
+              "vpull",
               4
             ],
             [
-              "hpull",
-              3
+              "dip",
+              4
             ],
             [
-              "dip",
+              "lunge",
+              4
+            ],
+            [
+              "calf",
               3
             ]
           ],
           [
             [
               "squat",
+              4
+            ],
+            [
+              "incline",
               3
             ],
             [
@@ -2077,36 +2549,82 @@
               4
             ],
             [
-              "hpush",
-              3
-            ],
-            [
               "calf",
-              3
-            ],
-            [
-              "carry",
-              2
+              4
             ]
           ]
         ],
         "5": [
           [
             [
-              "squat",
-              4
-            ],
-            [
               "hpush",
+              3
+            ],
+            [
+              "vpull",
               4
             ],
             [
-              "hpull",
+              "lunge",
+              3
+            ],
+            [
+              "calf",
+              4
+            ]
+          ],
+          [
+            [
+              "vpull",
+              4
+            ],
+            [
+              "vpush",
+              4
+            ],
+            [
+              "hipthrust",
               4
             ],
             [
               "calf",
               3
+            ]
+          ],
+          [
+            [
+              "incline",
+              3
+            ],
+            [
+              "vpull",
+              4
+            ],
+            [
+              "lunge",
+              4
+            ],
+            [
+              "carry",
+              4
+            ]
+          ],
+          [
+            [
+              "squat",
+              3
+            ],
+            [
+              "hpush",
+              3
+            ],
+            [
+              "vpull",
+              4
+            ],
+            [
+              "vpush",
+              4
             ]
           ],
           [
@@ -2115,74 +2633,16 @@
               4
             ],
             [
-              "vpull",
-              4
-            ],
-            [
               "incline",
-              4
-            ],
-            [
-              "vpush",
-              3
-            ]
-          ],
-          [
-            [
-              "lunge",
-              2
-            ],
-            [
-              "hipthrust",
-              4
-            ],
-            [
-              "hpull",
-              3
-            ],
-            [
-              "dip",
-              3
-            ]
-          ],
-          [
-            [
-              "squat",
               3
             ],
             [
               "vpull",
               4
-            ],
-            [
-              "hpush",
-              3
             ],
             [
               "calf",
               3
-            ]
-          ],
-          [
-            [
-              "hipthrust",
-              2
-            ],
-            [
-              "incline",
-              3
-            ],
-            [
-              "dip",
-              3
-            ],
-            [
-              "vpush",
-              3
-            ],
-            [
-              "carry",
-              2
             ]
           ]
         ]
