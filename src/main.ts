@@ -23,9 +23,9 @@ import {
 import { controlsMarkup } from "./ui/controls.ts";
 import { dayColumnsMarkup } from "./ui/days.ts";
 import { frequencyMarkup } from "./ui/frequency.ts";
-import { heroMarkup } from "./ui/hero.ts";
+import { heroMarkup, heroStatsMarkup } from "./ui/hero.ts";
 import { regionTip, renderFigures, tipMarkup } from "./ui/map.ts";
-import { detailMarkup, gapsMarkup, legendMarkup, summaryMarkup } from "./ui/panel.ts";
+import { barsMarkup, detailMarkup, gapsMarkup, legendMarkup, scoreMarkup } from "./ui/panel.ts";
 import { emailCaptureMarkup, submitEmail } from "./ui/emailCapture.ts";
 import { shareUrl, takeSharedState } from "./state/share.ts";
 import type { AppState, DayCount, EquipmentChoice, Level } from "./types.ts";
@@ -42,25 +42,31 @@ let hashListener: (() => void) | null = null;
 
 export function shellMarkup(): string {
   return `<div class="wrap">
-  <header class="top" id="hero"></header>
-  <div id="controls"></div>
-  <p class="notice" id="equipNotice" role="status" aria-live="polite"></p>
-  <div class="layout">
-    <section class="days" id="days" aria-label="Workout days"></section>
-    <aside class="panel" aria-label="Muscle map">
+  <!--
+    One grid, six children, so a phone can reorder them: the headline and score
+    first, then the settings and the lifts, and the map after the lifts it
+    checks. On a wide screen the two dark cards sit side by side as one stage.
+  -->
+  <div class="board">
+    <section class="stage lead" aria-label="Coverage">
+      <header class="top" id="hero"></header>
+      <p class="score" id="summary"></p>
+      <div id="gaps"></div>
+    </section>
+    <section class="stage mapcard" aria-label="Muscle map">
       <div class="figures" id="figures"></div>
       <div class="tip" id="tip" hidden aria-hidden="true"></div>
       <div class="legend" id="legend"></div>
-      <p class="summary" id="summary"></p>
-      <!--
-        Order matters here. The muscle detail answers a click on the figure, so
-        it sits directly under it; the how-to answers a click in the day
-        columns; the frequency grid answers nothing and can wait. An answer far
-        from the thing it answers for reads as nothing having happened.
-      -->
-      <div class="block" id="detail"></div>
+      <div id="detail"></div>
+    </section>
+    <div class="setupwrap">
+      <div id="controls"></div>
+      <p class="notice" id="equipNotice" role="status" aria-live="polite"></p>
+    </div>
+    <section class="days" id="days" aria-label="Workout days"></section>
+    <aside class="panel" aria-label="Weekly volume">
+      <div id="bars"></div>
       <div class="block" id="frequency"></div>
-      <div class="block" id="gaps"></div>
       <div class="block">
         <button class="btn primary" data-action="copy" id="copyBtn">${COPY_LABEL}</button>
         <button class="btn" data-action="share" id="shareBtn">${SHARE_LABEL}</button>
@@ -81,6 +87,7 @@ export function shellMarkup(): string {
         <p class="note">General education, not medical advice.</p>
       </div>
     </aside>
+    <footer class="foot" id="stats"></footer>
   </div>
 </div>`;
 }
@@ -120,6 +127,8 @@ export function mount(root: HTMLElement): void {
   // open, so it is written once rather than on every render.
   const heroEl = root.querySelector("#hero");
   if (heroEl) heroEl.innerHTML = heroMarkup(catalog);
+  const statsEl = root.querySelector("#stats");
+  if (statsEl) statsEl.innerHTML = heroStatsMarkup(catalog);
   const part = (id: string): HTMLElement => {
     const el = root.querySelector<HTMLElement>(`#${id}`);
     if (!el) throw new Error(`missing shell element #${id}`);
@@ -166,7 +175,8 @@ export function mount(root: HTMLElement): void {
       hoveredFamily: hoveredFamily ?? howToFamily,
     });
     part("legend").innerHTML = legendMarkup();
-    part("summary").textContent = summaryMarkup(volumes, catalog, state);
+    part("summary").innerHTML = scoreMarkup(volumes, catalog, state);
+    part("bars").innerHTML = barsMarkup(volumes, catalog, state, state.program);
     part("frequency").innerHTML = frequencyMarkup(state.program, catalog);
     part("detail").innerHTML = detailMarkup(selectedRegion, volumes, catalog, state, state.program);
     part("gaps").innerHTML = gapsMarkup(volumes, catalog, state, state.program);

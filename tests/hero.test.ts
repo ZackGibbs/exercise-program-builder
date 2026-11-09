@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { heroMarkup, heroStats } from "../src/ui/hero.ts";
+import { heroMarkup, heroStats, heroStatsMarkup } from "../src/ui/hero.ts";
 import { catalog, parse } from "./helpers.ts";
 
 /**
@@ -53,8 +53,10 @@ describe("the hero", () => {
     expect(links[1]?.getAttribute("href")).toBe("/how-it-works.html");
   });
 
+  // The counts left the hero for the foot of the page when the score arrived
+  // beside the headline; they are their own markup now.
   test("prints each number with its label beside it", () => {
-    const text = doc().textContent ?? "";
+    const text = parse(heroStatsMarkup(catalog)).textContent ?? "";
     for (const stat of heroStats(catalog)) {
       expect(text).toContain(stat.value);
       expect(text).toContain(stat.label);
@@ -62,7 +64,7 @@ describe("the hero", () => {
   });
 
   test("marks the stats as a list, so they are not read as one run-on sentence", () => {
-    expect(doc().querySelectorAll("ul li")).toHaveLength(heroStats(catalog).length);
+    expect(parse(heroStatsMarkup(catalog)).querySelectorAll("ul li")).toHaveLength(heroStats(catalog).length);
   });
 
   test("says what it is above the headline, for anyone who landed cold", () => {

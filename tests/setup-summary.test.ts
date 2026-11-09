@@ -123,8 +123,10 @@ describe("what comes first on a phone", () => {
   });
 
   test("puts the days first and the panel after, by order rather than by markup", () => {
-    expect(css).toMatch(/\.days\{order:1\}/);
-    expect(css).toMatch(/\.panel\{order:2\}/);
+    // Renumbered by the scoreboard layout: more sections share the grid now, but
+    // the lifts still come before the map and the rail.
+    expect(css).toMatch(/\.days\{order:4\}/);
+    expect(css).toMatch(/\.panel\{order:6\}/);
   });
 });
 

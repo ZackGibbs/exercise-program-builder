@@ -36,7 +36,22 @@ export function heroStats(catalog: Catalog): HeroStat[] {
  * which is where that phrase earns its place: the headline asks, the lede says
  * how to find out, the button starts it.
  */
-export function heroMarkup(catalog: Catalog): string {
+export function heroMarkup(_catalog: Catalog): string {
+  return `<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Science-backed strength programming</p>
+    <h1>Which muscles is your program quietly skipping?</h1>
+    <p class="lede">Build a strength program and watch every set land on a muscle map, set by set, so the gaps show up before you spend six weeks in them.</p>
+    <p class="cta">
+      <a class="btn primary" href="#controls">Build your week</a>
+      <a class="btn" href="/how-it-works.html">How this works</a>
+    </p>`;
+}
+
+/**
+ * The four counts, on their own since the scoreboard redesign: the score now
+ * sits beside the headline, and two sets of big numbers there would compete.
+ * They close the page instead.
+ */
+export function heroStatsMarkup(catalog: Catalog): string {
   const stats = heroStats(catalog)
     .map(
       (stat) => `<li>
@@ -45,13 +60,5 @@ export function heroMarkup(catalog: Catalog): string {
       </li>`,
     )
     .join("");
-
-  return `<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Science-backed strength programming</p>
-    <h1>Which muscles is your program quietly skipping?</h1>
-    <p class="lede">Build a strength program and watch every set land on a muscle map, set by set, so the gaps show up before you spend six weeks in them.</p>
-    <p class="cta">
-      <a class="btn primary" href="#controls">Build your week</a>
-      <a class="btn" href="/how-it-works.html">How this works</a>
-    </p>
-    <ul class="stats">${stats}</ul>`;
+  return `<ul class="stats">${stats}</ul>`;
 }
