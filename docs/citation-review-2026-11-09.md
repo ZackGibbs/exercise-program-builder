@@ -24,7 +24,12 @@ strongest candidate in this pass.
 | `antirot` | PMC4922527, Muscle activation among supine, prone and side position exercises with and without a Swiss ball | Surface EMG of upper and lower rectus abdominis, external and internal obliques and lumbar paraspinals across 10 exercises in 18 adults. The side bridge on toes is the side plank in our ladder, and external oblique activity in it was significantly greater than in the crunch or the sit-up. Covers the `obliques` primary and the `rectus_abdominis` secondary. **Does not cover the Pallof press rungs and does not measure the `glute_med` secondary.** | Good |
 | `backext` | PMC4339128, Comparison of the isolated contraction ratios of the hip extensors and erector spinae muscles during different back extension exercises | T7 erectors, L3 erectors and gluteus maximus measured across three back extension exercises in 12 males. The full text names exercise 3 as the Roman chair trunk extension, which is the 45 degree back extension in our ladder. Covers the `erectors` primary and the `glute_max` secondary. **Measures no hamstrings**, so two of the three secondaries are uncovered, and it reports contribution ratios rather than normalised amplitudes. | Partial |
 
-## The one that needs your decision
+## The one that needed your decision: left draft
+
+**Zack's decision, 9 November 2026: leave `triext` draft.** The paper below is
+not open access, so it is not cited and the triceps family keeps an empty
+`citations` array. Recorded here so the next search does not go looking for a
+source that was already found and deliberately not used.
 
 `triext` has an excellent source that is **not open access**:
 
@@ -41,9 +46,9 @@ using the exact movement our ladder rungs perform, and it is also the evidence
 for the overhead dumbbell extension rung existing at all.
 
 CLAUDE.md says to prefer open-access sources, not to require them. The abstract
-is free to read on PubMed; the full text is behind the journal's paywall. Your
-call: cite it anyway, or leave the triceps family draft while a better-licensed
-paper does not exist.
+is free to read on PubMed; the full text is behind the journal's paywall. Asked
+and answered: leave it draft. So `triext` joins `fly`, `shrug` and `reardelt` as
+a family whose mapping is informed judgment, and the reason is on record.
 
 ## Also worth adding to a family that is already cited
 
@@ -88,8 +93,14 @@ were only ruled out by reading the abstract.
 
 ## What I would do next
 
-Approve the three citations, the `triext` decision either way, and the `squat`
-addition. Applied as a data-only change: `legext`, `antirot` and `backext` move
-off draft, `fly`, `shrug` and `reardelt` stay on it permanently, and the test
-added on 8 November is updated so its cited and uncited lists still account for
-all 26 families.
+`triext` is settled: draft. Still waiting on the three citations above and the
+`squat` addition. When approved, applied as a data-only change: `legext`,
+`antirot` and `backext` move off draft, the four remaining families stay on it,
+and the test added on 8 November is updated so its cited and uncited lists still
+account for all 26 families.
+
+One copy change goes with it. The four draft families all read
+`mapping_status: "draft: hand-curated, needs citations"`, which is no longer
+true of them: they have been searched twice and nothing honest was found, and in
+`triext`'s case something was found and deliberately not used. They should say
+that instead of implying the work is pending.
