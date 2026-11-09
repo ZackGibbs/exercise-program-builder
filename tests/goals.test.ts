@@ -96,25 +96,40 @@ describe("building a program from a goal", () => {
 
 describe("what each goal emphasises", () => {
   /**
-   * Restated on 9 November 2026. The balanced week was rebuilt to put every
-   * group it can inside the range, so it now sits level with a specialist goal
-   * on some single groups, and a specialist cannot pull ahead on all of them
-   * without leaving the range. What still has to hold: across its focus groups
-   * together the goal trains harder, and it trails on none by more than half a
-   * set. Five ties or half set gaps exist today; retuning the six goals against
-   * the new balanced week is its own piece of work.
+   * Strict again since the goals were retuned on 9 November 2026 against the
+   * rebuilt balanced week. A goal has to train every one of its focus groups
+   * harder than the balanced week does. The one allowed tie is at the ceiling:
+   * where the balanced week already sits on the weekly maximum, the goal can
+   * only match it, since nothing may pass the maximum.
    */
   const harderOverall = (goal: string, focus: string[]) => {
-    for (const days of [3, 4, 5] as DayCount[]) {
-      const goalTotal = focus.reduce((n, group) => n + sets(goal, days, group), 0);
-      const balancedTotal = focus.reduce((n, group) => n + general(days, group), 0);
-      expect(goalTotal, `${goal} at ${days} days`).toBeGreaterThan(balancedTotal);
+    for (const days of [2, 3, 4, 5] as DayCount[]) {
       for (const group of focus) {
-        expect(sets(goal, days, group), `${goal} ${group} at ${days} days`)
-          .toBeGreaterThanOrEqual(general(days, group) - 0.5);
+        const mine = sets(goal, days, group);
+        const balanced = general(days, group);
+        if (balanced >= settings.max) expect(mine, `${goal} ${group} at ${days} days`).toBe(settings.max);
+        else expect(mine, `${goal} ${group} at ${days} days`).toBeGreaterThan(balanced);
       }
     }
   };
+
+  test("every focus group lands inside the range, not just above the balanced week", () => {
+    const focus: Record<string, string[]> = {
+      glutes: ["glutes", "hamstrings"],
+      upper: ["chest", "biceps", "triceps"],
+      back: ["upperback", "lats", "reardelts"],
+      core: ["abs"],
+    };
+    for (const [goal, groups] of Object.entries(focus)) {
+      for (const days of [2, 3, 4, 5] as DayCount[]) {
+        for (const group of groups) {
+          const mine = sets(goal, days, group);
+          expect(mine, `${goal} ${group} at ${days} days`).toBeGreaterThanOrEqual(settings.min);
+          expect(mine, `${goal} ${group} at ${days} days`).toBeLessThanOrEqual(settings.max);
+        }
+      }
+    }
+  });
 
   test("the glute goal trains glutes and hamstrings harder than the balanced one", () => {
     harderOverall("glutes", ["glutes", "hamstrings"]);
@@ -129,9 +144,15 @@ describe("what each goal emphasises", () => {
   });
 
   test("the core goal trains abs and obliques harder", () => {
-    for (const days of [3, 4, 5] as DayCount[]) {
-      expect(sets("core", days, "abs")).toBeGreaterThan(general(days, "abs"));
-      expect(sets("core", days, "obliques")).toBeGreaterThan(general(days, "obliques"));
+    harderOverall("core", ["abs", "obliques"]);
+  });
+
+  test("the core goal puts trunk work in every session, as its blurb says", () => {
+    const trunk = ["antiext", "antirot", "trunkflex"];
+    for (const days of DAY_COUNTS) {
+      for (const day of at("core", days)) {
+        expect(day.some((entry) => trunk.includes(entry.family)), `${days} days`).toBe(true);
+      }
     }
   });
 
