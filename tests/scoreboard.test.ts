@@ -175,3 +175,79 @@ describe("the stage's look", () => {
     expect(css).toMatch(/\.mapcard\{order:5\}/);
   });
 });
+
+/**
+ * Zack opened the landing page after the starter weeks were rebuilt and still
+ * saw "2 of 13": his browser had the old default saved, and a saved program
+ * rightly beats the template. Nobody has the site yet, so the save slot moves
+ * once and every pre-launch browser starts on the new default.
+ */
+describe("a program saved before the starter weeks were rebuilt", () => {
+  let root: HTMLElement;
+
+  beforeEach(() => {
+    localStorage.clear();
+    resetFlags();
+    root = document.createElement("div");
+    document.body.appendChild(root);
+  });
+
+  afterEach(() => root.remove());
+
+  test("does not mask the new default", () => {
+    localStorage.setItem("pb-state-v4", JSON.stringify({
+      version: 4, days: 3, equipment: "full", level: 2, min: 10, max: 20, figure: "male",
+      goal: "general", intensity: "build", placement: {},
+      program: [[{ family: "squat", variation: "leg-press", sets: 3 }], [], []],
+    }));
+    mount(root);
+    expect(root.querySelector("#summary .num")?.textContent).toBe("12");
+  });
+
+  test("is left where it was rather than deleted", () => {
+    localStorage.setItem("pb-state-v4", "kept");
+    mount(root);
+    expect(localStorage.getItem("pb-state-v4")).toBe("kept");
+  });
+});
+
+describe("the status tally under the score", () => {
+  let root: HTMLElement;
+
+  beforeEach(() => {
+    localStorage.clear();
+    resetFlags();
+    root = document.createElement("div");
+    document.body.appendChild(root);
+    mount(root);
+  });
+
+  afterEach(() => root.remove());
+
+  const tally = () =>
+    Object.fromEntries(
+      [...root.querySelectorAll("#tally li")].map((li) => [
+        li.querySelector("span")?.textContent ?? "",
+        li.querySelector("b")?.textContent ?? "",
+      ]),
+    );
+
+  test("counts the major groups by status, in words", () => {
+    expect(tally()).toEqual({
+      "In target range": "12",
+      "Below target": "1",
+      "Above target": "0",
+      "Not trained": "0",
+    });
+  });
+
+  test("always adds up to every major group", () => {
+    const total = Object.values(tally()).reduce((n, v) => n + Number(v), 0);
+    expect(total).toBe(catalog.groups.filter((g) => g.major).length);
+  });
+
+  test("follows the program", () => {
+    root.querySelector<HTMLButtonElement>('[data-action="clear"]')?.click();
+    expect(tally()["Not trained"]).toBe("13");
+  });
+});

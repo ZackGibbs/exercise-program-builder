@@ -61,6 +61,27 @@ export function scoreMarkup(
 }
 
 /**
+ * How many major groups sit in each status, as words with a count: the same
+ * four statuses the map and the legend use. The score says how many are in
+ * range; this says where the rest are.
+ */
+export function tallyMarkup(
+  volumes: VolumeResult,
+  catalog: Catalog,
+  settings: Settings,
+): string {
+  const counts: Record<Status, number> = { none: 0, low: 0, good: 0, high: 0 };
+  for (const group of catalog.groups) {
+    if (!group.major) continue;
+    counts[statusFor(volumes.byGroup[group.id] ?? 0, settings.min, settings.max)] += 1;
+  }
+  const order: Status[] = ["good", "low", "high", "none"];
+  return order
+    .map((status) => `<li class="t-${status}"><b>${counts[status]}</b><span>${STATUS_TEXT[status]}</span></li>`)
+    .join("");
+}
+
+/**
  * One bar per major muscle group against the target band. The number, the
  * status in words and the day count all print beside the bar, so the colour is
  * a second signal and never the only one.

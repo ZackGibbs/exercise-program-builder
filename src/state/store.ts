@@ -12,7 +12,15 @@ import type {
   Settings,
 } from "../types.ts";
 
-export const STORAGE_KEY = "pb-state-v4";
+/**
+ * The save slot. Moved from "pb-state-v4" on 9 November 2026, when the starter
+ * weeks were rebuilt: a browser that had saved the old default would otherwise
+ * keep showing it, since a saved program rightly beats the template. Nobody has
+ * the site yet, so this costs no one their work, and the old slot is left
+ * untouched rather than deleted. STATE_VERSION is unchanged because the shape
+ * of the state is: this is a one time move, not a migration.
+ */
+export const STORAGE_KEY = "pb-state-v5";
 export const STATE_VERSION = 4;
 
 /** The lowest and highest weekly target the controls accept. */
