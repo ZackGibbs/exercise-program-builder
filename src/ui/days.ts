@@ -3,6 +3,7 @@ import { canStep, pickVariation } from "../model/ladder.ts";
 import { MAX_SETS, MIN_SETS } from "../model/program.ts";
 import type { Program, ProgramItem, Settings } from "../types.ts";
 import { escapeHtml, plural } from "./html.ts";
+import { howToMarkup } from "./howto.ts";
 
 /** The add list: one option per family that the equipment can reach, grouped by pattern. */
 export function addOptionsMarkup(catalog: Catalog, settings: Settings): string {
@@ -40,7 +41,16 @@ function rowMarkup(
   const easier = canStep(family, settings.equipment, entry.variation, -1) ? "" : " disabled";
   const harder = canStep(family, settings.equipment, entry.variation, 1) ? "" : " disabled";
 
-  return `<li class="item${core}" data-f="${escapeHtml(family.id)}">
+  // The how-to opens here, under the row it answers for, rather than in the far
+  // panel. One copy, in the one place it makes sense, so a screen reader never
+  // meets the same links twice and nobody has to go looking for the answer.
+  const open = openFamily === family.id;
+  const howToId = `howto-${day}-${index}`;
+  const howTo = open
+    ? `<div class="howto" id="${howToId}">${howToMarkup(family.id, catalog, name)}</div>`
+    : "";
+
+  return `<li class="item${core}${open ? " open" : ""}" data-f="${escapeHtml(family.id)}">
     <div class="row">
       <div>
         <div class="name">${escapeHtml(name)}</div>
@@ -53,8 +63,9 @@ function rowMarkup(
       <span class="sets"><button class="mini" data-action="sets" ${where} data-delta="-1" aria-label="One fewer set"${fewer}>&minus;</button><b>${entry.sets}</b><button class="mini" data-action="sets" ${where} data-delta="1" aria-label="One more set"${more}>+</button></span>
       <button class="mini" data-action="step" ${where} data-dir="-1"${easier}>Easier</button>
       <button class="mini" data-action="step" ${where} data-dir="1"${harder}>Harder</button>
-      <button class="mini${openFamily === family.id ? " on" : ""}" data-action="howto" data-f="${escapeHtml(family.id)}" aria-expanded="${openFamily === family.id}" aria-label="How to do ${escapeHtml(name.toLowerCase())}">How</button>
+      <button class="mini${open ? " on" : ""}" data-action="howto" data-f="${escapeHtml(family.id)}" aria-expanded="${open}"${open ? ` aria-controls="${howToId}"` : ""} aria-label="How to do ${escapeHtml(name.toLowerCase())}">How</button>
     </div>
+    ${howTo}
   </li>`;
 }
 

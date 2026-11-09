@@ -320,8 +320,13 @@ textarea{width:100%;min-height:200px;margin-top:8px;background:var(--bg);color:v
   border-radius:4px;background:var(--body)}
 .freq td.count{text-align:right;color:var(--muted);white-space:nowrap;padding-left:10px}
 
-#howto h4{margin:14px 0 0;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-#howto h4:first-of-type{margin-top:12px}
+/* The how-to, opened under the row it answers for. Inset and tinted so it reads
+   as belonging to that row rather than as the next exercise. */
+.howto{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:2px 0 8px}
+.howto h3{font-size:1rem;margin-bottom:4px}
+.howto p{margin:4px 0 0}
+.howto h4{margin:12px 0 0;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.howto h4:first-of-type{margin-top:10px}
 .refs{padding-left:20px;margin:8px 0 0}
 .refs li{margin-bottom:10px;font-size:.92rem;line-height:1.55}
 .refs a{color:var(--accent);word-break:break-word}

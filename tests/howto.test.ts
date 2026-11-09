@@ -59,8 +59,8 @@ describe("the how-to control on a row", () => {
 });
 
 describe("the how-to panel", () => {
-  test("rests until an exercise is chosen", () => {
-    expect(parse(howToMarkup(null, catalog)).querySelector(".links")).toBeNull();
+  test("shows no link section for a family that has none approved", () => {
+    expect(parse(howToMarkup("hipabduct", catalog)).querySelector(".links")).toBeNull();
   });
 
   // Hip abduction is the one family Strength Level has no how to page for, so
@@ -149,10 +149,11 @@ describe("making the How button's effect obvious", () => {
     expect(doc.querySelector("h3")?.textContent).toBe("How to do it");
   });
 
-  test("the prompt still says what to do before anything is chosen", () => {
-    const doc = parse(howToMarkup(null, catalog, null));
-    expect(doc.querySelector("h3")?.textContent).toBe("How to do it");
-    expect(doc.textContent).toContain("Choose How on an exercise");
+  // The old panel sat empty until something was chosen, so it needed a prompt.
+  // Inline there is nothing to prompt: the block exists only once a row is open.
+  test("no longer carries the panel's waiting prompt, which nothing can reach", () => {
+    const source = readFileSync("src/ui/howto.ts", "utf8");
+    expect(source).not.toContain("Choose How on an exercise");
   });
 
   test("the open row's button is marked pressed, not just expanded", () => {
@@ -176,50 +177,75 @@ describe("making the How button's effect obvious", () => {
   });
 });
 
-describe("bringing the panel into view", () => {
+/**
+ * The how-to now opens inside the day column, under the row it belongs to,
+ * rather than in the far panel. Approved on 9 November 2026 for every screen,
+ * not just phones: an answer belongs next to the question, and keeping one copy
+ * means a screen reader never meets the same links twice. See the muscle detail
+ * move earlier the same day, which was the same fault.
+ */
+describe("where the how-to opens", () => {
   let root: HTMLElement;
-  let scrolled: string[];
 
   beforeEach(() => {
     localStorage.clear();
     clearEvents();
     resetFlags();
-    scrolled = [];
-    Element.prototype.scrollIntoView = function scrollIntoView(this: Element) {
-      scrolled.push(this.id);
-    };
     root = document.createElement("div");
     document.body.appendChild(root);
+    mount(root);
   });
 
   afterEach(() => root.remove());
 
-  const clickHow = (): void => {
-    const button = root.querySelector<HTMLButtonElement>('[data-action="howto"]');
-    if (!button) throw new Error("no How button rendered");
-    button.click();
-  };
+  const firstHow = () => root.querySelector<HTMLButtonElement>('[data-action="howto"]');
 
-  test("scrolls the how-to into view when a How button opens it", () => {
-    mount(root);
-    clickHow();
-    expect(scrolled).toContain("howto");
+  test("nothing is open to begin with", () => {
+    expect(root.querySelectorAll(".howto")).toHaveLength(0);
   });
 
-  test("leaves the page where it is when the same button closes it again", () => {
-    mount(root);
-    clickHow();
-    scrolled = [];
-    clickHow();
-    expect(scrolled).toEqual([]);
+  test("opens inside the day column, not in the panel", () => {
+    firstHow()?.click();
+    const block = root.querySelector(".howto");
+    expect(block).not.toBeNull();
+    expect(block?.closest(".day")).not.toBeNull();
+    expect(block?.closest(".panel")).toBeNull();
   });
 
-  test("names the chosen exercise in the panel, so the click has a visible result", () => {
-    mount(root);
-    const button = root.querySelector<HTMLButtonElement>('[data-action="howto"]');
+  test("opens in the row it was asked from", () => {
+    const button = firstHow();
     const name = button?.closest("li")?.querySelector(".name")?.textContent ?? "";
     button?.click();
+    const opened = root.querySelector(".howto");
     expect(name).not.toBe("");
-    expect(root.querySelector("#howto h3")?.textContent).toBe(`How to do it: ${name}`);
+    expect(opened?.closest("li")?.querySelector(".name")?.textContent).toBe(name);
+    expect(opened?.querySelector("h3")?.textContent).toBe(`How to do it: ${name}`);
+  });
+
+  test("only ever opens one, so two rows cannot both answer", () => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-action="howto"]')];
+    buttons[0]?.click();
+    [...root.querySelectorAll<HTMLButtonElement>('[data-action="howto"]')][2]?.click();
+    expect(root.querySelectorAll(".howto")).toHaveLength(1);
+  });
+
+  test("closes again when the same button is pressed", () => {
+    firstHow()?.click();
+    firstHow()?.click();
+    expect(root.querySelectorAll(".howto")).toHaveLength(0);
+  });
+
+  test("ties the button to the block it opens, for anyone not looking at it", () => {
+    firstHow()?.click();
+    const button = firstHow();
+    const controls = button?.getAttribute("aria-controls");
+    expect(controls).toBeTruthy();
+    expect(root.querySelector(`#${controls}`)?.classList.contains("howto")).toBe(true);
+  });
+
+  test("leaves no how-to block in the panel at all", () => {
+    firstHow()?.click();
+    expect(root.querySelector(".panel #howto")).toBeNull();
+    expect(root.querySelector(".panel .howto")).toBeNull();
   });
 });

@@ -129,7 +129,11 @@ describe("the order of the panel", () => {
     const ids = order();
     expect(ids.indexOf("detail")).toBeGreaterThan(ids.indexOf("summary"));
     expect(ids.indexOf("detail")).toBeLessThan(ids.indexOf("frequency"));
-    expect(ids.indexOf("detail")).toBeLessThan(ids.indexOf("howto"));
+  });
+
+  // The how-to left the panel on 9 November 2026 for the row it answers for.
+  test("holds no how-to block, which now opens in the day column", () => {
+    expect(order()).not.toContain("howto");
   });
 
   test("keeps the figure first, since everything else answers for it", () => {
