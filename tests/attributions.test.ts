@@ -107,6 +107,12 @@ describe("the terms", () => {
 
   test("name a governing law rather than leaving it unsaid", () => {
     expect(terms()).toMatch(/governing law/i);
+    expect(terms()).toContain("Colorado");
+  });
+
+  test("leave no placeholder behind, which would read as a real clause", () => {
+    expect(terms()).not.toMatch(/\[[A-Z ]{4,}\]/);
+    expect(terms()).not.toContain("This is unfinished");
   });
 
   test("keep the medical disclaimer they already had", () => {
