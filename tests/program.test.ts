@@ -21,12 +21,13 @@ describe("buildFromTemplate", () => {
   test("produces one day per setting and respects the level", () => {
     const program = buildFromTemplate(catalog, { ...settings, level: 1 });
     expect(program).toHaveLength(3);
-    expect(program[0]?.[0]).toEqual(item("squat", "bodyweight-squat", 3));
+    // Found by family, not by position: the week no longer has to open on a squat.
+    expect(program.flat().find((e) => e.family === "squat")).toEqual(item("squat", "bodyweight-squat", 3));
   });
 
   test("picks the level-appropriate rung", () => {
     const program = buildFromTemplate(catalog, settings);
-    expect(program[0]?.[0]).toEqual(item("squat", "leg-press", 3));
+    expect(program.flat().find((e) => e.family === "squat")).toEqual(item("squat", "leg-press", 3));
   });
 
   test("skips families with no available rung and keeps the rest valid", () => {

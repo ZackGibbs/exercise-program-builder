@@ -29,6 +29,7 @@ function rowMarkup(
   catalog: Catalog,
   settings: Settings,
   openFamily: string | null,
+  openAt: string | null = null,
 ): string {
   const family = catalog.familyById.get(entry.family);
   if (!family) return "";
@@ -44,7 +45,10 @@ function rowMarkup(
   // The how-to opens here, under the row it answers for, rather than in the far
   // panel. One copy, in the one place it makes sense, so a screen reader never
   // meets the same links twice and nobody has to go looking for the answer.
-  const open = openFamily === family.id;
+  // One row, not one family. The same lift can sit in two days of a week, and
+  // keying on the family opened a how-to under every copy of it at once. When a
+  // position is given it decides; the family alone is the older, looser call.
+  const open = openAt !== null ? openAt === `${day}-${index}` : openFamily === family.id;
   const howToId = `howto-${day}-${index}`;
   const howTo = open
     ? `<div class="howto" id="${howToId}">${howToMarkup(family.id, catalog, name, entry.variation)}</div>`
@@ -63,7 +67,7 @@ function rowMarkup(
       <span class="sets"><button class="mini" data-action="sets" ${where} data-delta="-1" aria-label="One fewer set"${fewer}>&minus;</button><b>${entry.sets}</b><button class="mini" data-action="sets" ${where} data-delta="1" aria-label="One more set"${more}>+</button></span>
       <button class="mini" data-action="step" ${where} data-dir="-1"${easier}>Easier</button>
       <button class="mini" data-action="step" ${where} data-dir="1"${harder}>Harder</button>
-      <button class="mini${open ? " on" : ""}" data-action="howto" data-f="${escapeHtml(family.id)}" aria-expanded="${open}"${open ? ` aria-controls="${howToId}"` : ""} aria-label="How to do ${escapeHtml(name.toLowerCase())}">How</button>
+      <button class="mini${open ? " on" : ""}" data-action="howto" ${where} data-f="${escapeHtml(family.id)}" aria-expanded="${open}"${open ? ` aria-controls="${howToId}"` : ""} aria-label="How to do ${escapeHtml(name.toLowerCase())}">How</button>
     </div>
     ${howTo}
   </li>`;
@@ -94,6 +98,7 @@ export function dayColumnsMarkup(
   settings: Settings,
   openFamily: string | null = null,
   visibleDay = 0,
+  openAt: string | null = null,
 ): string {
   const options = addOptionsMarkup(catalog, settings);
   // A day index from state can outlive the program it pointed into, when the day
@@ -108,7 +113,7 @@ export function dayColumnsMarkup(
       const sets = shown.reduce((total, { entry }) => total + entry.sets, 0);
       const rows = shown
         .map(({ entry, index }) =>
-          rowMarkup(entry, dayIndex, index, catalog, settings, openFamily),
+          rowMarkup(entry, dayIndex, index, catalog, settings, openFamily, openAt),
         )
         .join("");
       const body = rows || `<li class="empty">Add exercises below, or load a starter template.</li>`;

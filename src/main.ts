@@ -111,6 +111,9 @@ export function mount(root: HTMLElement): void {
   let selectedRegion: string | null = null;
   let hoveredFamily: string | null = null;
   let howToFamily: string | null = null;
+  /** Which row the open how-to belongs to, as "day-index". The family alone is
+   *  not enough: the same lift can appear on two days. */
+  let howToAt: string | null = null;
   /**
    * Which day the narrow layout shows. View state, not program state: it is
    * nobody's business but this browser tab's, so it stays out of the one
@@ -190,7 +193,17 @@ export function mount(root: HTMLElement): void {
     // Clamped here rather than at every edit: the program is the only thing that
     // can invalidate it, and it is rebuilt from scratch on every render anyway.
     if (visibleDay >= state.program.length) visibleDay = 0;
-    days.innerHTML = dayColumnsMarkup(state.program, catalog, state, howToFamily, visibleDay);
+    // An edit can move or remove the row the how-to was opened on. If the row
+    // at that position is no longer the same lift, close it rather than let it
+    // reopen under whatever slid into its place.
+    if (howToAt !== null) {
+      const [d, i] = howToAt.split("-").map(Number);
+      if (state.program[d ?? -1]?.[i ?? -1]?.family !== howToFamily) {
+        howToAt = null;
+        howToFamily = null;
+      }
+    }
+    days.innerHTML = dayColumnsMarkup(state.program, catalog, state, howToFamily, visibleDay, howToAt);
     part("emailCapture").innerHTML = emailCaptureMarkup();
     renderPanel();
     saveState(state);
@@ -349,8 +362,12 @@ export function mount(root: HTMLElement): void {
         break;
       }
       case "howto":
-        howToFamily =
-          howToFamily === button.getAttribute("data-f") ? null : button.getAttribute("data-f");
+        {
+          const at = `${button.getAttribute("data-d")}-${button.getAttribute("data-i")}`;
+          const closing = howToAt === at;
+          howToAt = closing ? null : at;
+          howToFamily = closing ? null : button.getAttribute("data-f");
+        }
         break;
       case "outbound": {
         // Two markups share this action: how-to links carry data-f, affiliate
