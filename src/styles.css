@@ -182,6 +182,14 @@ button,select,input,textarea{font:inherit;color:inherit}
 .m:focus{outline:none}
 .m:focus-visible{stroke:var(--focus);stroke-width:2.4}
 
+/* The muscle tooltip. Fixed, so it is positioned against the viewport the
+   script measured, and pointer-events none so it can never sit between the
+   pointer and the muscle underneath it. */
+.tip{position:fixed;z-index:20;max-width:16rem;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;font-size:.82rem;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.tip[hidden]{display:none}
+.tip b{display:block;font-weight:600}
+.tip span{display:block;opacity:.85}
+@media (prefers-reduced-motion: no-preference){.tip{transition:opacity .08s ease}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--muted);margin:10px 0 4px}
 .legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid var(--line)}
 /* Legend swatches repeat the map's textures, so the pairing is learnable. */

@@ -5,6 +5,7 @@ import maleFrontSvg from "../../data/body-male-front.svg?raw";
 import type { Catalog } from "../data/catalog.ts";
 import { formatSets, statusOfRegion, STATUS_TEXT, type VolumeResult } from "../model/volume.ts";
 import type { Figure, Settings, Status, View } from "../types.ts";
+import { escapeHtml } from "./html.ts";
 
 export interface MapView {
   view: View;
@@ -117,6 +118,44 @@ export function figureMarkup(
   }
 
   return svg.outerHTML;
+}
+
+
+export interface RegionTip {
+  title: string;
+  detail: string;
+}
+
+/**
+ * What a muscle says when the pointer is on it. The detail names the group as
+ * well as the count, because the count is the group's: every region of a group
+ * shades and reports the same number, so a region whose group has a better
+ * trained sibling reads as trained unless the group is named.
+ */
+export function regionTip(
+  regionId: string,
+  volumes: VolumeResult,
+  catalog: Catalog,
+  settings: Settings,
+): RegionTip | null {
+  const region = catalog.regionById.get(regionId);
+  if (!region) return null;
+  const group = catalog.groupById.get(region.group);
+  if (!group) return null;
+  const sets = volumes.byGroup[region.group] ?? 0;
+  const status = statusOfRegion(regionId, volumes, catalog, settings);
+  return {
+    title: region.name,
+    detail: `${group.name}: ${formatSets(sets)} weekly sets, ${STATUS_TEXT[status].toLowerCase()}`,
+  };
+}
+
+/**
+ * Hidden from screen readers on purpose: each region already carries the same
+ * sentence as its aria-label, and a reader should not hear it twice.
+ */
+export function tipMarkup(tip: RegionTip): string {
+  return `<div data-tip aria-hidden="true"><b>${escapeHtml(tip.title)}</b><span>${escapeHtml(tip.detail)}</span></div>`;
 }
 
 /** Both figures, side by side, with their captions. Replaces whatever is there. */
