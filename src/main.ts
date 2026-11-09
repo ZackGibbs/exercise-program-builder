@@ -24,6 +24,7 @@ import { controlsMarkup } from "./ui/controls.ts";
 import { dayColumnsMarkup } from "./ui/days.ts";
 import { frequencyMarkup } from "./ui/frequency.ts";
 import { howToMarkup } from "./ui/howto.ts";
+import { heroMarkup } from "./ui/hero.ts";
 import { regionTip, renderFigures, tipMarkup } from "./ui/map.ts";
 import { detailMarkup, gapsMarkup, legendMarkup, summaryMarkup } from "./ui/panel.ts";
 import { emailCaptureMarkup, submitEmail } from "./ui/emailCapture.ts";
@@ -42,12 +43,7 @@ let hashListener: (() => void) | null = null;
 
 export function shellMarkup(): string {
   return `<div class="wrap">
-  <header class="top">
-    <div>
-      <h1>Build your week</h1>
-      <p>Put together a strength program and see, set by set, which muscles it trains and which it misses.</p>
-    </div>
-  </header>
+  <header class="top" id="hero"></header>
   <div id="controls"></div>
   <p class="notice" id="equipNotice" role="status" aria-live="polite"></p>
   <div class="layout">
@@ -110,6 +106,10 @@ export function mount(root: HTMLElement): void {
   let revealHowTo = false;
 
   root.innerHTML = shellMarkup();
+  // The hero reads only the catalog, which cannot change while the page is
+  // open, so it is written once rather than on every render.
+  const heroEl = root.querySelector("#hero");
+  if (heroEl) heroEl.innerHTML = heroMarkup(catalog);
   const part = (id: string): HTMLElement => {
     const el = root.querySelector<HTMLElement>(`#${id}`);
     if (!el) throw new Error(`missing shell element #${id}`);
