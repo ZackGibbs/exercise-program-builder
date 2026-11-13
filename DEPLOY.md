@@ -1,88 +1,110 @@
-# Deploying to Cloudflare Pages
+# Deploying
 
-Written 8 November 2026 against the repo as it stands. These are steps for you
-to run: deploying publishes the site under your own Cloudflare account, so it
-is yours to do, not mine.
+Updated 13 November 2026 to match the live setup.
 
-The site is a static build. There is no server, no database, no API key and no
-environment variable to set, and nothing in the app talks to a backend. That
-makes this about as simple as a deploy gets.
+The site is live at **https://exercise-program-builder.pages.dev**, served by
+Cloudflare Pages from the private GitHub repo `ZackGibbs/exercise-program-builder`,
+under Zack's personal Cloudflare account.
 
-## Before you start
+It is a static build. There is no server, no database, no API key and no
+secret, and nothing in the app talks to a backend.
+
+## How a change goes live
+
+Push to `main`. Cloudflare builds and publishes it within a couple of minutes.
+There is no other step.
+
+That cuts both ways: anything unfinished that lands on `main` is public a couple
+of minutes later. To try something without publishing it, push a branch
+instead. Cloudflare builds every branch to its own preview address and leaves
+the live site alone.
+
+Before pushing to `main`:
 
 ```bash
 npm run verify && npm run build
 ```
 
-`verify` runs the typecheck and the full test suite. `build` runs the typecheck
-again and writes `dist/`. If either fails, fix that first: a red suite is not a
-deploy problem, and Cloudflare will happily publish a broken build.
+`verify` runs the typecheck and the full test suite. `build` writes `dist/`. A
+red suite is not a deploy problem, and Cloudflare will publish a broken build
+without complaint.
 
-Check `dist/` holds four pages: `index.html`, `how-it-works.html`,
-`privacy.html`, `terms.html`.
+## The settings Cloudflare is using
 
-## Option 1: connect the GitHub repo, which I would pick
+Under **Workers & Pages**, project `exercise-program-builder`, **Settings**:
 
-This gives you a deploy on every push and a preview URL on every pull request,
-and means you never have to remember a command.
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | blank |
+| Environment variable | `NODE_VERSION` = `26` |
 
-1. Go to the Cloudflare dashboard, then **Workers & Pages**, then **Create**,
-   then the **Pages** tab, then **Connect to Git**.
-2. Authorise Cloudflare for GitHub and pick `ZackGibbs/exercise-program-builder`.
-3. Set the build settings:
-   - **Framework preset:** None. Vite presets sometimes assume a different
-     output directory; setting it yourself is one less thing to be surprised by.
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Root directory:** leave blank
-4. Under **Environment variables**, set `NODE_VERSION` to `26`. Cloudflare's
-   default Node is older than this repo's toolchain, and this is the one setting
-   people most often get bitten by.
-5. Save and deploy. The first build takes a couple of minutes.
+`NODE_VERSION` is the one that matters. Cloudflare's default Node is older than
+this repo's toolchain, and without it the build fails.
 
-After that, every push to `main` deploys, and every pull request gets its own
-preview URL.
+## Setting it up again from scratch
 
-## Option 2: push the built folder by hand
+Only needed if the project is ever deleted or moved to another account.
 
-Useful for a one-off, or to see it live before wiring up Git.
+1. Log in at dash.cloudflare.com on the account that should own it.
+2. **Workers & Pages**, then **Create application**.
+3. On the "Make something new" screen, do not use the large **Connect GitHub**
+   button: that creates a Worker, which wants a deploy command and a config file
+   this project does not have. Use the small **Continue to Pages** link under
+   the box, where it says "Need to use the legacy Pages workflow?".
+4. Pick the GitHub account and the `exercise-program-builder` repo, then
+   **Begin setup**.
+5. Enter the settings from the table above, then **Save and Deploy**.
+
+To push a build by hand instead, without Git:
 
 ```bash
-npx wrangler pages deploy dist --project-name=program-builder
+npx wrangler pages deploy dist --project-name=exercise-program-builder --branch=main
 ```
 
-The first run opens a browser to log in to Cloudflare and creates the project.
-Later runs just upload. Add `--branch=main` to publish to production rather
-than to a preview.
+## Checks after a deploy
 
-## Checks once it is live
+The first five can be done from a terminal; the rest need a person.
 
-Open the deployed URL and confirm:
-
-1. The builder loads and shows a three day program.
-2. **Copy shareable link**, then open that link in a private window. It should
-   load that exact program, and the hash should disappear from the address bar.
-3. `/how-it-works.html` loads, and the three source links open.
-4. `/privacy.html` and `/terms.html` load, and every footer links back.
-5. Switch your OS to dark mode and reload. Everything should stay readable.
-6. Open it on a phone.
+1. All five pages return 200: `/`, `/how-it-works.html`, `/privacy.html`,
+   `/terms.html`, `/attributions.html`.
+2. The Deployments tab shows the commit you expect.
+3. The builder opens on the three day week scoring 12 of 13.
+4. The page requests nothing from any other host.
+5. `npm run check:links` passes. It refetches every form guide and video the
+   data links to, and it is the only check that notices when someone else's
+   page has moved or gone.
+6. **Copy shareable link**, opened in a private window, loads the same program.
+7. It reads properly in dark mode.
+8. It works on a phone: the day switcher, the chips, and the map.
 
 ## Worth knowing
 
 **No redirects or headers file is needed.** Every page is a real `.html` file in
-`dist`, so Cloudflare serves it directly. The app has no client-side router, so
-there is nothing to rewrite. If you ever add one, that changes.
+`dist`, and the app has no client-side router, so there is nothing to rewrite.
 
-**The two typefaces still come from Google Fonts.** They load before anyone is
-asked anything, which `privacy.html` says plainly and which it also says we
-intend to fix. Self-hosting the two Barlow files would remove the only
-third-party request the site makes. It is the one change I would make before
-sending the link anywhere.
+**The pages load nothing from anywhere else.** The two typefaces are served from
+this repo, and `privacy.html` says so. Adding any third-party script, font or
+embed makes that page untrue, so change the two together.
+
+**A saved program beats a new default.** The builder keeps each visitor's
+program in their own browser. If the starter weeks change, people who already
+have a saved program keep seeing theirs. Moving the save slot, as was done once
+before launch, resets everyone, so after launch that is a decision and not a
+tidy-up.
 
 **A custom domain** is added under the project's **Custom domains** tab.
-Cloudflare handles the certificate.
+Cloudflare handles the certificate. The domain itself is bought separately.
+
+**Cloudflare's GitHub access covers more than this repo.** At setup it could
+also see other repositories. It deploys only what a project points at, so this is
+harmless, and it can be narrowed to selected repositories from the Cloudflare
+Pages app page on GitHub.
 
 **Analytics.** The app counts anonymous events in memory behind a feature flag
 and sends them nowhere. Cloudflare Web Analytics is cookie-free and would fit
-what `privacy.html` already describes, but it is a change to the privacy page
-as well as a toggle, so decide it deliberately rather than by clicking it on.
+what `privacy.html` describes, but turning it on is a change to the privacy page
+as well as a toggle, so decide it deliberately.
