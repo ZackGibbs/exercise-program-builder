@@ -589,7 +589,25 @@ export function mount(root: HTMLElement): void {
   figures.addEventListener("pointerdown", () => hideTip());
   window.addEventListener("scroll", () => hideTip(), { passive: true });
 
+  /**
+   * A finger is not a hover. A touch browser sends a made up mouseover ahead of
+   * the click, and iOS Safari drops the click when that mouseover changes the
+   * page. Redrawing the map here did exactly that, so the first tap on a row
+   * was eaten and How needed a second. Pointer events arrive before the made up
+   * mouse ones and say what kind of pointer it was, so that is remembered and a
+   * touch is let through untouched.
+   */
+  let lastPointer = "mouse";
+  days.addEventListener(
+    "pointerover",
+    (event) => {
+      lastPointer = (event as PointerEvent).pointerType || "mouse";
+    },
+    true,
+  );
+
   days.addEventListener("mouseover", (event) => {
+    if (lastPointer === "touch") return;
     const row = (event.target as Element | null)?.closest?.(".item");
     const familyId = row?.getAttribute("data-f") ?? null;
     if (familyId !== hoveredFamily) {
