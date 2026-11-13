@@ -58,13 +58,12 @@ describe("the settings card", () => {
     expect(open.querySelectorAll("details.setup [data-action='days']")).toHaveLength(5);
   });
 
-  // Corrected the same day: this originally asserted that the summary is hidden
-  // on a wide screen full stop, which is what made the card unreachable once it
-  // was closed. It is hidden only while the card is open.
-  test("hides the summary once the card is open, where it would be noise", () => {
+  // Rewritten on 13 November 2026, when the card began folded at every width.
+  // The summary is the only way in and the only way back, so it never hides.
+  test("shows the summary open or shut, at every width", () => {
     const css = readFileSync("src/styles.css", "utf8");
-    expect(css).toMatch(/\.setup\[open\]\s*>\s*summary\{[^}]*display:none/);
-    expect(css).toMatch(/@media \(max-width:960px\)[\s\S]{0,900}\.setup\s*>\s*summary\{[^}]*display:flex/);
+    expect(css).not.toMatch(/\.setup[^{}]*summary\{[^}]*display:none/);
+    expect(css).toMatch(/(^|\})\s*\.setup\s*>\s*summary\{[^}]*display:flex/);
   });
 });
 
@@ -134,40 +133,38 @@ describe("what comes first on a phone", () => {
  * The trap this shipped with on 9 November 2026, in 0611910. The card's open
  * state was decided once, at mount, from the viewport, and the stylesheet hid
  * the summary on a wide screen. So a page loaded narrow and then widened had a
- * closed card with no summary to open it: Days 1 to 5, goal, equipment, level,
- * figure, intensity, Load starter program and Clear all unreachable, with the
- * card measuring zero pixels tall. Zack found it by asking where the day
+ * closed card with no summary to open it. Zack found it by asking where the day
  * selector had gone.
+ *
+ * Since 13 November 2026 the viewport no longer decides anything: the card
+ * starts folded everywhere and its summary always shows. These pin the two
+ * halves of that, so the trap cannot come back by either road.
  */
 describe("the settings card cannot become unreachable", () => {
   const css = readFileSync("src/styles.css", "utf8");
 
-  test("hides the summary only while the card is open, never while it is shut", () => {
-    expect(css).not.toMatch(/(^|\})\s*\.setup\s*>\s*summary\{[^}]*display:none/);
-    expect(css).toMatch(/\.setup\[open\]\s*>\s*summary\{[^}]*display:none/);
+  test("never hides the summary, whatever state the card is in", () => {
+    expect(css).not.toMatch(/\.setup[^{}]*summary\{[^}]*display:none/);
   });
 
-  test("opens the card when the viewport stops being narrow", () => {
-    const listeners: Array<(e: { matches: boolean }) => void> = [];
+  test("starts folded whether the viewport is narrow or wide", () => {
     const original = window.matchMedia;
-    // jsdom has no matchMedia, so the app's optional call reads as "not narrow".
-    // Standing one in lets the narrow case, and the crossing, be exercised.
-    (window as unknown as { matchMedia: unknown }).matchMedia = () => ({
-      matches: true,
-      addEventListener: (_: string, fn: (e: { matches: boolean }) => void) => listeners.push(fn),
-      removeEventListener: () => {},
-    });
-    const root = document.createElement("div");
-    document.body.appendChild(root);
-    try {
-      mount(root);
-      expect(root.querySelector<HTMLDetailsElement>("details.setup")?.open).toBe(false);
-      expect(listeners.length, "nothing is watching the viewport").toBeGreaterThan(0);
-      for (const fn of listeners) fn({ matches: false });
-      expect(root.querySelector<HTMLDetailsElement>("details.setup")?.open).toBe(true);
-    } finally {
-      root.remove();
-      (window as unknown as { matchMedia: unknown }).matchMedia = original;
+    for (const matches of [true, false]) {
+      (window as unknown as { matchMedia: unknown }).matchMedia = () => ({
+        matches,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      });
+      const root = document.createElement("div");
+      document.body.appendChild(root);
+      try {
+        localStorage.clear();
+        mount(root);
+        expect(root.querySelector<HTMLDetailsElement>("details.setup")?.open).toBe(false);
+      } finally {
+        root.remove();
+        (window as unknown as { matchMedia: unknown }).matchMedia = original;
+      }
     }
   });
 });

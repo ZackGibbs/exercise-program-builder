@@ -9,7 +9,7 @@ import {
   type Contribution,
   type VolumeResult,
 } from "../model/volume.ts";
-import type { Family, Program, Settings, Status } from "../types.ts";
+import type { Family, Group, Program, Settings, Status } from "../types.ts";
 import { escapeHtml } from "./html.ts";
 
 const STATUSES: Status[] = ["none", "low", "good", "high"];
@@ -81,10 +81,23 @@ export function tallyMarkup(
     .join("");
 }
 
+/** A mark per status, so a column of rows can be scanned for the odd one out
+ *  without reading it. Decoration: the same status is beside it in words. */
+const STATUS_MARK: Record<Status, string> = {
+  good: "\u2713",
+  low: "\u2193",
+  high: "\u2191",
+  none: "\u2013",
+};
+
 /**
- * One bar per major muscle group against the target band. The number, the
- * status in words and the day count all print beside the bar, so the colour is
- * a second signal and never the only one.
+ * One bar per muscle group against the target band, every group the map draws.
+ * The major groups come first because they are the score. The smaller ones
+ * follow in their own section: the map shades them against the same target,
+ * so leaving them off this list made it disagree with the picture above it.
+ *
+ * The number, the status in words and the day count all print beside the bar,
+ * so the colour is a second signal and never the only one.
  *
  * The scale grows with the week: a quarter above the target's top, or the
  * biggest group if that is larger, so no bar can outrun its track.
@@ -95,29 +108,49 @@ export function barsMarkup(
   settings: Settings,
   program: Program,
 ): string {
-  const majors = catalog.groups.filter((group) => group.major);
-  const biggest = Math.max(0, ...majors.map((group) => volumes.byGroup[group.id] ?? 0));
+  const setsOf = (group: Group): number => volumes.byGroup[group.id] ?? 0;
+  const biggest = Math.max(0, ...catalog.groups.map(setsOf));
   const scale = Math.max(settings.max * 1.25, biggest, 1);
   const pct = (sets: number): string => `${Math.min(100, (sets / scale) * 100).toFixed(1)}%`;
   const days = trainingDays(program, catalog);
 
-  const rows = majors
-    .map((group) => {
-      const sets = volumes.byGroup[group.id] ?? 0;
-      const status = statusFor(sets, settings.min, settings.max);
-      const count = days[group.id]?.length ?? 0;
-      return `<div class="bar-row">
+  const row = (group: Group): string => {
+    const sets = setsOf(group);
+    const status = statusFor(sets, settings.min, settings.max);
+    const count = days[group.id]?.length ?? 0;
+    return `<div class="bar-row is-${status}">
+      <i class="bar-mark" aria-hidden="true">${STATUS_MARK[status]}</i>
       <span class="bar-name">${escapeHtml(group.name)}</span>
       <span class="bar-track" aria-hidden="true"><i class="bar-band" style="left: ${pct(settings.min)}; width: ${pct(settings.max - settings.min)}"></i><i class="bar-fill st-${status}" style="width: ${pct(sets)}"></i></span>
       <span class="bar-val"><b>${formatSets(sets)}</b> ${STATUS_TEXT[status].toLowerCase()}</span>
       <span class="bar-days">${count} ${count === 1 ? "day" : "days"}</span>
     </div>`;
-    })
-    .join("");
+  };
+
+  // The two ends of the band, numbered once above each section instead of on
+  // every row. Hidden from a screen reader, which is told the target in words.
+  const axis = `<div class="bar-axis" aria-hidden="true"><i style="left: ${pct(settings.min)}">${settings.min}</i><i style="left: ${pct(settings.max)}">${settings.max}</i></div>`;
+
+  const section = (kind: "major" | "minor", title: string, groups: Group[], note = ""): string => {
+    if (groups.length === 0) return "";
+    const inRange = groups.filter(
+      (group) => statusFor(setsOf(group), settings.min, settings.max) === "good",
+    ).length;
+    return `<p class="bars-head"><b>${title}</b><span>${inRange} of ${groups.length} in range</span></p>
+    ${note}
+    ${axis}
+    <div class="bars bars-${kind}">${groups.map(row).join("")}</div>`;
+  };
 
   return `<h3>Weekly sets by muscle</h3>
     <p class="meta">The shaded band is your ${settings.min} to ${settings.max} set target.</p>
-    <div class="bars">${rows}</div>`;
+    ${section("major", "Major groups", catalog.groups.filter((group) => group.major))}
+    ${section(
+      "minor",
+      "Smaller groups",
+      catalog.groups.filter((group) => !group.major),
+      `<p class="meta bars-minor-note">Shaded on the map against the same target, but not counted in the score.</p>`,
+    )}`;
 }
 
 function suggestButton(

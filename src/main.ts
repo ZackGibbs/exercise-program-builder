@@ -20,7 +20,7 @@ import {
   saveState,
   STATE_VERSION,
 } from "./state/store.ts";
-import { controlsMarkup } from "./ui/controls.ts";
+import { controlsMarkup, figureToggleMarkup } from "./ui/controls.ts";
 import { dayColumnsMarkup } from "./ui/days.ts";
 import { heroMarkup, heroStatsMarkup } from "./ui/hero.ts";
 import { regionTip, renderFigures, tipMarkup } from "./ui/map.ts";
@@ -42,16 +42,14 @@ let hashListener: (() => void) | null = null;
 export function shellMarkup(): string {
   return `<div class="wrap">
   <!--
-    One grid, six children, so a phone can reorder them: the headline and score
-    first, then the settings and the lifts, and the map after the lifts it
-    checks. On a wide screen the two dark cards sit side by side as one stage.
+    One grid, seven children, so a phone can reorder them: the headline and score
+    first, then the map, then the settings and the lifts. On a wide screen the two dark cards sit side by side as one stage.
   -->
   <div class="board">
     <section class="stage lead" aria-label="Coverage">
       <header class="top" id="hero"></header>
       <p class="score" id="summary"></p>
       <ul class="tally" id="tally" aria-label="Major muscle groups by status"></ul>
-      <div id="gaps"></div>
     </section>
     <!--
       Not part of the dark stage. The figure's fills, textures and separation
@@ -59,11 +57,17 @@ export function shellMarkup(): string {
       map keeps those rather than taking the stage's recoloured ones.
     -->
     <section class="mapcard" aria-label="Muscle map">
+      <div class="maphead"><h2>Muscle map</h2><div id="figureToggle"></div></div>
       <div class="figures" id="figures"></div>
       <div class="tip" id="tip" hidden aria-hidden="true"></div>
       <div class="legend" id="legend"></div>
       <div id="detail"></div>
     </section>
+    <!--
+      The gaps, as a card of their own after the map. Under the headline on a
+      wide screen; on a phone it lets the map come before the list of fixes.
+    -->
+    <section class="stage gapscard" aria-label="Gaps"><div id="gaps"></div></section>
     <div class="setupwrap">
       <div id="controls"></div>
       <p class="notice" id="equipNotice" role="status" aria-live="polite"></p>
@@ -122,12 +126,12 @@ export function mount(root: HTMLElement): void {
    */
   let visibleDay = 0;
   /**
-   * Whether the settings card is unfolded. Starts open on a wide screen and
-   * closed on a phone, then follows whatever the reader does with it, so a
-   * re-render never folds the card back up under their hands.
+   * Whether the settings card is unfolded. Starts folded at every width: most
+   * people set these once, and open they pushed the lifts a screen down. After
+   * that it follows whatever the reader does with it, so a re-render never
+   * folds the card back up under their hands.
    */
-  const narrow = window.matchMedia?.("(max-width: 960px)") ?? null;
-  let setupOpen = !(narrow?.matches ?? false);
+  let setupOpen = false;
 
   root.innerHTML = shellMarkup();
   // The hero reads only the catalog, which cannot change while the page is
@@ -150,7 +154,7 @@ export function mount(root: HTMLElement): void {
    * These two rebuild a selector for the focused control and put focus back on its
    * replacement, so stepping a ladder twice does not cost two tab traversals.
    */
-  const FOCUS_ATTRS = ["data-d", "data-i", "data-delta", "data-dir", "data-n", "data-f"];
+  const FOCUS_ATTRS = ["data-d", "data-i", "data-delta", "data-dir", "data-n", "data-f", "data-figure"];
 
   function focusedSelector(): string | null {
     const el = document.activeElement as HTMLElement | null;
@@ -206,6 +210,9 @@ export function mount(root: HTMLElement): void {
       }
     }
     days.innerHTML = dayColumnsMarkup(state.program, catalog, state, howToFamily, visibleDay, howToAt);
+    // Here and not in renderPanel: that one runs on every hover, and rewriting
+    // the switch then would pull focus out from under a keyboard user.
+    part("figureToggle").innerHTML = figureToggleMarkup(state);
     part("emailCapture").innerHTML = emailCaptureMarkup();
     renderPanel();
     saveState(state);
@@ -281,6 +288,20 @@ export function mount(root: HTMLElement): void {
     const region = target.closest("[data-region]");
     if (region) {
       toggleRegion(region.getAttribute("data-region"));
+      return;
+    }
+
+    // The headline button points at the settings. Folded, that is one line, so
+    // following the link also opens it: arriving at a closed card is no answer.
+    if (target.closest('a[href="#controls"]')) {
+      // The scroll is done here rather than left to the link: the re-render
+      // that opens the card landed mid-jump and the page stayed where it was.
+      event.preventDefault();
+      if (!setupOpen) {
+        setupOpen = true;
+        render();
+      }
+      part("controls").scrollIntoView?.({ block: "start" });
       return;
     }
 
@@ -525,12 +546,6 @@ export function mount(root: HTMLElement): void {
     const tip = part("tip");
     if (!tip.hidden) tip.hidden = true;
   }
-
-  narrow?.addEventListener?.("change", (event) => {
-    if (event.matches || setupOpen) return;
-    setupOpen = true;
-    render();
-  });
 
   root.addEventListener(
     "toggle",

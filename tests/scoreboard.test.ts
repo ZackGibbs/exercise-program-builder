@@ -45,9 +45,68 @@ describe("the weekly sets bars", () => {
   const rows = () => [...doc().querySelectorAll(".bar-row")];
   const rowFor = (name: string) => rows().find((r) => r.querySelector(".bar-name")?.textContent === name);
 
+  const namesIn = (selector: string) =>
+    [...doc().querySelectorAll(`${selector} .bar-row .bar-name`)].map((el) => el.textContent);
+
   test("draw one row per major muscle group, in the catalog's order", () => {
     const majors = catalog.groups.filter((g) => g.major).map((g) => g.name);
-    expect(rows().map((r) => r.querySelector(".bar-name")?.textContent)).toEqual(majors);
+    expect(namesIn(".bars-major")).toEqual(majors);
+  });
+
+  // Asked for on 13 November 2026: serratus, obliques, lower back and adductors
+  // are shaded on the map, so a list of the week that left them out read as a
+  // list with holes in it.
+  test("draw the smaller groups too, in a section of their own", () => {
+    const minors = catalog.groups.filter((g) => !g.major).map((g) => g.name);
+    expect(minors.length).toBeGreaterThan(0);
+    expect(namesIn(".bars-minor")).toEqual(minors);
+  });
+
+  test("leave no muscle group off the list", () => {
+    expect(rows()).toHaveLength(catalog.groups.length);
+  });
+
+  test("say that the smaller groups stay out of the score", () => {
+    const note = doc().querySelector(".bars-minor-note")?.textContent ?? "";
+    expect(note).toMatch(/not counted in the score/);
+  });
+
+  test("head each section with how many of its groups are in range", () => {
+    const heads = [...doc().querySelectorAll(".bars-head")].map((el) => el.textContent ?? "");
+    expect(heads).toHaveLength(2);
+    expect(heads[0]).toMatch(/Major groups/);
+    expect(heads[0]).toMatch(/\d+ of 13 in range/);
+  });
+
+  test("give each status its own mark, so a column can be scanned without reading", () => {
+    const marks = new Map<string, string>();
+    for (const row of rows()) {
+      const status = /st-(\w+)/.exec(row.querySelector(".bar-fill")?.getAttribute("class") ?? "")?.[1];
+      const mark = row.querySelector(".bar-mark");
+      expect(mark?.getAttribute("aria-hidden")).toBe("true");
+      if (status) marks.set(status, mark?.textContent ?? "");
+    }
+    expect(new Set(marks.values()).size).toBe(marks.size);
+    expect(marks.size).toBeGreaterThan(1);
+  });
+
+  test("label the two ends of the target band with their numbers", () => {
+    const axis = doc().querySelector(".bar-axis");
+    expect(axis?.getAttribute("aria-hidden")).toBe("true");
+    expect([...(axis?.querySelectorAll("i") ?? [])].map((el) => el.textContent)).toEqual([
+      String(settings.min),
+      String(settings.max),
+    ]);
+  });
+
+  test("size the scale to the biggest group of either kind", () => {
+    // Sixty sets of wrist extension: forearms, a smaller group, is the biggest.
+    const lopsided = computeVolumes([[item("wristext", catalog.familyById.get("wristext")!.variations[0]!.id, 60)]], catalog);
+    const fills = [...parse(barsMarkup(lopsided, catalog, settings, program)).querySelectorAll(".bars-minor .bar-fill")];
+    const widths = fills.map((f) => Number(/width:\s*([\d.]+)%/.exec(f.getAttribute("style") ?? "")?.[1] ?? "0"));
+    expect(Math.max(...widths)).toBe(100);
+    const band = parse(barsMarkup(lopsided, catalog, settings, program)).querySelector(".bar-band")?.getAttribute("style") ?? "";
+    expect(Number(/left:\s*([\d.]+)%/.exec(band)?.[1])).toBeCloseTo((settings.min / 60) * 100, 1);
   });
 
   test("say the number and the status in words, never by colour alone", () => {
@@ -66,6 +125,14 @@ describe("the weekly sets bars", () => {
   test("say how many days train each group, which the bar alone cannot", () => {
     expect(rowFor("Glutes")?.querySelector(".bar-days")?.textContent).toBe("2 days");
     expect(rowFor("Quads")?.querySelector(".bar-days")?.textContent).toBe("1 day");
+  });
+
+  test("never say a smaller group with sets was trained on no days", () => {
+    for (const row of [...doc().querySelectorAll(".bars-minor .bar-row")]) {
+      const sets = Number(row.querySelector(".bar-val b")?.textContent);
+      const days = Number.parseInt(row.querySelector(".bar-days")?.textContent ?? "", 10);
+      expect(days > 0, row.querySelector(".bar-name")?.textContent ?? "").toBe(sets > 0);
+    }
   });
 
   test("mark the target band from the settings, not from a fixed 10 to 20", () => {
@@ -115,11 +182,13 @@ describe("the page, laid out as a scoreboard", () => {
 
   afterEach(() => root.remove());
 
-  test("puts the headline, the score and the gaps together on the stage", () => {
+  // The gaps left this card on 13 November 2026 for a dark card of their own,
+  // so that a phone can show the map before them.
+  test("puts the headline and the score together, and the gaps on a dark card of their own", () => {
     const lead = root.querySelector(".stage.lead");
     expect(lead?.querySelector("h1")).not.toBeNull();
     expect(lead?.querySelector("#summary .num")).not.toBeNull();
-    expect(lead?.querySelector("#gaps")).not.toBeNull();
+    expect(root.querySelector(".stage.gapscard #gaps")).not.toBeNull();
   });
 
   test("puts the map and the muscle detail together, detail right under the legend", () => {
@@ -170,9 +239,11 @@ describe("the stage's look", () => {
     expect(rule).toContain("color-scheme:dark");
   });
 
-  test("puts the lifts before the map on a phone, as the mobile work settled", () => {
+  // Reversed on 13 November 2026: Zack asked for the map near the top on a
+  // phone, so it now comes second and the lifts follow the settings line.
+  test("puts the map before the lifts on a phone", () => {
+    expect(css).toMatch(/\.mapcard\{order:2\}/);
     expect(css).toMatch(/\.days\{order:4\}/);
-    expect(css).toMatch(/\.mapcard\{order:5\}/);
   });
 });
 

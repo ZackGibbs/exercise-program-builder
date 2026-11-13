@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { figureMarkup } from "../src/ui/map.ts";
 import { computeVolumes } from "../src/model/volume.ts";
-import { controlsMarkup } from "../src/ui/controls.ts";
+import { figureToggleMarkup } from "../src/ui/controls.ts";
 import { DEFAULT_SETTINGS, sanitizeState, STATE_VERSION } from "../src/state/store.ts";
 import { catalog, parse, settings } from "./helpers.ts";
 import type { Figure, View } from "../src/types.ts";
@@ -70,7 +70,7 @@ describe("the figure setting", () => {
 
 describe("the figure control", () => {
   test("offers both figures and marks the current one", () => {
-    const markup = parse(controlsMarkup({ ...settings, figure: "female" }));
+    const markup = parse(figureToggleMarkup({ ...settings, figure: "female" }));
     const buttons = [...markup.querySelectorAll('[data-action="figure"]')];
     expect(buttons.map((b) => b.getAttribute("data-figure"))).toEqual(["male", "female"]);
     const pressed = buttons.filter((b) => b.getAttribute("aria-pressed") === "true");
@@ -79,7 +79,7 @@ describe("the figure control", () => {
   });
 
   test("names the control for screen readers", () => {
-    const markup = parse(controlsMarkup(settings));
+    const markup = parse(figureToggleMarkup(settings));
     expect(markup.querySelector('[aria-label="Figure"]')).not.toBeNull();
   });
 });
