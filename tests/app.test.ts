@@ -165,6 +165,48 @@ describe("the map", () => {
   });
 });
 
+/**
+ * Reported on 13 November 2026: on a phone the How button took two taps. A
+ * touch browser sends a made up mouseover before the click, and iOS Safari
+ * drops the click when that mouseover changes the page. Ours redrew the map.
+ * So a finger must not count as a hover; the tap's own click does the work.
+ */
+describe("a tap is not a hover", () => {
+  const figures = () => [...root.querySelectorAll(".fig svg")].map((svg) => svg.innerHTML).join("");
+  const pointer = (el: Element | null, type: string) => {
+    const event = new Event("pointerover", { bubbles: true });
+    Object.defineProperty(event, "pointerType", { value: type });
+    el?.dispatchEvent(event);
+  };
+
+  test("leaves the page alone on the mouseover a touch sends ahead of its click", () => {
+    mount(root);
+    const before = figures();
+    const row = root.querySelector(".item");
+    pointer(row, "touch");
+    row?.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+    expect(figures()).toBe(before);
+  });
+
+  test("opens the how-to on the first tap", () => {
+    mount(root);
+    const how = root.querySelector<HTMLButtonElement>('[data-action="howto"]');
+    pointer(how, "touch");
+    how?.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+    how?.click();
+    expect(root.querySelector(".howto")).not.toBeNull();
+  });
+
+  test("still outlines for a mouse that arrives after a touch", () => {
+    mount(root);
+    const row = root.querySelector(".item");
+    pointer(row, "touch");
+    pointer(row, "mouse");
+    row?.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+    expect(figures()).toContain("hl-p");
+  });
+});
+
 describe("persistence", () => {
   test("an edited program survives a remount", () => {
     mount(root);
