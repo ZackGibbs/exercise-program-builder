@@ -37,9 +37,18 @@ describe("the hero's numbers", () => {
 describe("the hero", () => {
   const doc = () => parse(heroMarkup(catalog));
 
-  test("leads with the question a lifter already has, not with the app's name", () => {
+  // Changed on 13 November 2026. The old question spoke only to someone who
+  // already had a program; the page also hands a newcomer a solid week, and
+  // the headline now promises the thing both of them want.
+  test("leads with the outcome, for someone with a program and someone without", () => {
     expect(doc().querySelector("h1")?.textContent)
-      .toBe("Which muscles is your program quietly skipping?");
+      .toBe("A full week of training, with every muscle accounted for.");
+  });
+
+  test("says in the supporting line that a ready-made week is one of the two ways in", () => {
+    expect(doc().querySelector(".lede")?.textContent).toBe(
+      "Start from a ready-made week or build your own. Every set lands on the muscle map, so you can see what is covered and what is not.",
+    );
   });
 
   test("keeps exactly one h1, so the page has one document title", () => {
@@ -49,7 +58,7 @@ describe("the hero", () => {
   test("sends the first button to the controls and the second to the explainer", () => {
     const links = [...doc().querySelectorAll("a")];
     expect(links[0]?.getAttribute("href")).toBe("#controls");
-    expect(links[0]?.textContent).toBe("Build your week");
+    expect(links[0]?.textContent).toBe("Make it yours");
     expect(links[1]?.getAttribute("href")).toBe("/how-it-works.html");
   });
 

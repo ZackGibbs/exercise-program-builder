@@ -215,6 +215,7 @@ fieldset.chips legend{padding:0;margin-bottom:6px}
 .stage .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .stage .suggest{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
 .stage h3{font-size:.8rem;font-family:inherit;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.gaps-q{font-size:1.35rem;margin:0 0 10px;max-width:26ch}
 .stage .gap{background:var(--bg);border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:8px}
 .more-gaps summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--muted);font-size:.9rem}
 .more-gaps[open] summary{margin-bottom:8px}

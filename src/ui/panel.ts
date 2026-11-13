@@ -153,6 +153,9 @@ export function barsMarkup(
     )}`;
 }
 
+/** The page's first headline, kept as the heading of the card that answers it. */
+const GAPS_HEADING = `<h2 class="gaps-q">Which muscles is your program quietly skipping?</h2>`;
+
 function suggestButton(
   family: Family,
   program: Program,
@@ -212,12 +215,12 @@ export function gapsMarkup(
   program: Program,
 ): string {
   if (!program.some((day) => day.length > 0)) {
-    return `<h3>Gaps</h3><p class="meta">Your program is empty.</p>`;
+    return `${GAPS_HEADING}<p class="meta">Your program is empty.</p>`;
   }
 
   const gaps = gapsFor(volumes, catalog, settings);
   if (gaps.length === 0) {
-    return `<h3>Gaps</h3><p>Every major muscle group reaches at least ${settings.min} weekly sets.</p>`;
+    return `${GAPS_HEADING}<p>None of the major ones. Every major muscle group reaches at least ${settings.min} weekly sets.</p>`;
   }
 
   const rows = gaps
@@ -239,5 +242,5 @@ export function gapsMarkup(
   const more = rest.length > 0
     ? `<details class="more-gaps"><summary>${rest.length} more ${rest.length === 1 ? "gap" : "gaps"}</summary>${rest.join("")}</details>`
     : "";
-  return `<h3>Gaps</h3>${rows.slice(0, SHOWN).join("")}${more}`;
+  return `${GAPS_HEADING}${rows.slice(0, SHOWN).join("")}${more}`;
 }

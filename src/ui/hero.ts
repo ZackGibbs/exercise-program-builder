@@ -30,18 +30,20 @@ export function heroStats(catalog: Catalog): HeroStat[] {
 }
 
 /**
- * The top of the builder. It opens with the question a lifter already has
- * rather than with the app's name, because someone arriving cold does not yet
- * know what "build your week" is for. "Build your week" is the button instead,
- * which is where that phrase earns its place: the headline asks, the lede says
- * how to find out, the button starts it.
+ * The top of the builder. It names the outcome both kinds of visitor want: a
+ * newcomer reads it as "this hands me a week", someone with a program reads it
+ * as "this checks mine". The earlier headline was a question that spoke only
+ * to the second; it now heads the gaps card, where it is answered.
+ *
+ * The first button says "Make it yours" because a good week is already loaded
+ * when the page opens, so the next step is changing it, not building it.
  */
 export function heroMarkup(_catalog: Catalog): string {
   return `<p class="eyebrow"><span class="dot" aria-hidden="true"></span>Science-backed strength programming</p>
-    <h1>Which muscles is your program quietly skipping?</h1>
-    <p class="lede">Build a strength program and watch every set land on a muscle map, set by set, so the gaps show up before you spend six weeks in them.</p>
+    <h1>A full week of training, with every muscle accounted for.</h1>
+    <p class="lede">Start from a ready-made week or build your own. Every set lands on the muscle map, so you can see what is covered and what is not.</p>
     <p class="cta">
-      <a class="btn primary" href="#controls">Build your week</a>
+      <a class="btn primary" href="#controls">Make it yours</a>
       <a class="btn" href="/how-it-works.html">How this works</a>
     </p>`;
 }

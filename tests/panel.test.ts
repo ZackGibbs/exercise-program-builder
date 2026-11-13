@@ -79,6 +79,19 @@ describe("muscle detail", () => {
 });
 
 describe("gaps", () => {
+  // The old headline, moved here on 13 November 2026: this card is where the
+  // question is literally answered.
+  test("heads the gaps with the question they answer, whatever the answer is", () => {
+    const question = "Which muscles is your program quietly skipping?";
+    const full = [[item("squat", catalog.familyById.get("squat")!.variations[0]!.id, 3)]];
+    for (const markup of [
+      gapsMarkup(emptyVolumes, catalog, settings, nothing),
+      gapsMarkup(computeVolumes(full, catalog), catalog, settings, full),
+    ]) {
+      expect(parse(markup).querySelector("h2.gaps-q")?.textContent).toBe(question);
+    }
+  });
+
   test("say so when the program is empty", () => {
     const doc = parse(gapsMarkup(emptyVolumes, catalog, settings, nothing));
     expect(doc.textContent).toContain("Your program is empty.");
