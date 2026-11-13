@@ -113,11 +113,24 @@ export function setupSummary(settings: Settings, goals: Goal[]): string {
   return parts.filter(Boolean).join(", ");
 }
 
+/**
+ * Which body the map draws. It lives on the map card, not in the settings: it
+ * changes nothing about the program, only the drawing beside it, and a switch
+ * belongs next to the thing it switches.
+ */
+export function figureToggleMarkup(settings: Settings): string {
+  const buttons = FIGURE_OPTIONS.map(
+    ([value, label]) =>
+      `<button data-action="figure" data-figure="${value}" aria-pressed="${settings.figure === value}">${label}</button>`,
+  ).join("");
+  return `<div class="seg" role="group" aria-label="Figure">${buttons}</div>`;
+}
+
 export function controlsMarkup(
   settings: Settings,
   goals: Goal[] = loadCatalog().goals,
   questions: PlacementQuestion[] = loadCatalog().placementQuestions,
-  setupOpen = true,
+  setupOpen = false,
 ): string {
   const days = DAY_COUNTS.map(
     (n) =>
@@ -154,11 +167,6 @@ export function controlsMarkup(
   </div>`
       : "";
 
-  const figure = FIGURE_OPTIONS.map(
-    ([value, label]) =>
-      `<button data-action="figure" data-figure="${value}" aria-pressed="${settings.figure === value}">${label}</button>`,
-  ).join("");
-
   return `<details class="setup"${setupOpen ? " open" : ""}>
 <summary>${escapeHtml(setupSummary(settings, goals))}</summary>
 <section class="controls" aria-label="Program settings">
@@ -167,9 +175,6 @@ export function controlsMarkup(
   </div>
   ${equipment}
   ${level}
-  <div class="field">Figure
-    <div class="seg" role="group" aria-label="Figure">${figure}</div>
-  </div>
   ${intensity}
   ${goal}
   ${range}

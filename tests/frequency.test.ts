@@ -27,10 +27,13 @@ describe("counting the days a muscle is trained", () => {
     expect(trainingDays(program, catalog).quads).toEqual([0, 2]);
   });
 
-  test("leaves out minor groups, which never trigger a gap either", () => {
+  // Reversed on 13 November 2026. The smaller groups used to be left out, and
+  // once the bars listed them every one read "0 days", forearms included on a
+  // week that gave them ten sets.
+  test("counts the smaller groups too, since the bars now list them", () => {
     const program: Program = [[item("carry", "farmer-carry")]];
     const reported = trainingDays(program, catalog);
-    expect(Object.keys(reported)).not.toContain("forearms");
+    expect(reported.forearms).toEqual([0]);
     expect(reported.upperback).toEqual([0]);
   });
 
