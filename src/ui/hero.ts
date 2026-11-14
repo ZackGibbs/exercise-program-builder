@@ -35,7 +35,7 @@ export function heroStats(catalog: Catalog): HeroStat[] {
  * as "this checks mine". The earlier headline was a question that spoke only
  * to the second; it now heads the gaps card, where it is answered.
  *
- * The first button says "Make it yours" because a good week is already loaded
+ * The first button says "Customize" because a good week is already loaded
  * when the page opens, so the next step is changing it, not building it.
  */
 export function heroMarkup(_catalog: Catalog): string {
@@ -43,7 +43,7 @@ export function heroMarkup(_catalog: Catalog): string {
     <h1>A full week of training, with every muscle accounted for.</h1>
     <p class="lede">Start from a ready-made week or build your own. Every set lands on the muscle map, so you can see what is covered and what is not.</p>
     <p class="cta">
-      <a class="btn primary" href="#controls">Make it yours</a>
+      <a class="btn primary" href="#controls">Customize</a>
       <a class="btn" href="/how-it-works.html">How this works</a>
     </p>`;
 }

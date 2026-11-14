@@ -58,7 +58,7 @@ describe("the hero", () => {
   test("sends the first button to the controls and the second to the explainer", () => {
     const links = [...doc().querySelectorAll("a")];
     expect(links[0]?.getAttribute("href")).toBe("#controls");
-    expect(links[0]?.textContent).toBe("Make it yours");
+    expect(links[0]?.textContent).toBe("Customize");
     expect(links[1]?.getAttribute("href")).toBe("/how-it-works.html");
   });
 
