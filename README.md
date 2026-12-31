@@ -92,5 +92,6 @@ PerspicaciousGuy, under the MIT licence. The typefaces are Barlow and Barlow
 Condensed by Jeremy Tribby, under the SIL Open Font License. `ATTRIBUTIONS.md`
 has the details and says what was changed.
 
-No licence has been chosen for this project's own code and data yet. Until one
-is added here, please ask before reusing them.
+This project's own code and data are under the MIT licence, in `LICENSE`. The
+third-party files above keep their own licences, which sit beside them in
+`vendor/`.
