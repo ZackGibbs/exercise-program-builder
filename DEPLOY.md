@@ -3,8 +3,7 @@
 Updated 13 November 2026 to match the live setup.
 
 The site is live at **https://exercise-program-builder.pages.dev**, served by
-Cloudflare Pages from the private GitHub repo `ZackGibbs/exercise-program-builder`,
-under Zack's personal Cloudflare account.
+Cloudflare Pages from the GitHub repo `ZackGibbs/exercise-program-builder`.
 
 It is a static build. There is no server, no database, no API key and no
 secret, and nothing in the app talks to a backend.
@@ -99,10 +98,10 @@ tidy-up.
 **A custom domain** is added under the project's **Custom domains** tab.
 Cloudflare handles the certificate. The domain itself is bought separately.
 
-**Cloudflare's GitHub access covers more than this repo.** At setup it could
-also see other repositories. It deploys only what a project points at, so this is
-harmless, and it can be narrowed to selected repositories from the Cloudflare
-Pages app page on GitHub.
+**Cloudflare's GitHub access can cover more than this repo.** At setup it is
+offered every repository on the account. It deploys only what a project points
+at, and it can be narrowed to selected repositories from the Cloudflare Pages
+app page on GitHub.
 
 **Analytics.** The app counts anonymous events in memory behind a feature flag
 and sends them nowhere. Cloudflare Web Analytics is cookie-free and would fit

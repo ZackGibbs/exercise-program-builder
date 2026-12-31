@@ -1488,7 +1488,7 @@ git add -A && git commit -m "Add the content page template with reserved ad slot
 ### Task 16: Pin hook 6, and reference MONETIZATION.md
 
 **Files:**
-- Create: `MONETIZATION.md` (copied into the repo from `MONETIZATION.md`)
+- Create: `MONETIZATION.md` (copied into the repo from the folder above it)
 - Modify: `CLAUDE.md`
 - Test: `tests/serializable-state.test.ts`
 
