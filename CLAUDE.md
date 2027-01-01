@@ -14,3 +14,4 @@ This is a personal project by Zack Gibbs: a science-backed strength program buil
 - Copy style: plain verbs, sentence case, no em dashes anywhere in UI copy, docs, or commit messages.
 - Accessibility floor: keyboard-operable muscle map, visible focus, status never conveyed by color alone, light and dark themes, works on a phone.
 - Commit after each completed step with a clear message.
+- Commits and pull requests carry no co-author or "generated with" lines. Zack is the only author listed.
