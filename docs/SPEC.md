@@ -6,7 +6,7 @@ A free, no-login web app where someone builds a 1 to 5 day per week strength pro
 ## Who it is for
 People who lift or want to start, who want a sensible program without paying a coach, and who want to understand why it is built the way it is.
 
-## Core experience (approved in reference/prototype.html)
+## Core experience (approved in docs/reference/prototype.html)
 - Settings: days per week (1 to 5), goal preset, equipment (full gym, cable gym or Speediance, dumbbells and bands, bodyweight and bands), starting level, training intensity (build muscle, keep what I have, push hard, or custom; the default targets 10 to 20 weekly sets per muscle).
 - Starter templates per day count (data/templates.json); changing equipment remaps each exercise to the nearest available rung.
 - Goal presets (data/goals.json): named weeks that load in one click, each with its own program per day count. Goals are chosen by what someone wants to train, never by sex.

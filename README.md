@@ -58,7 +58,7 @@ I owned the product: the spec, the scope, the rules and every call on what
 shipped. I wrote those down first, then built the app by directing an AI
 coding agent against them, one reviewed step at a time.
 
-- `SPEC.md` says what the first version builds, and was written before any
+- `docs/SPEC.md` says what the first version builds, and was written before any
   code.
 - `CLAUDE.md` holds the standing rules the agent works under: data drives the
   app, no invented links, every muscle mapping traces to a source, no paywall.
@@ -100,16 +100,17 @@ backend.
 | `src/ui/` | The markup for each part of the page |
 | `src/state/` | Saving to the browser and the shareable link |
 | `tests/` | The test suite |
-| `docs/` | Review notes for citations, links and muscle mappings, the design documents, and the original brief |
+| `docs/` | The spec, hosting notes, credits, review notes for citations, links and muscle mappings, the design documents, and the original brief |
 
-`SPEC.md` describes what the first version builds. `DEPLOY.md` covers hosting.
+`docs/SPEC.md` describes what the first version builds. `docs/DEPLOY.md` covers
+hosting.
 
 ## Credits and licence
 
 The muscle figures are built from
 [Open Muscle Map](https://github.com/PerspicaciousGuy/Open-Muscle-Map) by
 PerspicaciousGuy, under the MIT licence. The typefaces are Barlow and Barlow
-Condensed by Jeremy Tribby, under the SIL Open Font License. `ATTRIBUTIONS.md`
+Condensed by Jeremy Tribby, under the SIL Open Font License. `docs/ATTRIBUTIONS.md`
 has the details and says what was changed.
 
 This project's own code and data are under the MIT licence, in `LICENSE`. The

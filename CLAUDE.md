@@ -1,10 +1,10 @@
 # Program builder: project rules
 
-This is a personal project by Zack Gibbs: a science-backed strength program builder with a detailed muscle map that shows what a whole week of training works. Read SPEC.md and docs/MONETIZATION.md before any task. reference/prototype.html is the approved interaction prototype; match its behavior unless SPEC.md says otherwise. SPEC.md defines what v1 builds, docs/MONETIZATION.md defines what v1 must not build and which hooks to leave in place.
+This is a personal project by Zack Gibbs: a science-backed strength program builder with a detailed muscle map that shows what a whole week of training works. Read docs/SPEC.md and docs/MONETIZATION.md before any task. docs/reference/prototype.html is the approved interaction prototype; match its behavior unless docs/SPEC.md says otherwise. docs/SPEC.md defines what v1 builds, docs/MONETIZATION.md defines what v1 must not build and which hooks to leave in place.
 
 ## Standing rules
 - Data drives the app. Exercises, muscles, and templates live in data/*.json. Never hard-code exercise or muscle content in components.
-- The anatomy illustration must be original work. Do not trace, copy, or closely imitate any existing app's body diagrams (Strength Level, MuscleWiki, etc.). If using an open-source body map instead, confirm its license allows commercial use and modification, and record the license in ATTRIBUTIONS.md.
+- The anatomy illustration must be original work. Do not trace, copy, or closely imitate any existing app's body diagrams (Strength Level, MuscleWiki, etc.). If using an open-source body map instead, confirm its license allows commercial use and modification, and record the license in docs/ATTRIBUTIONS.md.
 - Never invent URLs. Every form video or explainer link must be fetched and confirmed live before it is saved, recorded with a verified_on date, and approved by Zack before shipping. Link out to sources; do not embed, download, or rehost third-party video.
 - Every muscle mapping and programming rule should trace to a citation in the family's citations array. Prefer open-access sources (PubMed Central OA subset). Mark anything uncited as draft.
 - Volume math: a family counts 1 set toward a muscle group if any of its primary regions belong to that group, 0.5 if only secondary regions do. Each family counts once per group, never once per region.
