@@ -1,9 +1,13 @@
-# Program builder
+# Strength program builder with a weekly muscle map
+
+[![Tests](https://github.com/ZackGibbs/exercise-program-builder/actions/workflows/verify.yml/badge.svg)](https://github.com/ZackGibbs/exercise-program-builder/actions/workflows/verify.yml)
 
 A free strength program builder with a muscle map that shows what a whole week
 of training covers, before you lift any of it.
 
 Live at **https://exercise-program-builder.pages.dev**. No account, no install.
+
+[![The builder, showing a three day week with 12 of 13 major muscle groups in range and the front and back muscle map shaded by weekly sets](docs/screenshot.png)](https://exercise-program-builder.pages.dev)
 
 ## Why this exists
 
@@ -48,6 +52,22 @@ rule allows. They have not been tested for results on real lifters.
 
 This is general education, not medical advice.
 
+## How it was built
+
+I owned the product: the spec, the scope, the rules and every call on what
+shipped. I wrote those down first, then built the app by directing an AI
+coding agent against them, one reviewed step at a time.
+
+- `SPEC.md` says what the first version builds, and was written before any
+  code.
+- `CLAUDE.md` holds the standing rules the agent works under: data drives the
+  app, no invented links, every muscle mapping traces to a source, no paywall.
+- Each change started with a failing test. The suite now has more than 800
+  tests and runs on every pull request.
+- Content was reviewed by hand before it shipped. The notes for citations,
+  form guide links and muscle mappings are in `docs/`.
+- `docs/HANDOFF.md` is the original brief the build started from.
+
 ## Running it
 
 It needs Node 26.
@@ -80,7 +100,7 @@ backend.
 | `src/ui/` | The markup for each part of the page |
 | `src/state/` | Saving to the browser and the shareable link |
 | `tests/` | The test suite |
-| `docs/` | Review notes for citations, links and muscle mappings, and the design documents |
+| `docs/` | Review notes for citations, links and muscle mappings, the design documents, and the original brief |
 
 `SPEC.md` describes what the first version builds. `DEPLOY.md` covers hosting.
 
