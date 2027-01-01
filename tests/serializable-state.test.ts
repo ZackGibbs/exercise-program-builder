@@ -51,7 +51,7 @@ describe("the program state is one serializable object", () => {
 });
 
 describe("the monetization doc", () => {
-  const claude = readFileSync("CLAUDE.md", "utf8");
+  const claude = readFileSync(".claude/CLAUDE.md", "utf8");
 
   test("lives in the repo", () => {
     expect(readFileSync("docs/MONETIZATION.md", "utf8")).toContain("Build these hooks in v1");

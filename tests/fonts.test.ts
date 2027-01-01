@@ -5,7 +5,7 @@ import { parse } from "./helpers.ts";
 /** Every page the build ships. Each one loaded Barlow from Google Fonts. */
 const PAGES = ["index.html", "how-it-works.html", "privacy.html", "terms.html"];
 const css = readFileSync("src/styles.css", "utf8");
-const page = (name: string) => readFileSync(name, "utf8");
+const page = (name: string) => readFileSync(`src/${name}`, "utf8");
 
 /**
  * Self-hosted since 9 November 2026. DEPLOY.md called the Google Fonts request

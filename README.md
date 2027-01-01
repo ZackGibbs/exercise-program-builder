@@ -60,7 +60,7 @@ coding agent against them, one reviewed step at a time.
 
 - `docs/SPEC.md` says what the first version builds, and was written before any
   code.
-- `CLAUDE.md` holds the standing rules the agent works under: data drives the
+- `.claude/CLAUDE.md` holds the standing rules the agent works under: data drives the
   app, no invented links, every muscle mapping traces to a source, no paywall.
 - Each change started with a failing test. The suite now has more than 800
   tests and runs on every pull request.
@@ -98,6 +98,7 @@ backend.
 | `data/` | Exercises, muscles, starter weeks, goals and the muscle figures. The app reads everything from here, so content changes are data changes. |
 | `src/model/` | The volume math, progression ladders and program edits |
 | `src/ui/` | The markup for each part of the page |
+| `src/*.html` | The five pages the site serves |
 | `src/state/` | Saving to the browser and the shareable link |
 | `tests/` | The test suite |
 | `docs/` | The spec, hosting notes, credits, review notes for citations, links and muscle mappings, the design documents, and the original brief |

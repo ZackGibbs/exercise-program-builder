@@ -149,8 +149,8 @@ describe("the cookie banner", () => {
 });
 
 describe("the legal pages", () => {
-  const privacy = readFileSync("privacy.html", "utf8");
-  const terms = readFileSync("terms.html", "utf8");
+  const privacy = readFileSync("src/privacy.html", "utf8");
+  const terms = readFileSync("src/terms.html", "utf8");
 
   test("both exist and name themselves", () => {
     expect(privacy).toContain("Privacy");
