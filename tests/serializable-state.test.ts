@@ -54,11 +54,11 @@ describe("the monetization doc", () => {
   const claude = readFileSync("CLAUDE.md", "utf8");
 
   test("lives in the repo", () => {
-    expect(readFileSync("MONETIZATION.md", "utf8")).toContain("Build these hooks in v1");
+    expect(readFileSync("docs/MONETIZATION.md", "utf8")).toContain("Build these hooks in v1");
   });
 
   test("is one of the docs CLAUDE.md points at", () => {
-    expect(claude).toContain("MONETIZATION.md");
+    expect(claude).toContain("docs/MONETIZATION.md");
   });
 
   test("CLAUDE.md records that v1 ships no paywall and no ads in the builder", () => {
