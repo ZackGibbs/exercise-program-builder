@@ -60,7 +60,7 @@ describe("the typefaces", () => {
   });
 
   test("the licence is recorded where the anatomy licence is", () => {
-    const attributions = readFileSync("ATTRIBUTIONS.md", "utf8");
+    const attributions = readFileSync("docs/ATTRIBUTIONS.md", "utf8");
     expect(attributions).toContain("Barlow");
     expect(attributions).toContain("SIL Open Font License");
     expect(() => readFileSync("vendor/barlow/LICENSE", "utf8")).not.toThrow();
