@@ -1,18 +1,24 @@
 import { resolve } from "node:path";
 import { defineConfig } from "vitest/config";
 
+const here = import.meta.dirname;
+const pages = resolve(here, "src");
+
 export default defineConfig({
+  // The pages live beside the code, so the site is served from src.
+  root: pages,
   build: {
-    outDir: "dist",
+    outDir: resolve(here, "dist"),
+    emptyOutDir: true,
     rollupOptions: {
       input: {
-        main: resolve(import.meta.dirname, "index.html"),
-        howItWorks: resolve(import.meta.dirname, "how-it-works.html"),
-        privacy: resolve(import.meta.dirname, "privacy.html"),
-        attributions: resolve(import.meta.dirname, "attributions.html"),
-        terms: resolve(import.meta.dirname, "terms.html"),
+        main: resolve(pages, "index.html"),
+        howItWorks: resolve(pages, "how-it-works.html"),
+        privacy: resolve(pages, "privacy.html"),
+        attributions: resolve(pages, "attributions.html"),
+        terms: resolve(pages, "terms.html"),
       },
     },
   },
-  test: { environment: "jsdom" },
+  test: { root: here, environment: "jsdom" },
 });

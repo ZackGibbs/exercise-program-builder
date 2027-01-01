@@ -6,7 +6,7 @@ import { catalog } from "./helpers.ts";
 import { join } from "node:path";
 
 const read = (file: string) => readFileSync(join(process.cwd(), file), "utf8");
-const page = () => read("how-it-works.html");
+const page = () => read("src/how-it-works.html");
 
 /**
  * The three sources SPEC.md names for the evidence layer. Each was confirmed

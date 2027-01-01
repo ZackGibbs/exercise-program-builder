@@ -15,7 +15,7 @@ const PAGES = ["index.html", "how-it-works.html", "privacy.html", "terms.html", 
  * carried neither. This page is where they now live.
  */
 describe("the attributions page", () => {
-  const page = () => read("attributions.html");
+  const page = () => read("src/attributions.html");
 
   test("carries the anatomy licence's own copyright line, not a paraphrase", () => {
     const licence = read("vendor/open-muscle-map/LICENSE");
@@ -67,7 +67,7 @@ describe("the attributions page", () => {
 
 describe("every page reaches the notices", () => {
   test.each(PAGES)("%s links to the attributions page", (name) => {
-    expect(read(name) + shellMarkup()).toContain('href="/attributions.html"');
+    expect(read(`src/${name}`) + shellMarkup()).toContain('href="/attributions.html"');
   });
 
   test("the builder itself does, since it is what serves the fonts and figures", () => {
@@ -89,7 +89,7 @@ describe("every page reaches the notices", () => {
  * people to put a loaded barbell on their back should carry both.
  */
 describe("the terms", () => {
-  const terms = () => read("terms.html");
+  const terms = () => read("src/terms.html");
 
   test("limit liability, which the no-warranty clause does not do", () => {
     expect(terms()).toContain("Limitation of liability");
